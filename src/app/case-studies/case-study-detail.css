@@ -103,9 +103,8 @@
 /* private client preview (app/preview): the study's Our Work card, centred */
 .cs-grid.cd-preview-grid { grid-template-columns: minmax(0, 380px); justify-content: center; margin-top: 32px; }
 
-/* Sidebar layout (founders' pick "C", 2026-11-27; LumaBooth only for now,
-   the other case studies follow once the founders approve it; details file
-   `layout: 'sidebar'`). The story runs on the left with left-aligned
+/* Sidebar layout (founders' pick "C", 2026-11-27 on LumaBooth; every case
+   study since 2026-12-01; `layout: 'classic'` in a details file opts out). The story runs on the left with left-aligned
    headings; on the right a sticky "at a glance" card holds the logo and the
    build facts, which replace the logo beside the client text and the build
    facts box at the end. Description text 18px. Phones and tablets: one
@@ -119,7 +118,7 @@
   .cd-layout-sidebar .cd-built { background: none; }
   .cd-layout-sidebar .cd-client.has-image { display: block; }
   .cd-layout-sidebar .cd-client-image, .cd-layout-sidebar .cd-facts { display: none; }
-  .cd-layout-sidebar .cd-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--site-header-h, 82px) + 64px); margin-top: 40px; }
+  .cd-layout-sidebar .cd-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--site-header-h, 82px) + 64px); /* adjusted for tall cards: AsideFit.jsx */ margin-top: 40px; }
 }
 @media (max-width: 720px) {
   .cd-layout-sidebar .cd-h2 { font-size: 30px; }

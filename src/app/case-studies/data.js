@@ -62,6 +62,20 @@ export const CASE_STUDIES = [
     image: '/case-studies/cardaddy.png',
   },
   {
+    slug: 'autogrid',
+    client: 'CarPlanet',
+    project: 'AutoGrid',
+    // card copy: the AW-CS-07 headline, the problem's opening lines and the
+    // "2x" stat (no separate card copy in the doc yet)
+    title: 'From manual prep sheets to a live operation that preps twice the cars.',
+    industry: 'Automotive retail',
+    services: 'Operations software · Automation',
+    context: 'CarPlanet was running its prep operation on FileMaker. As the business grew, the cracks showed.',
+    highlights: [{ value: '2x', label: 'cars through prep per month, no additional headcount' }],
+    href: '/case-studies/autogrid',
+    image: '/case-studies/autogrid.png', // supplied 2026-12-01
+  },
+  {
     slug: 'casebriefco',
     client: null,
     project: 'CaseBriefCo',

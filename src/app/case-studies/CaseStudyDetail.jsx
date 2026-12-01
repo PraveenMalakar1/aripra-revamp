@@ -6,6 +6,7 @@ import MotionProvider from '../_shared/MotionProvider';
 import PageHero from '../_shared/PageHero';
 import StatNumber from '../_shared/StatNumber';
 import BackStrip from './BackNav';
+import AsideFit from './AsideFit';
 import { CASE_STUDIES } from './data';
 import { CaseCard } from './CaseStudiesPage';
 import '../_shared/shared.css';
@@ -26,9 +27,11 @@ const paras = (list, className) => list.map((p) => <p key={p.slice(0, 40)} class
 // Our Work card at the end, so the client approves both.
 export default function CaseStudyDetail({ study, preview = false }) {
   const { slug, name, badge, title, subtitle, stats, client, problem, builtIntro, features, outcome, quote, facts, layout } = study;
-  // layout 'sidebar' (LumaBooth only, founders' review 2026-11-27): story on
-  // the left, a sticky "at a glance" card (logo + build facts) on the right
-  const sidebar = layout === 'sidebar';
+  // Sidebar layout (LumaBooth first, 2026-11-27; every case study since
+  // 2026-12-01): story on the left, a sticky "at a glance" card (logo + build
+  // facts) on the right. `layout: 'classic'` in a details file brings back
+  // the older centred layout for that study.
+  const sidebar = layout !== 'classic';
   // the project image (logo) is shared with the listing card (./data.js)
   const card = CASE_STUDIES.find((c) => c.slug === slug);
   const image = card?.image;
@@ -62,7 +65,7 @@ export default function CaseStudyDetail({ study, preview = false }) {
             <p className="cd-subtitle">{subtitle}</p>
           </PageHero>
 
-          {/* cd-body / cd-main: plain wrappers, styled only in the sidebar layout */}
+          {/* cd-body / cd-main: the two columns of the sidebar layout */}
           <div className="cd-body">
           <div className="cd-main">
           <section className="cd-section" aria-label="The client and the problem">
@@ -169,6 +172,7 @@ export default function CaseStudyDetail({ study, preview = false }) {
         </main>
         <Footer />
         <BackStrip name={name} />
+        {sidebar && <AsideFit />}
       </div>
     </MotionProvider>
   );

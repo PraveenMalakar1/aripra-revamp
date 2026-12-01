@@ -3,7 +3,6 @@
 // TODO (from the doc, not published): client quote from MS (LumaSoft); confirm naming and sharing permission with client.
 const lumaBooth = {
   "slug": "lumabooth",
-  "layout": "sidebar",
   "name": "LumaBooth",
   "badge": "Client Story - LumaBooth",
   "title": "Every event. Branded. Every device. One app.",
