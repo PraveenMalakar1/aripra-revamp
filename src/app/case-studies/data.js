@@ -88,20 +88,6 @@ export const CASE_STUDIES = [
     image: '/case-studies/casebriefco.png',
   },
   {
-    // TEST ONLY (2026-12-03): dummy case study for checking staging. Remove
-    // before anything goes to main / production (see details/aripra-test.js).
-    slug: 'aripra-test',
-    client: null,
-    project: 'Aripra (Test)',
-    title: 'Test case study: from an idea to a working product.',
-    industry: 'Test industry',
-    services: 'Test service',
-    context: 'This is a dummy case study for testing the staging site. The text is a placeholder.',
-    highlights: [{ value: '100%', label: 'test stat' }],
-    href: '/case-studies/aripra-test',
-    image: '/case-studies/aripra-test.png',
-  },
-  {
     slug: 'lumabooth',
     client: 'LumaSoft',
     project: 'LumaBooth',

@@ -5,12 +5,11 @@ import carPlanetWebsite from './carplanet-website';
 import carDaddy from './cardaddy';
 import lumaBooth from './lumabooth';
 import autoGrid from './autogrid';
-import aripraTest from './aripra-test'; // TEST ONLY: remove before main
 import { CASE_STUDIES } from '../data';
 
 // Case study detail content, keyed by slug. Add a file per case study here;
 // its slug must match the listing entry in ../data.js (which gets an `href`).
-const ALL = [audiofy, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid, aripraTest];
+const ALL = [audiofy, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid];
 
 // public pages (/case-studies/<slug>, sitemap): drafts left out
 const isDraft = (slug) => CASE_STUDIES.find((c) => c.slug === slug)?.draft;
