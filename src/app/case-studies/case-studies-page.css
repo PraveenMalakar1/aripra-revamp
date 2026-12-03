@@ -16,7 +16,7 @@
 .cs-card-title { margin: 0; color: var(--brand-navy); font-size: 19px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
 .cs-card-tags { margin: 0; color: #6C47FF; font-size: 11.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
 .cs-card-tags span { margin-inline: 4px; color: #C9BCFF; }
-.cs-card-context { margin: 0; color: var(--brand-ink); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.cs-card-context { margin: 0; color: var(--brand-ink); font-size: 14px; line-height: 1.5; } /* normal wrapping: 'pretty' shortened every line of these short paragraphs, so the text stopped well short of the card edge (founders, 2026-12-03) */
 /* key stat: pushed to the bottom so stats line up across a row */
 .cs-card-stat { align-self: stretch; margin: auto 0 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #FAF7FF; box-shadow: inset 0 0 0 1px #EDE8FF; color: var(--brand-navy); font-size: 14px; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
 .cs-card-stat-label { color: var(--brand-orange); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }

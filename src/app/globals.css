@@ -189,7 +189,7 @@ html, body { background: #EEEEF2; }
 .totop:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 3px; }
 .totop > svg { grid-area: 1 / 1; }
 .totop-arrow { transition: transform 200ms var(--ease-out-soft); }
-.totop-ring { display: block; transform: rotate(-90deg); }
+.totop-ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); } /* scales with the button (48px on phones; it stuck out past the edge, 2026-12-03) */
 .totop-ring circle { fill: none; stroke-width: 3; }
 .totop-ring-track { stroke: rgba(255, 255, 255, 0.18); }
 .totop-ring-fill { stroke: var(--brand-orange); stroke-linecap: round; }
