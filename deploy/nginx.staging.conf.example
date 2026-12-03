@@ -31,6 +31,16 @@ server {
     gzip_types text/plain text/css application/javascript application/json image/svg+xml;
     gzip_min_length 1024;
 
+    # Staging's own robots.txt: block every crawler from every page. Served
+    # by Nginx (not the app, whose robots.js allows everything for
+    # production) and without the password, so crawlers can actually read it.
+    location = /robots.txt {
+        auth_basic off;
+        default_type text/plain;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+
     location /_next/static/ {
         proxy_pass http://aripra_staging;
         add_header Cache-Control "public, max-age=31536000, immutable";

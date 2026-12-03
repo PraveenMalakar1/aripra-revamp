@@ -87,6 +87,7 @@ APP=aripra-staging CONFIG=ecosystem.staging.config.cjs bash scripts/deploy.sh
 ### Notes
 
 - Two apps use about twice the memory. On a 1 GB server add the swap file below, and don't build staging and production at the same time.
+- Staging's `robots.txt` (`User-agent: *` / `Disallow: /`) comes from Nginx, not the app, and has no password, so crawlers can read it. If staging's Nginx site was set up before this was added, copy the `location = /robots.txt` block from `deploy/nginx.staging.conf.example` into `/etc/nginx/sites-available/aripra-staging`, then run `sudo nginx -t && sudo systemctl reload nginx`. Check it with `curl https://staging.yourdomain.com/robots.txt`.
 - `pm2 status` should list both `aripra-revamp` (3000) and `aripra-staging` (3001). Logs: `pm2 logs aripra-staging`.
 
 ## Useful PM2 commands
