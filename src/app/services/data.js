@@ -103,10 +103,10 @@ export const SERVICES = [
   {
     // AI Consultation and Implementation (AW-2 update, 2026-11-05; replaces
     // Ground-Up AI Build; keeps its illustration for now)
-    id: 'ai-consultation-and-implementation',
+    id: 'ai-systems-audit', // was ai-consultation-and-implementation (old links: LegacyHash.jsx)
     fit: 'you know AI is relevant to your business but not where to start or what to build',
     when: 'When you know AI should be part of your business, but not what to build',
-    title: 'AI Consultation and Implementation',
+    title: 'AI & Systems Audit', // renamed from AI Consultation and Implementation (AW-2, 2026-12-03)
     lead: 'You’ve been sold AI by everyone. We tell you where it actually moves the needle in your business, then build it. If you already know what you want, we skip straight to building.',
     Illustration: GroundUpIllustration,
     situation: {
@@ -211,7 +211,7 @@ export const SERVICES = [
       { text: 'Engineers who take ownership.', strong: true },
       { text: 'A codebase built to last and readable by whoever comes next. The ability to move at the pace your business actually needs. Without building an internal team from scratch.' },
       { text: 'Engineers who stay. That’s rarer than it sounds.', strong: true },
-      { text: 'Your IP stays yours. We don’t retain what we build, license it back, or use it elsewhere. You run your business. We build your technology. No overlap. No agenda.' },
+      { text: 'You keep full ownership of what we build for you: your code, your data, your documentation and your business rules. We don’t keep it, license it back or reuse it for anyone else.' }, // founders, 2026-12-03
     ],
     cta: 'Talk to an engineer, not a salesperson →', // founders, 2026-11-13
     callNote: false, // no "not a salesperson" note under it: the button already says it (founders, 2026-11-17)
