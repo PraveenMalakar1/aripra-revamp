@@ -2,9 +2,43 @@
 # Pull, build and reload the app under PM2. Run on the server from anywhere:
 #   bash scripts/deploy.sh            # installs packages only if needed
 #   bash scripts/deploy.sh --install  # always reinstall packages
+#
+# Staging copy (own folder, PM2 process and port; see deploy/README.md):
+#   APP=aripra-staging CONFIG=ecosystem.staging.config.cjs bash scripts/deploy.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+
+# PM2 process name and config file. Defaults are production.
+APP="${APP:-aripra-revamp}"
+CONFIG="${CONFIG:-ecosystem.config.cjs}"
+
+# Safety check: the config must define the process we are about to reload,
+# so a staging deploy can never reload the live process (or the reverse).
+if [ ! -f "$CONFIG" ]; then
+  echo "✗ $CONFIG not found" >&2
+  exit 1
+fi
+if ! grep -q "name: \"$APP\"" "$CONFIG"; then
+  echo "✗ $CONFIG does not define a PM2 app named \"$APP\". Check APP and CONFIG." >&2
+  exit 1
+fi
+
+# If the process already runs, it must run from this folder. Stops a plain
+# `bash scripts/deploy.sh` in the staging folder from taking over production.
+running_cwd=$(pm2 jlist 2>/dev/null | node -e '
+  let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+    try {
+      const p = JSON.parse(s).find((x) => x.name === process.argv[1]);
+      if (p) process.stdout.write(p.pm2_env.pm_cwd || "");
+    } catch {}
+  });' "$APP" || true)
+if [ -n "$running_cwd" ] && [ "$running_cwd" != "$(pwd)" ]; then
+  echo "✗ PM2 app \"$APP\" runs from $running_cwd, not $(pwd)." >&2
+  echo "  For staging use: APP=aripra-staging CONFIG=ecosystem.staging.config.cjs bash scripts/deploy.sh" >&2
+  exit 1
+fi
+echo "→ Deploying $APP ($CONFIG) from $(pwd)"
 
 # small server (1 GB RAM): cap Node's memory so the build isn't killed.
 # Override by setting NODE_OPTIONS yourself.
@@ -38,10 +72,10 @@ echo "→ Building"
 npm run build
 
 echo "→ Reloading PM2"
-if pm2 describe aripra-revamp > /dev/null 2>&1; then
-  pm2 reload ecosystem.config.cjs --update-env
+if pm2 describe "$APP" > /dev/null 2>&1; then
+  pm2 reload "$CONFIG" --update-env
 else
-  pm2 start ecosystem.config.cjs
+  pm2 start "$CONFIG"
 fi
 pm2 save
 

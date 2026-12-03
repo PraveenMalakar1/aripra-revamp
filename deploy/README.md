@@ -41,6 +41,54 @@ cd /var/www/aripra-revamp
 bash scripts/deploy.sh
 ```
 
+## Staging (same server)
+
+A second copy of the site at `staging.yourdomain.com`, for checking changes before they go live. It has its own folder, PM2 process (`aripra-staging`) and port (3001), so it never touches production. Nginx puts it behind a password and marks it `noindex`.
+
+**Production is untouched by this.** `bash scripts/deploy.sh` with no variables still deploys production exactly as before. The script refuses to run if `APP` and `CONFIG` don't match, or if the PM2 process already runs from a different folder.
+
+### One-time setup
+
+```bash
+# 1. DNS: add an A record for staging.yourdomain.com pointing to this server's IP.
+
+# 2. Code: a separate clone
+cd /var/www
+git clone <repo-url> aripra-staging
+cd aripra-staging
+git checkout main               # or the branch you want to test
+
+# 3. Env vars
+cp .env.example .env.production && nano .env.production
+#   NEXT_PUBLIC_SITE_URL=https://staging.yourdomain.com
+#   NEXT_PUBLIC_GTM_ID=          ← keep EMPTY so test visits stay out of analytics
+
+# 4. First build + start
+APP=aripra-staging CONFIG=ecosystem.staging.config.cjs bash scripts/deploy.sh
+
+# 5. Nginx, password and HTTPS (details at the top of the file)
+sudo apt-get install -y apache2-utils
+sudo htpasswd -c /etc/nginx/.htpasswd-staging aripra
+sudo cp deploy/nginx.staging.conf.example /etc/nginx/sites-available/aripra-staging
+sudo sed -i 's/staging.example.com/staging.yourdomain.com/g' /etc/nginx/sites-available/aripra-staging
+sudo ln -s /etc/nginx/sites-available/aripra-staging /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d staging.yourdomain.com
+```
+
+### Deploying an update to staging
+
+```bash
+cd /var/www/aripra-staging
+git checkout <branch>           # only if switching branches
+APP=aripra-staging CONFIG=ecosystem.staging.config.cjs bash scripts/deploy.sh
+```
+
+### Notes
+
+- Two apps use about twice the memory. On a 1 GB server add the swap file below, and don't build staging and production at the same time.
+- `pm2 status` should list both `aripra-revamp` (3000) and `aripra-staging` (3001). Logs: `pm2 logs aripra-staging`.
+
 ## Useful PM2 commands
 
 | Command | What it does |
