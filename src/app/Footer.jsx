@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import CookieSettingsLink from './_shared/CookieSettingsLink';
+import AskAi from './_shared/AskAi';
 
 // Shared site footer (2026 Figma, node 457:243). Styles: globals.css (.site-footer).
 // Items with href: null have no destination yet and render as plain text
@@ -43,6 +44,8 @@ function FooterLink({ label, href }) {
 export default function Footer() {
   return (
     <footer className="site-footer">
+      {/* Ask AI about Aripra (Jira AM-24, founders' pick A, 2026-12-04) */}
+      <AskAi />
       <div className="site-footer-card">
         <div className="site-footer-brand">
           {/* SVG logo for dark backgrounds (from the client's Figma export, with its
@@ -80,6 +83,7 @@ export default function Footer() {
             </li>
           </ul>
         </div>
+
       </div>
 
       <div className="site-footer-bottom">
