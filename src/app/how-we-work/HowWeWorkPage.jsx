@@ -129,10 +129,17 @@ export default function HowWeWorkPage() {
                     One of our engineers has been on the same client codebase for ten years. That is not an exception. It
                     is what this model produces.
                   </p>
+                  {/* ownership: three short paragraphs (AW-3, founders, 2026-12-03) */}
                   <p>
-                    <strong>Everything built belongs to you.</strong> Every line of code, every architecture decision,
-                    every document. We don’t retain it, license it back, or use it to build something else. You run
-                    your business. We build your technology. Clean division.
+                    <strong>Everything built for you belongs to you.</strong> Your code, your data, your documentation,
+                    your business rules. We don’t keep it, license it back or reuse it for anyone else.
+                  </p>
+                  <p>
+                    What we keep is what we learned: general know-how, patterns and tooling that make the next project
+                    better.
+                  </p>
+                  <p>
+                    You run your business. We build your technology. Clean division.
                     <br /><strong>No productivity percentage. Just software built properly, that holds up under real load, and that you can hand to whoever comes next.</strong>
                   </p>
                 </div>
