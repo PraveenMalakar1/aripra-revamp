@@ -1,11 +1,14 @@
 // Single source of truth for company facts used across pages.
 export const FOUNDED_YEAR = 2011; // client corrected 2026-11-04 (was 2012, About copy AW-04)
 
-// The live site's address, used for share previews, the sitemap and
-// robots.txt. Set NEXT_PUBLIC_SITE_URL on the server once the real domain is
-// live (e.g. https://www.aripratech.com); until then this default is used.
-// TODO: confirm the final domain (2026-11-23).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://aripratech.com').replace(/\/$/, '');
+// The live site's address, used for share previews, the sitemap, robots.txt
+// and each page's canonical link. The site lives on www.aripratech.com (the
+// address without www only forwards its home page; its inner pages are still
+// the old WordPress site, 2026-12-07), so the address without www is always
+// turned into the www one, even if the server's NEXT_PUBLIC_SITE_URL says it.
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aripratech.com')
+  .replace(/\/$/, '')
+  .replace(/^https?:\/\/aripratech\.com$/, 'https://www.aripratech.com');
 export const SITE_NAME = 'Aripra Infotech';
 
 // Google Tag Manager container (founders, 2026-11-23: Tag Manager only; GA4
