@@ -7,13 +7,13 @@
    space). Here the hero doesn't fill the screen (shared .pg-hero min-height,
    content centred, so the space below the intro grew with the screen): it
    gets a fixed top (headline about where it was) and a 64px bottom, and the
-   site-wide section spacing (shared.css) is dropped, so the filters are
-   always 64px under the intro (40px on phones). */
+   site-wide section spacing (shared.css) is replaced: the filters sit 40px
+   below the hero, the same as the gap between them and the cards. */
 .site-page main > .pg-hero.pg-hero--no-dim { min-height: 0; margin-bottom: 0; padding-block: 140px 64px; }
-.site-page main > section.cs-grid-section.cs-grid-section { padding-block: 0 96px; }
+.site-page main > section.cs-grid-section.cs-grid-section { padding-block: 40px 96px; } /* 40px above the filters = the 40px below them (.csf), user 2026-12-07 */
 @media (max-width: 720px) {
   .site-page main > .pg-hero.pg-hero--no-dim { padding-block: 120px 40px; }
-  .site-page main > section.cs-grid-section.cs-grid-section { padding-block: 0 64px; }
+  .site-page main > section.cs-grid-section.cs-grid-section { padding-block: 28px 64px; } /* = .csf margin-bottom on phones */
 }
 
 /* Filters (Jira AM-5, 2026-12-07; CaseFilterGrid.jsx): one toolbar with a
