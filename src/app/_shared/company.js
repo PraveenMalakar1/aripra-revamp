@@ -10,6 +10,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.aripra
   .replace(/\/$/, '')
   .replace(/^https?:\/\/aripratech\.com$/, 'https://www.aripratech.com');
 export const SITE_NAME = 'Aripra Infotech';
+export const CONTACT_EMAIL = 'contactus@aripratech.com';
+// company page on LinkedIn (client, 2026-10-19, tracking param removed)
+export const LINKEDIN_HREF = 'https://www.linkedin.com/company/aripra-infotech-pvt-ltd/';
 
 // Google Tag Manager container (founders, 2026-11-23: Tag Manager only; GA4
 // is set up inside it, not added to the site separately, so visits aren't

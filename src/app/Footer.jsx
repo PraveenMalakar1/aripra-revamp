@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import CookieSettingsLink from './_shared/CookieSettingsLink';
 import AskAi from './_shared/AskAi';
+import { LINKEDIN_HREF } from './_shared/company';
 
 // Shared site footer (2026 Figma, node 457:243). Styles: globals.css (.site-footer).
 // Items with href: null have no destination yet and render as plain text
@@ -33,8 +34,8 @@ const COLUMNS = [
   // (founders, 2026-11-12): brand | Quick Links (two columns) | Contact
 ];
 
-// Social profiles (the Upwork rating badge was removed: founders, 2026-11-02)
-const LINKEDIN_HREF = 'https://www.linkedin.com/company/aripra-infotech-pvt-ltd/'; // client, 2026-10-19 (tracking param removed)
+// Social profiles (the Upwork rating badge was removed: founders, 2026-11-02);
+// the LinkedIn address lives in company.js (also used by OrganizationSchema).
 
 function FooterLink({ label, href }) {
   if (!href) return <span className="site-footer-link">{label}</span>;
