@@ -3,6 +3,7 @@ import "./globals.css";
 import Script from "next/script";
 import BackToTop from "./_shared/BackToTop";
 import ConsentBanner from "./_shared/ConsentBanner";
+import ClickTracker from "./_shared/ClickTracker";
 import { CONSENT_DEFAULTS_SCRIPT } from "./_shared/consent";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { SITE_URL, SITE_NAME, GTM_ID, GOOGLE_SITE_VERIFICATION } from "./_shared/company";
@@ -39,6 +40,8 @@ export default function RootLayout({ children }) {
         {children}
         <BackToTop />
         <ConsentBanner />
+        {/* button, card, menu and email clicks to Google Analytics (track.js) */}
+        <ClickTracker />
       </body>
     </html>
   );

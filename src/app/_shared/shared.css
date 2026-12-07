@@ -309,7 +309,11 @@
 /* ---- cookie consent banner (ConsentBanner.jsx; founders, 2026-11-23) ---- */
 .ck { position: fixed; z-index: 80; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 16px; width: min(440px, calc(100vw - 32px)); padding: 20px 22px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #EDE8FF, 0 18px 40px rgba(17, 2, 59, 0.18); font-family: var(--font-brand); animation: ck-in 300ms var(--ease-out-soft) both; }
 .ck-text { margin: 0; color: var(--brand-ink); font-size: 14px; line-height: 1.55; text-wrap: pretty; }
-.ck-text strong { display: block; margin-bottom: 4px; color: var(--brand-navy); font-size: 15px; }
+.ck-title { margin: 0 0 -8px; color: var(--brand-navy); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.ck-links { color: #71717A; font-size: 13px; }
+.ck-links a { color: #6C47FF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ck-links a:hover { color: var(--brand-navy); }
+.ck-links a:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; border-radius: 3px; }
 .ck-actions { display: flex; gap: 10px; }
 .ck-btn { flex: 1 1 0; justify-content: center; }
 html[data-cookie-banner] .totop { visibility: hidden; } /* the banner takes its corner until a choice is made */

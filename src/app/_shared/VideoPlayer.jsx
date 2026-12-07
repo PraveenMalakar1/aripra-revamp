@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { track } from './track';
 
 // Self-hosted video with our own controls (founders, 2026-10-30): poster +
 // play button first; a click plays with sound. Controls: seek, play/pause,
@@ -8,6 +9,8 @@ import { useRef, useState } from 'react';
 // picture-in-picture. Starting one video pauses any other on the page.
 // Used by the Careers videos and the homepage hero video. Styles: .vp-* in
 // shared.css; the frame (shape, radius) is the caller's.
+// Plays are reported to Google Analytics (track.js): video_start, then
+// video_progress at 25/50/75 % and video_complete, once each per page view.
 
 const SPEEDS = [1, 2, 0.5];
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -28,6 +31,17 @@ export default function VideoPlayer({ src, poster, label, startLabel, startPlace
   const [duration, setDuration] = useState(0);
   const [muted, setMuted] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const sent = useRef(new Set()); // analytics milestones already reported
+  const report = (key, name, extra) => {
+    if (sent.current.has(key)) return;
+    sent.current.add(key);
+    track(name, { video_title: label, video_url: src, ...extra });
+  };
+  const onProgress = (el) => {
+    if (!el.duration) return;
+    const pct = (el.currentTime / el.duration) * 100;
+    for (const m of [25, 50, 75]) if (pct >= m) report(m, 'video_progress', { video_percent: m });
+  };
 
   const v = () => ref.current;
   const start = () => { setStarted(true); v()?.play(); };
@@ -56,10 +70,12 @@ export default function VideoPlayer({ src, poster, label, startLabel, startPlace
         onContextMenu={(e) => e.preventDefault()}
         onPlay={() => {
           setPlaying(true);
+          report('start', 'video_start');
           document.querySelectorAll('.vp-el').forEach((el) => { if (el !== ref.current) el.pause(); });
         }}
         onPause={() => setPlaying(false)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => { setTime(e.currentTarget.currentTime); onProgress(e.currentTarget); }}
+        onEnded={() => report('end', 'video_complete', { video_percent: 100 })}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
       />
       {!started ? (
