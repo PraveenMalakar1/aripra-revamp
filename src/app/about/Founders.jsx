@@ -14,7 +14,7 @@ import FounderCards from './FounderCards';
 // callout only (not repeated in the body, AW-4). `bio`: the body paragraphs.
 // The card shows area + quote; the "Read more" panel shows area, role,
 // quote, then the bio.
-const FOUNDERS = [
+export const FOUNDERS = [
   {
     name: 'Mahesh Pogra',
     role: 'Mahesh heads delivery and operations.',
