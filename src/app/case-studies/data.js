@@ -12,26 +12,57 @@
 // its own address is a 404; it is only shown at the private link
 // /preview/<previewToken> (app/preview), to send to the client. To publish:
 // delete `draft` and `previewToken` (the private link then stops working).
+// Our Work filters (Jira AM-5, Akash, 2026-12-07; taxonomy finalised the same
+// day, AW-5 doc "FILTER TAXONOMY"): Industry and Type of Work. Several in one
+// row = either (OR); both rows = both (AND). The page address follows the
+// choice: ?industry=automotive,cybersecurity&type=ai-engineering, and a shared
+// address opens with those filters on. Each card lists its tags in `filters`;
+// the card's tag line is built from them too, so the two always agree. A chip
+// shows only if a published case study has it.
+// `subniche` (e.g. ?subniche=fleet-operations) is reserved for later: the
+// address keeps it, but it filters nothing until the library has 2+ cards per
+// sub-niche (AW-5). The cards' sub-niches are listed in `filters.subniche`.
+export const FILTERS = {
+  industry: {
+    label: 'Industry',
+    options: [
+      { slug: 'automotive', label: 'Automotive' },
+      { slug: 'cybersecurity', label: 'Cybersecurity' },
+      { slug: 'networking', label: 'Networking / IT' },
+      { slug: 'legal', label: 'Legal' },
+      { slug: 'events', label: 'Events' },
+    ],
+  },
+  type: {
+    label: 'Type of Work',
+    options: [
+      { slug: 'ai-engineering', label: 'AI Engineering' },
+      { slug: 'operations-automation', label: 'Operations & Automation' },
+      { slug: 'web-development', label: 'Web Development' },
+      { slug: 'mobile-app', label: 'Mobile App' },
+      { slug: 'desktop-software', label: 'Desktop Software' },
+    ],
+  },
+};
+
 export const CASE_STUDIES = [
   {
     slug: 'audiofy',
+    filters: { industry: ['automotive'], type: ['ai-engineering'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Audiofy',
     title: 'From blind management to knowing exactly what’s happening on every call.',
-    industry: 'Automotive retail',
-    services: 'AI engineering',
-    context: 'Management had no visibility into 40,000 calls a month. Now every one is scored, classified, and checked automatically.',
-    highlights: [{ value: '4 in 10', label: 'customers who were leaving, stayed' }],
+    context: 'Management had no visibility into 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
+    highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible' }], // AW-5, 2026-12-07
     href: '/case-studies/audiofy',
     image: '/case-studies/audiofy.png',
   },
   {
     slug: 'route-portal',
+    filters: { industry: ['automotive'], type: ['operations-automation', 'ai-engineering'], subniche: ['fleet-operations'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Route Portal',
     title: 'From manual payments and no visibility to a transport operation that runs itself.', // homepage copy, 2026-11-24
-    industry: 'Automotive / Fleet operations',
-    services: 'Operations software · AI engineering',
     context: 'Payments were calculated by hand. Billing patterns were invisible. Driver costs were out of control.', // founders, 2026-11-26
     highlights: [{ value: '£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
     href: '/case-studies/route-portal',
@@ -39,11 +70,10 @@ export const CASE_STUDIES = [
   },
   {
     slug: 'carplanet-website',
+    filters: { industry: ['automotive'], type: ['web-development'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Website',
     title: 'From invisible to Google to 434,000 users in six months.',
-    industry: 'Automotive retail',
-    services: 'Web development · SEO',
     context: 'The old site was a JavaScript bundle. Google found nothing. Every customer had to be paid for or referred.',
     highlights: [{ value: '14x', label: 'user growth' }, { label: 'Best Used Car Website, UK 2025.' }],
     href: '/case-studies/carplanet-website',
@@ -51,57 +81,89 @@ export const CASE_STUDIES = [
   },
   {
     slug: 'cardaddys',
+    filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['car-buying'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Cardaddys' /* client's spelling, 2026-11-26 */,
     title: 'From spreadsheets and WhatsApp to an end-to-end car acquisition pipeline.',
-    industry: 'Automotive / Car buying',
-    services: 'Operations software · Automation',
     context: 'Every stage of the buying operation leaked time. Eligibility was checked manually. Valuations were sent by hand.',
-    highlights: [{ value: '74%', label: 'of leads screened out automatically, no agent involved' }],
+    highlights: [{ value: 'Instant eligibility screening.', label: 'Full pipeline automated from lead to inventory.' }], // AW-5, 2026-12-07
     href: '/case-studies/cardaddys',
     image: '/case-studies/cardaddy.png',
   },
   {
     slug: 'autogrid',
+    filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'AutoGrid',
-    // card copy: the AW-CS-07 headline, the problem's opening lines and the
-    // "2x" stat (no separate card copy in the doc yet)
-    title: 'From manual prep sheets to a live operation that preps twice the cars.',
-    industry: 'Automotive retail',
-    services: 'Operations software · Automation',
-    context: 'CarPlanet was running its prep operation on FileMaker. As the business grew, the cracks showed.',
-    highlights: [{ value: '2x', label: 'cars through prep per month, no additional headcount' }],
+    // card copy: AW-5 index doc, card 7 (2026-12-07)
+    title: 'From FileMaker and manual prep sheets to an operation that runs twice the volume.',
+    context: 'Finance proposals took 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
+    highlights: [{ value: '45 min to 3-5 min', label: 'per finance proposal' }, { value: '2x', label: 'cars through prep, same team' }],
     href: '/case-studies/autogrid',
     image: '/case-studies/autogrid.png', // supplied 2026-12-01
   },
   {
     slug: 'casebriefco',
+    filters: { industry: ['legal'], type: ['web-development', 'ai-engineering'], subniche: ['edtech'] }, // tags: FILTERS above
     client: null,
     project: 'CaseBriefCo',
     title: 'From a physical archive to a subscription platform used by Bar exam students across the US.',
-    industry: 'Legal / EdTech',
-    services: 'Web development · AI engineering',
     context: 'A lawyer’s library of case studies, outlines, and exam materials could only reach students in a room.',
-    highlights: [{ value: '$14/month or $90/year', label: 'a lawyer’s archive, now a subscription business' }],
+    highlights: [{ value: 'Two live websites.', label: 'AI research tool built in. $14/month or $90/year.' }], // AW-5, 2026-12-07
     href: '/case-studies/casebriefco',
     image: '/case-studies/casebriefco.png',
   },
   {
     slug: 'lumabooth',
+    filters: { industry: ['events'], type: ['mobile-app', 'desktop-software'], subniche: ['photo-booth-software'] }, // tags: FILTERS above
     client: 'LumaSoft',
     project: 'LumaBooth',
-    // DRAFT card copy (not in the AW-CS-06 doc): headline, subheadline and
-    // stats taken from the case study itself, until the founders send card copy
-    title: 'Every event. Branded. Every device. One app.',
-    industry: 'Events / Photo booth software',
-    services: 'App development',
-    context: 'LumaBooth grew from a lighter iPad app into one full-featured, best-selling photo booth on iPad, iPhone and Mac, at a fraction of the price of competitor booth apps.',
-    highlights: [{ value: '4.6★', label: 'App Store rating' }, { value: '1,600+', label: 'App Store reviews' }],
+    // card copy: AW-5 index doc, card 6 (2026-12-07)
+    title: 'From a lighter iPad app to a best-selling photo booth on every Apple device.',
+    context: 'One app was Mac-only. Another was iPad-only and feature-light. Neither ran on iPhone. Building a separate app for each device would have tripled the work.',
+    highlights: [{ value: '4.6★', label: 'from 1,600+ App Store reviews' }, { value: '$18/month', label: 'against up to $189 for competitors' }],
     href: '/case-studies/lumabooth',
     image: '/case-studies/lumabooth.png', // logo supplied 2026-11-27
     draft: true,
     previewToken: '96ceb27e0e',
+  },
+  // Cards 8-10 (AW-5 index + AW-CS-08/09/10, 2026-12-07): client name withheld
+  // pending permission, shown as "IT Services and Software Company" (AW-5
+  // designer note). Published, not drafts (user, 2026-12-07).
+  // Images: logos we drew ourselves (name + icon), since the client's own
+  // logo can't be shown.
+  {
+    slug: 'network-compliance-utility',
+    filters: { industry: ['cybersecurity'], type: ['desktop-software'], subniche: ['enterprise-it'] }, // tags: FILTERS above
+    client: 'IT Services and Software Company',
+    project: 'Network Compliance Utility',
+    title: 'From unenforceable policy to automatic network compliance, without touching a single user.',
+    context: 'Devices had multiple active network connections at once. Policy said one at a time. No tool enforced it automatically.',
+    highlights: [{ value: 'Zero user action required', label: 'all connection types covered automatically across Windows and macOS' }],
+    href: '/case-studies/network-compliance-utility',
+    image: '/case-studies/network-compliance-utility.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
+  },
+  {
+    slug: 'wifi-survey-app',
+    filters: { industry: ['networking'], type: ['mobile-app'], subniche: ['wifi-tools'] }, // tags: FILTERS above
+    client: 'IT Services and Software Company',
+    project: 'Wi-Fi Site Survey App',
+    title: 'From expensive survey hardware to a professional Wi-Fi audit from the phone in your pocket.',
+    context: 'A proper Wi-Fi survey meant dedicated kit, a laptop, and a second trip to finish the report. Installers needed something faster.',
+    highlights: [{ value: 'Full PDF and HTML reports', label: 'generated on-device before leaving the site' }],
+    href: '/case-studies/wifi-survey-app',
+    image: '/case-studies/wifi-survey-app.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
+  },
+  {
+    slug: 'wifi-analysis-tool',
+    filters: { industry: ['networking'], type: ['desktop-software'], subniche: ['wifi-tools'] }, // tags: FILTERS above
+    client: 'IT Services and Software Company',
+    project: 'Wi-Fi Analysis Tool',
+    title: 'From “the Wi-Fi is slow” to a precise diagnosis in minutes.',
+    context: 'Wi-Fi problems were invisible. The tools to find them were too basic or too expensive. IT teams needed professional analysis on hardware they already owned.',
+    highlights: [{ value: '30+', label: 'data columns per network' }, { label: 'Wi-Fi 4 through Wi-Fi 7. One license, Windows and macOS.' }],
+    href: '/case-studies/wifi-analysis-tool',
+    image: '/case-studies/wifi-analysis-tool.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
   },
 ];
 

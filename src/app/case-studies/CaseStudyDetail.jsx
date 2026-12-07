@@ -8,7 +8,7 @@ import StatNumber from '../_shared/StatNumber';
 import BackStrip from './BackNav';
 import AsideFit from './AsideFit';
 import { CASE_STUDIES } from './data';
-import { CaseCard } from './CaseStudiesPage';
+import { CaseCard } from './CaseCard';
 import '../_shared/shared.css';
 import './case-study-detail.css';
 
