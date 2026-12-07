@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CALENDLY_URL } from '../_shared/company';
+import { track } from '../_shared/track';
 
 // Calendly inline booking, as a plain lazy iframe (no third-party widget
 // script). Calendly posts its content height to the parent; we use it so the
@@ -31,6 +32,9 @@ export default function CalendlyEmbed() {
         const h = parseInt(e.data.payload?.height, 10);
         if (h > 0) setHeight(Math.max(h, MIN_HEIGHT));
       }
+      // bookings to Google Analytics (track.js): time picked, then booked
+      if (e.data?.event === 'calendly.date_and_time_selected') track('book_call_started');
+      if (e.data?.event === 'calendly.event_scheduled') track('book_call');
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);

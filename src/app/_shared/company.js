@@ -9,8 +9,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://aripratech
 export const SITE_NAME = 'Aripra Infotech';
 
 // Google Tag Manager container (founders, 2026-11-23: Tag Manager only; GA4
-// G-9KW20RXEY1 is set up inside it, not added to the site separately, so
-// visits aren't counted twice). Only loads when NEXT_PUBLIC_GTM_ID is set on
+// is set up inside it, not added to the site separately, so visits aren't
+// counted twice). GA4 property "Aripra website - GA4", measurement ID
+// G-ZKRN7PEJJY (checked on the live site 2026-12-07; G-9KW20RXEY1 was the
+// old WordPress site's). Only loads when NEXT_PUBLIC_GTM_ID is set on
 // the server, which is done on the day of the domain switch (GTM-KF2R8CT), so
 // the test server never sends data. Read at build time.
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
