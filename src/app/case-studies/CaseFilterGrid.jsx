@@ -9,14 +9,11 @@ import { CaseCard } from './CaseCard';
 // page and non-matching ones are hidden, so the scroll reveal and the
 // "And many more" tile keep working. The choice lives in the address
 // (?industry=a,b&type=c), updated without a reload; read once on load.
-//
-// DEMO (2026-12-07): three layouts to choose from, switched with the
-// A / B / C buttons, shown everywhere except the live site (localhost and
-// staging, for the founders to pick). A = toolbar with dropdowns, B = tabs +
-// one chip row (default), C = filter panel. The unchosen ones get removed.
+// Layout (user, 2026-12-07, picked from three demos): one toolbar with an
+// Industry and a Type of Work dropdown of checkboxes, the result count on the
+// right, and the active filters as removable pills underneath.
 const ROWS = Object.keys(FILTERS); // ['industry', 'type']
 const EMPTY = Object.fromEntries(ROWS.map((r) => [r, []]));
-const LIVE_HOST = /(^|\.)aripratech\.com$/;
 
 function fromAddress() {
   const q = new URLSearchParams(window.location.search);
@@ -47,16 +44,7 @@ const Cross = () => (
   </svg>
 );
 
-// one chip (B and C): just the name (user, 2026-12-07: no counts)
-function Chip({ option, pressed, onClick }) {
-  return (
-    <button type="button" className={pressed ? 'csf-chip is-on' : 'csf-chip'} aria-pressed={pressed} onClick={onClick}>
-      {option.label}
-    </button>
-  );
-}
-
-// A: a dropdown of checkboxes. Opens below its button; closes on Escape,
+// A dropdown of checkboxes. Opens below its button; closes on Escape,
 // a click elsewhere, or the button again.
 function Dropdown({ row, options, on, toggle }) {
   const [open, setOpen] = useState(false);
@@ -93,39 +81,8 @@ function Dropdown({ row, options, on, toggle }) {
   );
 }
 
-// B: the chips on one line, centred when they fit. When they don't (laptops,
-// tablets, phones) the line scrolls sideways, with a fade and an arrow button
-// on whichever side has more chips (user, 2026-12-07: one line, not two).
-function ScrollRow({ label, resetKey, children }) {
-  const list = useRef(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
-  useEffect(() => {
-    const el = list.current;
-    if (!el) return undefined;
-    el.scrollLeft = 0;
-    const update = () => setEdges({ start: el.scrollLeft > 2, end: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-    update();
-    el.addEventListener('scroll', update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => { el.removeEventListener('scroll', update); ro.disconnect(); };
-  }, [resetKey]);
-  const step = (dir) => list.current?.scrollBy({ left: dir * list.current.clientWidth * 0.7, behavior: 'smooth' });
-  return (
-    <div className={`csf-strip${edges.start ? ' at-start' : ''}${edges.end ? ' at-end' : ''}`}>
-      <button type="button" className="csf-arrow csf-arrow--prev" onClick={() => step(-1)} tabIndex={-1} aria-hidden="true" hidden={!edges.start}><Chevron /></button>
-      <ul className="csf-chips csf-line" ref={list} aria-label={label}>{children}</ul>
-      <button type="button" className="csf-arrow csf-arrow--next" onClick={() => step(1)} tabIndex={-1} aria-hidden="true" hidden={!edges.end}><Chevron /></button>
-    </div>
-  );
-}
-
 export default function CaseFilterGrid({ studies, children }) {
   const [active, setActive] = useState(null); // null until the address is read
-  const [variant, setVariant] = useState('B');
-  const [demo, setDemo] = useState(false); // switcher: not on the live site (read after load)
-  useEffect(() => setDemo(!LIVE_HOST.test(window.location.hostname)), []);
-  const [tab, setTab] = useState(ROWS[0]); // B: which row's chips are showing
   useEffect(() => setActive(fromAddress()), []);
   useEffect(() => { if (active) toAddress(active); }, [active]); // address follows the chips
 
@@ -162,67 +119,22 @@ export default function CaseFilterGrid({ studies, children }) {
     </ul>
   );
 
-  let filters;
-  if (variant === 'A') {
-    filters = (
-      <div className="csf csf--a">
-        <div className="csf-bar" role="group" aria-label="Filter case studies">
-          <span className="csf-bar-label">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            Filter
-          </span>
-          {ROWS.map((r) => <Dropdown key={r} row={r} options={options[r]} on={on} toggle={toggle} />)}
-          <span className="csf-bar-spacer" />
-          {result}
-        </div>
-        {activePills}
-      </div>
-    );
-  } else if (variant === 'B') {
-    filters = (
-      <div className="csf csf--b">
-        <div className="csf-tabs" role="group" aria-label="Filter by">
-          {ROWS.map((r) => (
-            <button key={r} type="button" className={tab === r ? 'csf-tab is-on' : 'csf-tab'} aria-pressed={tab === r} onClick={() => setTab(r)}>
-              {FILTERS[r].label}
-              {on[r].length > 0 && <span className="csf-badge">{on[r].length}</span>}
-            </button>
-          ))}
-        </div>
-        <ScrollRow label={`${FILTERS[tab].label} filters`} resetKey={tab}>
-          {options[tab].map((o) => (
-            <li key={o.slug}><Chip option={o} pressed={on[tab].includes(o.slug)} onClick={() => toggle(tab, o.slug)} /></li>
-          ))}
-        </ScrollRow>
-        {/* both lists can be on at once (Industry AND Type of Work): the pills
-            show every active filter, whichever tab is open (founders, 2026-12-07) */}
-        <div className="csf-b-foot">{result}</div>
-        {activePills}
-      </div>
-    );
-  } else {
-    filters = (
-      <div className="csf csf--c" role="group" aria-label="Filter case studies">
-        <div className="csf-panel">
-          {ROWS.map((r) => (
-            <div key={r} className="csf-row">
-              <span className="csf-row-label" id={`csf-${r}`}>{FILTERS[r].label}</span>
-              <ul className="csf-chips csf-scroll" aria-labelledby={`csf-${r}`}>
-                {options[r].map((o) => (
-                  <li key={o.slug}><Chip option={o} pressed={on[r].includes(o.slug)} onClick={() => toggle(r, o.slug)} /></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="csf-panel-foot">{result}{clearBtn}</div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <>
-      <div className="hm-wrap">{filters}</div>
+      <div className="hm-wrap">
+        <div className="csf">
+          <div className="csf-bar" role="group" aria-label="Filter case studies">
+            <span className="csf-bar-label">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              Filter
+            </span>
+            {ROWS.map((r) => <Dropdown key={r} row={r} options={options[r]} on={on} toggle={toggle} />)}
+            <span className="csf-bar-spacer" />
+            {result}
+          </div>
+          {activePills}
+        </div>
+      </div>
 
       <ul className="hm-wrap cs-grid">
         {studies.map((s) => <CaseCard key={s.slug} study={s} hidden={!matches(s, on)} />)}
@@ -234,15 +146,6 @@ export default function CaseFilterGrid({ studies, children }) {
         )}
         {children /* the "And many more" tile */}
       </ul>
-
-      {demo && (
-        <div className="csf-demo" role="group" aria-label="Filter layout demo">
-          <span>Filters</span>
-          {['A', 'B', 'C'].map((v) => (
-            <button key={v} type="button" aria-pressed={variant === v} onClick={() => setVariant(v)}>{v}</button>
-          ))}
-        </div>
-      )}
     </>
   );
 }

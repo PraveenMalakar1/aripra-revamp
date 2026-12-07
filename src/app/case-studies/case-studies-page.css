@@ -3,31 +3,32 @@
 
 .cs-hero-lead { margin: 0; color: var(--brand-ink); font-size: 16px; line-height: 1.5; text-wrap: balance; }
 
-.cs-grid-section { padding: 80px 0 96px; }
-/* Filters (Jira AM-5, 2026-12-07). Shared bits, then the three demo layouts
-   (CaseFilterGrid.jsx: A toolbar + dropdowns, B tabs + one chip row, C panel). */
-.cs-grid-section { padding-top: 64px; }
+/* filters sit close under the hero intro (user, 2026-12-07: too much white
+   space). Here the hero doesn't fill the screen (shared .pg-hero min-height,
+   content centred, so the space below the intro grew with the screen): it
+   gets a fixed top (headline about where it was) and a 64px bottom, and the
+   site-wide section spacing (shared.css) is dropped, so the filters are
+   always 64px under the intro (40px on phones). */
+.site-page main > .pg-hero.pg-hero--no-dim { min-height: 0; margin-bottom: 0; padding-block: 140px 64px; }
+.site-page main > section.cs-grid-section.cs-grid-section { padding-block: 0 96px; }
+@media (max-width: 720px) {
+  .site-page main > .pg-hero.pg-hero--no-dim { padding-block: 120px 40px; }
+  .site-page main > section.cs-grid-section.cs-grid-section { padding-block: 0 64px; }
+}
+
+/* Filters (Jira AM-5, 2026-12-07; CaseFilterGrid.jsx): one toolbar with a
+   dropdown per filter and the result count, active filters as pills below */
 .csf { margin-bottom: 40px; color: var(--brand-navy); }
 .csf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.csf-result { margin: 0; color: #5B5B6B; font-size: 14px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.csf-result { margin: 0; padding-right: 14px; color: #5B5B6B; font-size: 14px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .csf-result strong { color: var(--brand-navy); font-weight: 700; }
 .csf-clear { padding: 4px 2px; border: 0; background: none; color: #6C47FF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .csf-clear:hover { text-decoration: underline; text-underline-offset: 3px; }
 .csf-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 9999px; background: #6C47FF; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1; }
-:is(.csf-chip, .csf-dd-btn, .csf-tab, .csf-pill, .csf-clear):focus-visible { outline: 2px solid #6C47FF; outline-offset: 2px; }
-
-/* chip (B, C) */
-.csf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.csf-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: 9999px; background: #fff; box-shadow: inset 0 0 0 1px #E4E0F5; color: var(--brand-navy); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 120ms ease; }
-.csf-chip:hover { box-shadow: inset 0 0 0 1px #B9A8FF; background: #FCFBFF; }
-.csf-chip:active { transform: scale(0.97); }
-.csf-chip.is-on { background: var(--brand-navy); box-shadow: none; color: #fff; }
-
-/* A: one toolbar, a dropdown per filter, the count on the right */
+:is(.csf-dd-btn, .csf-pill, .csf-clear):focus-visible { outline: 2px solid #6C47FF; outline-offset: 2px; }
 .csf-bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px #ECE9F6, 0 10px 30px -12px rgba(23, 10, 70, 0.14); }
 .csf-bar-label { display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; color: #5B5B6B; font-size: 14px; font-weight: 600; }
 .csf-bar-spacer { flex: 1; }
-.csf--a .csf-result { padding-right: 14px; }
 .csf-dd { position: relative; }
 .csf-dd-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border: 0; border-radius: 9999px; background: #F6F4FC; color: var(--brand-navy); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; }
 .csf-dd-btn:hover, .csf-dd-btn[aria-expanded="true"] { background: #EDE8FF; }
@@ -44,65 +45,19 @@
 .csf-pill:hover { background: #E8E1FF; }
 .csf-pill-row { color: #6C47FF; font-weight: 500; }
 
-/* B: switch between the two lists, one centred chip row */
-.csf--b { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.csf-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 9999px; background: #F3F0FF; }
-.csf-tab { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border: 0; border-radius: 9999px; background: none; color: #5B5B6B; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease; }
-.csf-tab.is-on { background: #fff; color: var(--brand-navy); box-shadow: 0 1px 2px rgba(23, 10, 70, 0.08), 0 4px 12px -4px rgba(23, 10, 70, 0.12); }
-/* one line of chips: centred when it fits, scrolls sideways when it doesn't */
-.csf-strip { position: relative; align-self: stretch; }
-.csf-line { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 4px; overscroll-behavior-x: contain; }
-.csf-line::-webkit-scrollbar { display: none; }
-/* auto margins centre the line, but (unlike justify-content: center) never cut off its start when it overflows */
-.csf-line > li:first-child { margin-left: auto; }
-.csf-line > li:last-child { margin-right: auto; }
-.csf--b .csf-chip { padding-inline: 15px; font-size: 13.5px; }
-.csf-strip.at-start .csf-line { mask-image: linear-gradient(90deg, transparent, #000 56px); }
-.csf-strip.at-end .csf-line { mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
-.csf-strip.at-start.at-end .csf-line { mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
-.csf-arrow { position: absolute; z-index: 1; top: 50%; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px #E4E0F5, 0 4px 12px -4px rgba(23, 10, 70, 0.2); color: var(--brand-navy); cursor: pointer; transform: translateY(-50%); }
-.csf-arrow[hidden] { display: none; }
-.csf-arrow:hover { box-shadow: 0 0 0 1px #B9A8FF, 0 4px 12px -4px rgba(23, 10, 70, 0.2); }
-.csf-arrow--prev { left: 0; }
-.csf-arrow--prev svg { transform: rotate(90deg); }
-.csf-arrow--next { right: 0; }
-.csf-arrow--next svg { transform: rotate(-90deg); }
-.csf-b-foot { display: flex; align-items: center; gap: 12px; min-height: 28px; }
-.csf--b { gap: 16px; }
-.csf--b .csf-active { justify-content: center; margin: 0; padding: 0; }
-
-/* C: a soft panel, label column + chips, count and clear in the footer */
-.csf-panel { display: flex; flex-direction: column; padding: 8px 24px; border-radius: 20px; background: #FAF9FE; box-shadow: inset 0 0 0 1px #EEEAF8; }
-.csf-row { display: grid; grid-template-columns: 136px 1fr; align-items: center; gap: 16px; padding: 14px 0; }
-.csf-row + .csf-row { border-top: 1px solid #ECE8F7; }
-.csf-row-label { color: #5B5B6B; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.csf-panel-foot { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 0 8px; border-top: 1px solid #ECE8F7; }
-
 .cs-card[hidden] { display: none; }
 .cs-empty { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 24px; border-radius: 16px; background: #FAF7FF; color: var(--brand-navy); font-size: 15px; }
 .cs-empty p { margin: 0; }
 
-/* phones: chip rows scroll sideways instead of stacking up */
 @media (max-width: 720px) {
-  .csf-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 28px), transparent); }
-  .csf-scroll::-webkit-scrollbar { display: none; }
-  .csf-arrow { display: none; } /* phones: swipe */
+  .csf { margin-bottom: 28px; }
   .csf-bar { position: relative; flex-wrap: wrap; padding: 8px; border-radius: 20px; }
   /* dropdowns open across the whole bar, so the right-hand one stays on screen */
   .csf-dd { position: static; }
   .csf-dd-panel { left: 0; right: 0; width: auto; min-width: 0; max-width: none; top: 56px; }
   .csf-bar-label, .csf-bar-spacer { display: none; }
-  .csf--a .csf-result { width: 100%; padding: 4px 8px 2px; }
-  .csf-panel { padding: 4px 16px; }
-  .csf-row { grid-template-columns: 1fr; gap: 10px; }
-  .csf-panel .csf-scroll { margin-inline: -16px; padding-inline: 16px; }
+  .csf-result { width: 100%; padding: 4px 8px 2px; }
 }
-
-/* localhost-only switcher for the three demo layouts */
-.csf-demo { position: fixed; z-index: 60; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 9999px; background: var(--brand-navy); color: #fff; font-size: 13px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 12px 30px -10px rgba(23, 10, 70, 0.5); }
-.csf-demo span { margin-right: 6px; opacity: 0.7; }
-.csf-demo button { width: 32px; height: 32px; border: 0; border-radius: 9999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
-.csf-demo button[aria-pressed="true"] { background: #fff; color: var(--brand-navy); }
 
 .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-block: 0; padding: 0; list-style: none; }
 
@@ -139,7 +94,6 @@
 
 @media (max-width: 1100px) { .cs-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
 @media (max-width: 720px) {
-  .cs-grid-section { padding: 56px 0 64px; }
   .cs-more { padding: 32px 20px; }
   .cs-more-text { font-size: 16px; }
   .cs-grid { grid-template-columns: 1fr; gap: 16px; }
