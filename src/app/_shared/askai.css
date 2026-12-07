@@ -1,0 +1,23 @@
+/* "Ask AI about Aripra" (AskAi.jsx; Jira AM-24): centred above the footer
+   card, no card of its own. The logos bob gently in a slow wave, one after
+   another (continuous, off for reduced motion); the li moves, so the chip's
+   own hover lift still works. */
+.site-footer .askai-band { max-width: calc(var(--site-max) - 40px); margin: 0 auto; padding: 16px 20px 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.site-footer .askai-band h2 { margin: 0; color: var(--brand-navy); font-size: 22px; font-weight: 600; line-height: 1.3; }
+.site-footer ul.askai-icons { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; } /* beats the footer's own list style */
+.site-footer .askai-icons li { animation: askai-bob 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.3s); }
+@keyframes askai-bob { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+.askai-chip { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #E4E0F5, 0 1px 2px rgba(17, 2, 59, 0.06); transition: transform 180ms var(--ease-out-soft), box-shadow 180ms ease; }
+.askai-chip img { display: block; }
+.askai-chip:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px #6C47FF, 0 8px 18px rgba(108, 71, 255, 0.18); }
+.askai-chip:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .site-footer .askai-band { padding: 8px 0 32px; }
+  .site-footer ul.askai-icons { gap: 8px; }
+  .askai-chip { width: 42px; height: 42px; } /* all six on one line */
+}
+@media (prefers-reduced-motion: reduce) {
+  .askai-chip { transition: none; }
+  .site-footer .askai-icons li { animation: none; }
+}
