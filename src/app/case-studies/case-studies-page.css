@@ -20,15 +20,12 @@
    dropdown per filter and the result count, active filters as pills below */
 .csf { margin-bottom: 40px; color: var(--brand-navy); }
 .csf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.csf-result { margin: 0; padding-right: 14px; color: #5B5B6B; font-size: 14px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.csf-result strong { color: var(--brand-navy); font-weight: 700; }
 .csf-clear { padding: 4px 2px; border: 0; background: none; color: #6C47FF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .csf-clear:hover { text-decoration: underline; text-underline-offset: 3px; }
 .csf-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 9999px; background: #6C47FF; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1; }
 :is(.csf-dd-btn, .csf-pill, .csf-clear):focus-visible { outline: 2px solid #6C47FF; outline-offset: 2px; }
 .csf-bar { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px #ECE9F6, 0 10px 30px -12px rgba(23, 10, 70, 0.14); }
 .csf-bar-label { display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; color: #5B5B6B; font-size: 14px; font-weight: 600; }
-.csf-bar-spacer { flex: 1; }
 .csf-dd { position: relative; }
 .csf-dd-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 16px; border: 0; border-radius: 9999px; background: #F6F4FC; color: var(--brand-navy); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background-color 160ms ease; }
 .csf-dd-btn:hover, .csf-dd-btn[aria-expanded="true"] { background: #EDE8FF; }
@@ -46,6 +43,7 @@
 .csf-pill-row { color: #6C47FF; font-weight: 500; }
 
 .cs-card[hidden] { display: none; }
+.cs-grid.is-filtered > .cs-more { display: none; } /* "And many more": unfiltered view only (AM-5, 2026-12-08) */
 .cs-empty { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 24px; border-radius: 16px; background: #FAF7FF; color: var(--brand-navy); font-size: 15px; }
 .cs-empty p { margin: 0; }
 
@@ -55,8 +53,7 @@
   /* dropdowns open across the whole bar, so the right-hand one stays on screen */
   .csf-dd { position: static; }
   .csf-dd-panel { left: 0; right: 0; width: auto; min-width: 0; max-width: none; top: 56px; }
-  .csf-bar-label, .csf-bar-spacer { display: none; }
-  .csf-result { width: 100%; padding: 4px 8px 2px; }
+  .csf-bar-label { display: none; }
 }
 
 .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-block: 0; padding: 0; list-style: none; }
@@ -79,6 +76,34 @@
 .cs-card-cta { color: #6C47FF; font-size: 14px; font-weight: 600; line-height: 1.5; }
 .cs-card-cta.is-soon { color: #A1A1AA; cursor: default; }
 
+/* New card (Jira AM-5 design update; founders 2026-12-08: a photo on every
+   card, logo in a bottom corner; CaseCard.jsx NewCard): full-bleed photo, tags
+   as white see-through pills along the top, white logo bottom left or right,
+   each over a soft dark fade so they read on any photo. Body: headline,
+   "Company | Product", divider, teaser, stat, link. */
+.cs-thumb { position: relative; align-self: stretch; aspect-ratio: 1680 / 960; margin-bottom: 4px; border-radius: 12px; overflow: hidden; background: var(--brand-navy); isolation: isolate; }
+.cs-thumb > img { object-fit: cover; transition: transform 600ms var(--ease-out-soft); }
+.cs-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 3, 32, 0.5) 0%, rgba(10, 3, 32, 0) 36%, rgba(10, 3, 32, 0) 52%, rgba(10, 3, 32, 0.72) 100%); pointer-events: none; }
+.cs-thumb-tags { position: absolute; z-index: 1; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cs-thumb-tags li { padding: 4px 10px; border-radius: 9999px; background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; }
+/* logo box: up to 40% wide and 12% tall; contain keeps each logo whole */
+.cs-thumb-logo { position: absolute; z-index: 1; bottom: 14px; width: 40%; height: 12%; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35)); }
+.cs-thumb-logo img { object-fit: contain; }
+.cs-thumb--logo-left .cs-thumb-logo { left: 16px; }
+.cs-thumb--logo-left .cs-thumb-logo img { object-position: left bottom; }
+.cs-thumb--logo-right .cs-thumb-logo { right: 16px; }
+.cs-thumb--logo-right .cs-thumb-logo img { object-position: right bottom; }
+.cs-card-head { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #EDEAF5; }
+.cs-card-by { margin: 0; color: #5B5B6B; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.cs-card-by span { margin-inline: 4px; color: #C9C6D6; }
+.cs-card:has(.cs-card-link):hover .cs-thumb > img { transform: scale(1.04); }
+
+/* localhost-only switcher: new card vs current card (CaseFilterGrid.jsx) */
+.csf-demo { position: fixed; z-index: 60; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 14px; border-radius: 9999px; background: var(--brand-navy); color: #fff; font-size: 13px; font-weight: 600; transform: translateX(-50%); box-shadow: 0 12px 30px -10px rgba(23, 10, 70, 0.5); }
+.csf-demo span { margin-right: 6px; opacity: 0.7; white-space: nowrap; }
+.csf-demo button { height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.csf-demo button[aria-pressed="true"] { background: #fff; color: var(--brand-navy); }
+
 /* "and many more" tile: the grid's last slot, as tall as the cards beside it */
 .cs-more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 32px 28px; border-radius: 16px; background: linear-gradient(135deg, #F7F3FF, #EFE9FF); box-shadow: inset 0 0 0 1px #E6DEFF; text-align: center; }
 .cs-more-text { max-width: 340px; margin: 0; color: var(--brand-ink); font-size: 18px; line-height: 1.55; text-wrap: balance; }
@@ -98,7 +123,7 @@
   .cs-more-text { font-size: 16px; }
   .cs-grid { grid-template-columns: 1fr; gap: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .cs-card, .cs-card-media img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-card, .cs-card-media img, .cs-thumb > img { transition: none; } }
 /* first row is part of the first screen: it rises in on load with the hero
    instead of waiting for a scroll (it looked like empty boxes; founders) */
 @media (prefers-reduced-motion: no-preference) {

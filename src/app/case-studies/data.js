@@ -19,6 +19,11 @@
 // address opens with those filters on. Each card lists its tags in `filters`;
 // the card's tag line is built from them too, so the two always agree. A chip
 // shows only if a published case study has it.
+// Card thumbnails (Jira AM-5 design update, 2026-12-07; founders 2026-12-08:
+// a photo on every card, the logo in a bottom corner; CaseCard.jsx):
+// `photo` = full-bleed industry photo, 1680x960 (Unsplash, free licence);
+// `logo` = the logo in white (made from `image`: pale background removed,
+// logo turned white), laid over the photo. `image` is the old card's picture.
 // `subniche` (e.g. ?subniche=fleet-operations) is reserved for later: the
 // address keeps it, but it filters nothing until the library has 2+ cards per
 // sub-niche (AW-5). The cards' sub-niches are listed in `filters.subniche`.
@@ -56,6 +61,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible' }], // AW-5, 2026-12-07
     href: '/case-studies/audiofy',
     image: '/case-studies/audiofy.png',
+    logo: '/case-studies/on-dark/audiofy.png',
+    photo: '/case-studies/photos/audiofy.jpg',
   },
   {
     slug: 'route-portal',
@@ -67,6 +74,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
     href: '/case-studies/route-portal',
     image: '/case-studies/route-portal.png',
+    logo: '/case-studies/on-dark/route-portal.png',
+    photo: '/case-studies/photos/route-portal.jpg',
   },
   {
     slug: 'carplanet-website',
@@ -78,6 +87,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '14x', label: 'user growth' }, { label: 'Best Used Car Website, UK 2025.' }],
     href: '/case-studies/carplanet-website',
     image: '/case-studies/carplanet-website.png',
+    logo: '/case-studies/on-dark/carplanet-website.png',
+    photo: '/case-studies/photos/carplanet-website.jpg',
   },
   {
     slug: 'cardaddys',
@@ -89,6 +100,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: 'Instant eligibility screening.', label: 'Full pipeline automated from lead to inventory.' }], // AW-5, 2026-12-07
     href: '/case-studies/cardaddys',
     image: '/case-studies/cardaddy.png',
+    logo: '/case-studies/on-dark/cardaddy.png',
+    photo: '/case-studies/photos/cardaddys.jpg',
   },
   {
     slug: 'autogrid',
@@ -101,6 +114,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '45 min to 3-5 min', label: 'per finance proposal' }, { value: '2x', label: 'cars through prep, same team' }],
     href: '/case-studies/autogrid',
     image: '/case-studies/autogrid.png', // supplied 2026-12-01
+    logo: '/case-studies/on-dark/autogrid.png',
+    photo: '/case-studies/photos/autogrid.jpg',
   },
   {
     slug: 'casebriefco',
@@ -112,6 +127,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: 'Two live websites.', label: 'AI research tool built in. $14/month or $90/year.' }], // AW-5, 2026-12-07
     href: '/case-studies/casebriefco',
     image: '/case-studies/casebriefco.png',
+    logo: '/case-studies/on-dark/casebriefco.png',
+    photo: '/case-studies/photos/casebriefco.jpg',
   },
   {
     slug: 'lumabooth',
@@ -124,6 +141,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '4.6★', label: 'from 1,600+ App Store reviews' }, { value: '$18/month', label: 'against up to $189 for competitors' }],
     href: '/case-studies/lumabooth',
     image: '/case-studies/lumabooth.png', // logo supplied 2026-11-27
+    logo: '/case-studies/on-dark/lumabooth.png',
+    photo: '/case-studies/photos/lumabooth.jpg',
     draft: true,
     previewToken: '96ceb27e0e',
   },
@@ -142,6 +161,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: 'Zero user action required', label: 'all connection types covered automatically across Windows and macOS' }],
     href: '/case-studies/network-compliance-utility',
     image: '/case-studies/network-compliance-utility.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
+    photo: '/case-studies/photos/network-compliance-utility.jpg',
+    logo: '/case-studies/on-dark/network-compliance-utility.png', // our own logo, in white
   },
   {
     slug: 'wifi-survey-app',
@@ -153,6 +174,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: 'Full PDF and HTML reports', label: 'generated on-device before leaving the site' }],
     href: '/case-studies/wifi-survey-app',
     image: '/case-studies/wifi-survey-app.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
+    photo: '/case-studies/photos/wifi-survey-app.jpg',
+    logo: '/case-studies/on-dark/wifi-survey-app.png', // our own logo, in white
   },
   {
     slug: 'wifi-analysis-tool',
@@ -164,6 +187,8 @@ export const CASE_STUDIES = [
     highlights: [{ value: '30+', label: 'data columns per network' }, { label: 'Wi-Fi 4 through Wi-Fi 7. One license, Windows and macOS.' }],
     href: '/case-studies/wifi-analysis-tool',
     image: '/case-studies/wifi-analysis-tool.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
+    photo: '/case-studies/photos/wifi-analysis-tool.jpg',
+    logo: '/case-studies/on-dark/wifi-analysis-tool.png', // our own logo, in white
   },
 ];
 
