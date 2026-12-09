@@ -103,10 +103,6 @@ const lumaBooth = {
       "Embedded team, alongside LumaSoft’s own senior engineers"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Core stack",
       "Swift, Objective-C, SwiftUI, UIKit, AVFoundation, Metal"
     ]

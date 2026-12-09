@@ -96,10 +96,6 @@ const wifiAnalysis = {
       "Windows and macOS"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Core stack",
       "C#, .NET Framework, Windows wireless APIs"
     ]

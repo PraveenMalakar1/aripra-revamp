@@ -67,10 +67,6 @@ const caseBriefCo = {
       "USA"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Core stack",
       "React · Node.js · Stripe"
     ],

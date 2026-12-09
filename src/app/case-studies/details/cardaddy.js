@@ -95,10 +95,6 @@ const carDaddy = {
       "Cardaddys + Buyer Portal - Car Acquisition Platform"
     ],
     [
-      "Status",
-      "Live (frontend rebuild in progress)"
-    ],
-    [
       "Core stack",
       "Node.js · TypeScript · Express · MongoDB · Socket.IO · JWT · AWS EC2 · PM2"
     ],

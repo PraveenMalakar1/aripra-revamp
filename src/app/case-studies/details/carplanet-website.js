@@ -100,10 +100,6 @@ const carPlanetWebsite = {
       "CarPlanet Website Rebuild"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Core stack",
       "Next.js · Node.js · MySQL"
     ],

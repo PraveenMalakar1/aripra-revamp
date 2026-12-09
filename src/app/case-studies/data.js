@@ -139,14 +139,14 @@ export const CASE_STUDIES = [
     previewToken: '96ceb27e0e',
   },
   // Cards 8-10 (AW-5 index + AW-CS-08/09/10, 2026-12-07): client name withheld
-  // pending permission, shown as "IT Services and Software Company" (AW-5
+  // pending permission, shown as "A cybersecurity company" (user, 2026-12-09; was "IT Services and Software Company" per AW-5
   // designer note). Published, not drafts (user, 2026-12-07).
   // Images: logos we drew ourselves (name + icon), since the client's own
   // logo can't be shown.
   {
     slug: 'network-compliance-utility',
     filters: { industry: ['cybersecurity'], type: ['desktop-software'], subniche: ['enterprise-it'] }, // tags: FILTERS above
-    client: 'IT Services and Software Company',
+    client: 'A cybersecurity company',
     project: 'Network Compliance Utility',
     title: 'From unenforceable policy to automatic network compliance, without touching a single user.',
     context: 'Devices had multiple active network connections at once. Policy said one at a time. No tool enforced it automatically.',
@@ -158,7 +158,7 @@ export const CASE_STUDIES = [
   {
     slug: 'wifi-survey-app',
     filters: { industry: ['networking'], type: ['mobile-app'], subniche: ['wifi-tools'] }, // tags: FILTERS above
-    client: 'IT Services and Software Company',
+    client: 'A cybersecurity company',
     project: 'Wi-Fi Site Survey App',
     title: 'From expensive survey hardware to a professional Wi-Fi audit from the phone in your pocket.',
     context: 'A proper Wi-Fi survey meant dedicated kit, a laptop, and a second trip to finish the report. Installers needed something faster.',
@@ -170,7 +170,7 @@ export const CASE_STUDIES = [
   {
     slug: 'wifi-analysis-tool',
     filters: { industry: ['networking'], type: ['desktop-software'], subniche: ['wifi-tools'] }, // tags: FILTERS above
-    client: 'IT Services and Software Company',
+    client: 'A cybersecurity company',
     project: 'Wi-Fi Analysis Tool',
     title: 'From “the Wi-Fi is slow” to a precise diagnosis in minutes.',
     context: 'Wi-Fi problems were invisible. The tools to find them were too basic or too expensive. IT teams needed professional analysis on hardware they already owned.',

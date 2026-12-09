@@ -110,10 +110,6 @@ const routePortal = {
       "Dedicated engineering team"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Stack",
       "Node.js · TypeScript · MongoDB · Next.js · Socket.IO · Gemini · Google Maps API · AWS · OAuth 2.1 · MCP analytics servers"
     ]

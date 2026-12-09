@@ -83,10 +83,6 @@ const networkCompliance = {
       "Windows and macOS"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Core stack",
       "C#, .NET Framework 4.5+, Windows Services, MSI installer"
     ]

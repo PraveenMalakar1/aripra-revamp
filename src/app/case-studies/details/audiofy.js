@@ -95,10 +95,6 @@ const audiofy = {
       "Audiofy - AI Call Intelligence Platform"
     ],
     [
-      "Status",
-      "Live"
-    ],
-    [
       "Frontend",
       "React.js"
     ],

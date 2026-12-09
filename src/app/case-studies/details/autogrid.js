@@ -84,10 +84,6 @@ const autoGrid = {
     [
       "Engagement",
       "Dedicated engineering team"
-    ],
-    [
-      "Status",
-      "Live"
     ]
   ]
 };
