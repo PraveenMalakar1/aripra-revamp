@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useInView } from 'motion/react';
 import { PUBLISHED_CASE_STUDIES } from '../case-studies/data';
 import KeyStat from '../case-studies/KeyStat';
+import CaseThumb from '../case-studies/CaseThumb';
 import MomentsCarousel from './MomentsCarousel';
 
 // Homepage case-study spotlight (founders' pick "B", 2026-10-19): every study
 // from the Our Work page; the centre card is large, its neighbours fan out
-// smaller. Card = logo, client · project, the study's headline and its key
+// smaller. Card = photo with tags (CaseThumb), client · project, the study's headline and its key
 // numbers (`highlights`, homepage copy v4; data in case-studies/data.js),
 // linking to the detail page. Under the cards, one line: the carousel
 // controls and "See all our work →".
@@ -30,9 +30,8 @@ const name = (s) => (s.client ? `${s.client} · ${s.project}` : s.project);
 function CardBody({ s }) {
   return (
     <>
-      <span className="csx-logo">
-        {s.image && <Image src={s.image} alt={`${s.project} logo`} fill sizes="420px" />}
-      </span>
+      {/* the case study's photo + tags, as on Our Work (AM-5, founders 2026-12-08) */}
+      <CaseThumb study={s} sizes="420px" className="csx-logo" />
       <span className="csx-card-body">
         <span className="csx-card-name">{name(s)}</span>
         <span className="csx-card-title">{s.title}</span>

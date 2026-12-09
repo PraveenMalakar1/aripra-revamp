@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import Nav from '../Nav';
 import Footer from '../Footer';
@@ -9,8 +8,10 @@ import BackStrip from './BackNav';
 import AsideFit from './AsideFit';
 import { CASE_STUDIES } from './data';
 import { CaseCard } from './CaseCard';
+import CaseThumb from './CaseThumb';
 import '../_shared/shared.css';
 import './case-study-detail.css';
+import './case-studies-page.css'; // the Our Work card styles, for the preview's card
 
 // Case study detail template (layout: Figma "Case study - detail page", node
 // 690:303; copy: the AW-CS-0x documents). Content comes from
@@ -24,7 +25,9 @@ import './case-study-detail.css';
 const paras = (list, className) => list.map((p) => <p key={p.slice(0, 40)} className={className}>{p}</p>);
 
 // `preview`: the private client preview (app/preview): adds the study's
-// Our Work card at the end, so the client approves both.
+// Our Work card at the end, so the client approves both. Just a heading and
+// the card: the "private preview" note went (founders' LumaBooth review,
+// 2026-12-09), the card came back the same day (user).
 export default function CaseStudyDetail({ study, preview = false }) {
   const { slug, name, badge, title, subtitle, stats, client, problem, builtIntro, features, outcome, quote, facts, layout } = study;
   // Sidebar layout (LumaBooth first, 2026-11-27; every case study since
@@ -32,9 +35,10 @@ export default function CaseStudyDetail({ study, preview = false }) {
   // facts) on the right. `layout: 'classic'` in a details file brings back
   // the older centred layout for that study.
   const sidebar = layout !== 'classic';
-  // the project image (logo) is shared with the listing card (./data.js)
+  // the picture beside the story = the study's card photo, without the tags
+  // (CaseThumb.jsx; was the logo until 2026-12-09, user): ./data.js `photo`
   const card = CASE_STUDIES.find((c) => c.slug === slug);
-  const image = card?.image;
+  const image = card?.photo;
   return (
     <MotionProvider>
       <div className={sidebar ? 'site-page cd-layout-sidebar' : 'site-page'}>
@@ -78,9 +82,7 @@ export default function CaseStudyDetail({ study, preview = false }) {
                     {paras(client, 'cd-lead')}
                   </div>
                   {image && (
-                    <div className="cd-client-image hm-reveal">
-                      <Image src={image} alt={`${name} logo`} fill sizes="(max-width: 1100px) 90vw, 440px" />
-                    </div>
+                    <CaseThumb study={card} sizes="(max-width: 1100px) 90vw, 440px" className="cd-client-image hm-reveal" tags={false} />
                   )}
                 </div>
               </div>
@@ -119,7 +121,11 @@ export default function CaseStudyDetail({ study, preview = false }) {
             </div>
           </section>
 
-          {facts && (
+          {/* Build facts box at the end: classic layout only. The sidebar layout
+              has them once, in the aside (on phones and tablets the aside shows
+              at the end instead), so the page doesn't list them twice
+              (founders' LumaBooth review, 2026-12-09). */}
+          {facts && !sidebar && (
             <section className="cd-section cd-facts-section" aria-labelledby="cd-facts-title">
               <div className="hm-wrap cd-col">
                 <div className="cd-facts hm-reveal">
@@ -141,12 +147,11 @@ export default function CaseStudyDetail({ study, preview = false }) {
           )}
           </div>
           {sidebar && (
-            <aside className="cd-aside" aria-label="At a glance">
+            <aside className="cd-aside" aria-labelledby="cd-aside-title">
               {image && (
-                <div className="cd-aside-logo">
-                  <Image src={image} alt="" fill sizes="340px" />
-                </div>
+                <CaseThumb study={card} sizes="340px" className="cd-aside-logo" tags={false} />
               )}
+              <h2 id="cd-aside-title" className="cd-aside-title">Build facts</h2>
               {facts && (
                 <dl className="cd-aside-facts">
                   {facts.map(([label, value]) => (
@@ -157,12 +162,18 @@ export default function CaseStudyDetail({ study, preview = false }) {
             </aside>
           )}
           </div>
+          {sidebar && (
+            <div className="hm-wrap cd-col cd-back-wrap">
+              <Link href="/case-studies" className="hm-learn cd-back hm-reveal">
+                <span className="cd-back-arrow" aria-hidden="true">←</span> Back to case studies
+              </Link>
+            </div>
+          )}
 
           {preview && card && (
             <section className="cd-section cd-preview" aria-labelledby="cd-preview-title">
               <div className="hm-wrap cd-col">
-                <h2 id="cd-preview-title" className="cd-h2 hm-reveal">How it will appear on our Our Work page</h2>
-                <p className="cd-lead hm-reveal">This is a private preview. The case study isn’t public yet.</p>
+                <h2 id="cd-preview-title" className="cd-h2 hm-reveal">How it appears on the Our Work page</h2>
               </div>
               <ul className="hm-wrap cs-grid cd-preview-grid">
                 <CaseCard study={{ ...card, href: '#cd-title' }} />

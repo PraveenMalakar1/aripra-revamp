@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import KeyStat from './KeyStat';
+import CaseThumb from './CaseThumb';
 import { FILTERS } from './data';
 
 const SIZES = '(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 380px';
@@ -10,32 +11,20 @@ const label = (row, slug) => FILTERS[row].options.find((o) => o.slug === slug)?.
 // detail page and the client preview. `hidden`: filtered out on Our Work.
 // `design`: 'new' (Jira AM-5 design update; founders, 2026-12-08) or 'old'
 // (the card before it; kept for the localhost demo switcher on Our Work until
-// the new one is approved). `logoSide`: which bottom corner the logo sits in.
-export function CaseCard({ study, hidden = false, design = 'new', logoSide = 'left' }) {
-  return design === 'old' ? <OldCard study={study} hidden={hidden} /> : <NewCard study={study} hidden={hidden} logoSide={logoSide} />;
+// the new one is approved).
+export function CaseCard({ study, hidden = false, design = 'new' }) {
+  return design === 'old' ? <OldCard study={study} hidden={hidden} /> : <NewCard study={study} hidden={hidden} />;
 }
 
-// New card (AM-5): every thumbnail is a full-bleed industry photo (data.js
-// `photo`), the tags as white see-through pills along its top and the logo in
-// white in a bottom corner (data.js `logo`). The tags live here only. Body:
-// headline, "Company | Product", a divider, the problem teaser, the key stat,
-// the link.
-function NewCard({ study, hidden, logoSide }) {
-  const { client, project, title, context, highlights, logo, photo, href } = study;
-  const tags = ['industry', 'type'].flatMap((row) => (study.filters?.[row] || []).map((slug) => label(row, slug))).filter(Boolean);
+// New card (AM-5): the thumbnail is the case study's photo with its tags on
+// top (CaseThumb.jsx; no logo, founders 2026-12-08); the tags live there only.
+// Body: headline, "Company | Product", a divider, the problem teaser, the key
+// stat, the link.
+function NewCard({ study, hidden }) {
+  const { client, project, title, context, highlights, href } = study;
   return (
     <li className="cs-card cs-card--v2 hm-reveal" hidden={hidden}>
-      <div className={`cs-thumb cs-thumb--logo-${logoSide}`}>
-        {photo && <Image src={photo} alt="" fill sizes={SIZES} />}
-        <ul className="cs-thumb-tags" aria-label="Tags">
-          {tags.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-        {logo && (
-          <span className="cs-thumb-logo">
-            <Image src={logo} alt={client ? `${project} by ${client}` : project} fill sizes="200px" />
-          </span>
-        )}
-      </div>
+      <CaseThumb study={study} sizes={SIZES} className="cs-card-thumb" />
       <div className="cs-card-head">
         <h3 className="cs-card-title">
           {href ? <Link href={href} className="cs-card-link">{title}</Link> : title}
