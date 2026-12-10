@@ -12,8 +12,9 @@ const NAV_LINKS = [
   // No "Home" link: the logo goes home (founders, 2026-11-02)
   { label: 'Services', href: '/services', sub: SERVICE_NAV.map((s) => ({ label: s.label, href: `/services#${s.id}` })) },
   { label: 'Our Work', href: '/case-studies' }, // was "Case Study" (founders, 2026-10-19)
-  // dropdown: Meridian™ (copy AW-3, 2026-11-12; was AI-Native Delivery)
-  { label: 'How We Work', href: '/how-we-work', sub: [{ label: 'Meridian™', href: '/how-we-work#meridian' }] },
+  // dropdown: Meridian™ (copy AW-3, 2026-11-12; was AI-Native Delivery), with
+  // its descriptor in smaller grey text beneath (AW-3 nav note, 2026-12-10)
+  { label: 'How We Work', href: '/how-we-work', sub: [{ label: 'Meridian™', desc: 'AI-Native Delivery Platform', href: '/how-we-work#meridian' }] },
   { label: 'About', href: '/about' }, // was "About Us" (founders, 2026-11-02)
   // { label: 'Products', href: '/#products' }, // hidden for now (client, 2026-10-09); no Products page yet
   { label: 'Careers', href: '/careers' },
@@ -95,7 +96,12 @@ function NavDropdown({ link, pathname }) {
             <li key={s.href}>
               <Link href={s.href} className="site-nav-sub-link" onClick={() => setOpen(false)}>
                 {link.sub.length > 1 && <span className="site-nav-sub-num" aria-hidden="true">{num(i)}</span>}
-                {s.label}
+                {s.desc ? (
+                  <span className="site-nav-sub-text">
+                    {s.label}
+                    <span className="site-nav-sub-desc">{s.desc}</span>
+                  </span>
+                ) : s.label}
               </Link>
             </li>
           ))}
@@ -127,6 +133,7 @@ function NavLinks({ pathname, onNavigate, mobile = false }) {
         {l.sub.map((s) => (
           <Link key={s.href} href={s.href} className="site-nav-link site-nav-link--sub" onClick={onNavigate}>
             {s.label}
+            {s.desc && <span className="site-nav-sub-desc">{s.desc}</span>}
           </Link>
         ))}
       </div>
