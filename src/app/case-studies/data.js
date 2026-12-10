@@ -35,6 +35,7 @@ export const FILTERS = {
       { slug: 'networking', label: 'Networking / IT' },
       { slug: 'legal', label: 'Legal' },
       { slug: 'events', label: 'Events' },
+      { slug: 'consumer-apps', label: 'Consumer Apps' },
     ],
   },
   type: {
@@ -57,7 +58,7 @@ export const CASE_STUDIES = [
     project: 'Audiofy',
     title: 'From blind management to knowing exactly what’s happening on every call.',
     context: 'Management had no visibility into 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
-    highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible' }], // AW-5, 2026-12-07
+    highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible.' }], // AW-5, 2026-12-07
     href: '/case-studies/audiofy',
     image: '/case-studies/audiofy.png',
     photo: '/case-studies/photos/audiofy.jpg', photoAlt: 'Call centre agents with headsets at their desks',
@@ -79,9 +80,9 @@ export const CASE_STUDIES = [
     filters: { industry: ['automotive'], type: ['web-development'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Website',
-    title: 'From invisible to Google to 434,000 users in six months.',
+    title: 'From invisible to Google to 434,000 visitors in six months.',
     context: 'The old site was a JavaScript bundle. Google found nothing. Every customer had to be paid for or referred.',
-    highlights: [{ value: '14x', label: 'user growth' }, { label: 'Best Used Car Website, UK 2025.' }],
+    highlights: [{ value: '14x', label: 'visitor growth' }, { label: 'Best Used Car Website, UK 2025.' }],
     href: '/case-studies/carplanet-website',
     image: '/case-studies/carplanet-website.png',
     photo: '/case-studies/photos/carplanet-website.jpg', photoAlt: 'Cars on display in a car dealership showroom',
@@ -150,7 +151,7 @@ export const CASE_STUDIES = [
     project: 'Network Compliance Utility',
     title: 'From unenforceable policy to automatic network compliance, without touching a single user.',
     context: 'Devices had multiple active network connections at once. Policy said one at a time. No tool enforced it automatically.',
-    highlights: [{ value: 'Zero user action required', label: 'all connection types covered automatically across Windows and macOS' }],
+    highlights: [{ value: 'Zero user action required.', label: 'All connection types covered automatically across Windows and macOS.' }],
     href: '/case-studies/network-compliance-utility',
     image: '/case-studies/network-compliance-utility.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
     photo: '/case-studies/photos/network-compliance-utility.jpg', photoAlt: 'Network cables plugged into a server rack',
@@ -178,6 +179,28 @@ export const CASE_STUDIES = [
     href: '/case-studies/wifi-analysis-tool',
     image: '/case-studies/wifi-analysis-tool.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
     photo: '/case-studies/photos/wifi-analysis-tool.jpg', photoAlt: 'A Wi-Fi access point with its antennas',
+  },
+  // Cards 11-12 (user, 2026-12-10; AW-CS-11/12): no context line yet
+  // (waiting for the founders' text).
+  {
+    slug: 'bluetooth-streamer-pro',
+    filters: { industry: ['consumer-apps'], type: ['mobile-app'] }, // tags: FILTERS above
+    client: 'Momentary Lapps',
+    project: 'Bluetooth Streamer Pro',
+    title: 'From call-only Bluetooth to full audio streaming, with no extra hardware.',
+    highlights: [{ value: '3.8 stars.', label: 'Tens of thousands of users.' }],
+    href: '/case-studies/bluetooth-streamer-pro',
+    photo: '/case-studies/photos/bluetooth-streamer-pro.jpg', photoAlt: 'Wireless headphones beside a smartphone',
+  },
+  {
+    slug: 'accusation-nation',
+    filters: { industry: ['consumer-apps'], type: ['mobile-app'] }, // tags: FILTERS above
+    client: 'Momentary Lapps',
+    project: 'Accusation Nation',
+    title: 'One phone. A whole room playing.',
+    highlights: [{ value: '4.6 stars.', label: '300+ cards. One phone runs the game.' }],
+    href: '/case-studies/accusation-nation',
+    photo: '/case-studies/photos/accusation-nation.jpg', photoAlt: 'Friends laughing together around a table',
   },
 ];
 

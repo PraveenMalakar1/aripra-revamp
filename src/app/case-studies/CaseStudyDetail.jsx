@@ -30,6 +30,9 @@ const paras = (list, className) => list.map((p) => <p key={p.slice(0, 40)} class
 // 2026-12-09), the card came back the same day (user).
 export default function CaseStudyDetail({ study, preview = false }) {
   const { slug, name, badge, title, subtitle, stats, client, problem, builtIntro, features, outcome, quote, facts, layout } = study;
+  // a long text stat (9+ characters) shows smaller; when every stat is text, one
+  // long one makes the whole row that size, so the row matches (user, 2026-12-10)
+  const allTextSmall = stats?.every((s) => s.text) && stats.some((s) => s.text.length > 8);
   // Sidebar layout (LumaBooth first, 2026-11-27; every case study since
   // 2026-12-01): story on the left, a sticky "at a glance" card (logo + build
   // facts) on the right. `layout: 'classic'` in a details file brings back
@@ -56,8 +59,8 @@ export default function CaseStudyDetail({ study, preview = false }) {
             after={(
               <ul className="hm-wrap cd-stats hm-rise" style={{ '--cd-stats': stats.length, '--rise-delay': '350ms' }} aria-label="Outcome snapshot">
                 {stats.map((s) => (
-                  <li key={s.label} className="cd-stat">
-                    <span className={s.text?.length > 8 ? 'cd-stat-value is-text' : 'cd-stat-value'}>
+                  <li key={s.label || s.text} className="cd-stat">
+                    <span className={s.text?.length > 8 || allTextSmall ? 'cd-stat-value is-text' : 'cd-stat-value'}>
                       {s.text ?? <StatNumber value={s.value} prefix={s.prefix} suffix={s.suffix} />}
                     </span>
                     <span className="cd-stat-label">{s.label}</span>

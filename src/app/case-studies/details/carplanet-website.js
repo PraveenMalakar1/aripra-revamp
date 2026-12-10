@@ -11,11 +11,11 @@ const carPlanetWebsite = {
   "stats": [
     {
       "value": 434000,
-      "label": "users in 6 months"
+      "label": "visitors in 6 months"
     },
     {
       "value": 14,
-      "label": "user growth",
+      "label": "visitor growth",
       "suffix": "x"
     },
     {

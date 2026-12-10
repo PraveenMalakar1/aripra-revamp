@@ -31,7 +31,7 @@ function NewCard({ study, hidden }) {
         </h3>
         <p className="cs-card-by">{client ? <>{client} <span aria-hidden="true">|</span> {project}</> : project}</p>
       </div>
-      <p className="cs-card-context">{context}</p>
+      {context && <p className="cs-card-context">{context}</p>}
       <p className="cs-card-stat">
         <span className="cs-card-stat-label">Key stat</span>
         <KeyStat highlights={highlights} />
@@ -67,7 +67,7 @@ function OldCard({ study, hidden }) {
       <p className="cs-card-tags">
         {tags('industry')} <span aria-hidden="true">|</span> {tags('type')}
       </p>
-      <p className="cs-card-context">{context}</p>
+      {context && <p className="cs-card-context">{context}</p>}
       <p className="cs-card-stat">
         <span className="cs-card-stat-label">Key stat</span>
         <KeyStat highlights={highlights} />
