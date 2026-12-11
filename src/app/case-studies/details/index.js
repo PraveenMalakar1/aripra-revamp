@@ -1,4 +1,4 @@
-import audiofy from './audiofy';
+import aiCallAnalysis from './ai-call-analysis-platform';
 import routePortal from './route-portal';
 import caseBriefCo from './casebriefco';
 import carPlanetWebsite from './carplanet-website';
@@ -14,7 +14,7 @@ import { CASE_STUDIES } from '../data';
 
 // Case study detail content, keyed by slug. Add a file per case study here;
 // its slug must match the listing entry in ../data.js (which gets an `href`).
-const ALL = [audiofy, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid, networkCompliance, wifiSurvey, wifiAnalysis, bluetoothStreamer, accusationNation];
+const ALL = [aiCallAnalysis, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid, networkCompliance, wifiSurvey, wifiAnalysis, bluetoothStreamer, accusationNation];
 
 // public pages (/case-studies/<slug>, sitemap): drafts left out
 const isDraft = (slug) => CASE_STUDIES.find((c) => c.slug === slug)?.draft;

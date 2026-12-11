@@ -52,16 +52,16 @@ export const FILTERS = {
 
 export const CASE_STUDIES = [
   {
-    slug: 'audiofy',
+    slug: 'ai-call-analysis-platform', // was 'audiofy': product name withheld (founders, 2026-12-11)
     filters: { industry: ['automotive'], type: ['ai-engineering'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
-    project: 'Audiofy',
+    project: 'AI Call Analysis Platform',
     title: 'From blind management to knowing exactly what’s happening on every call.',
     context: 'Management had no visibility into 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
     highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible.' }], // AW-5, 2026-12-07
-    href: '/case-studies/audiofy',
-    image: '/case-studies/audiofy.png',
-    photo: '/case-studies/photos/audiofy.jpg', photoAlt: 'Call centre agents with headsets at their desks',
+    href: '/case-studies/ai-call-analysis-platform',
+    // no `image`: the old logo showed the withheld product name (removed 2026-12-11)
+    photo: '/case-studies/photos/ai-call-analysis-platform.jpg', photoAlt: 'Call centre agents with headsets at their desks',
   },
   {
     slug: 'route-portal',

@@ -44,7 +44,7 @@ function MenuIcon({ open }) {
   );
 }
 
-// exact match, or a sub-page of that section (e.g. /case-studies/audiofy)
+// exact match, or a sub-page of that section (e.g. /case-studies/autogrid)
 const isCurrent = (href, pathname) => href === pathname || (href !== '/' && !href.includes('#') && pathname.startsWith(`${href}/`));
 
 function ChevronIcon() {

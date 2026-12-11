@@ -99,7 +99,9 @@ export default function CaseStudyDetail({ study, preview = false }) {
           <section className="cd-section cd-built" aria-labelledby="cd-built-title">
             <div className="hm-wrap cd-col cd-built-col">
               <h2 id="cd-built-title" className="cd-h2 hm-reveal">What We Built</h2>
-              <p className="cd-lead hm-reveal">{builtIntro}</p>
+              {/* one paragraph or several; the feature list is optional */}
+              {paras([builtIntro].flat(), 'cd-lead hm-reveal')}
+              {features?.length > 0 && (
               <ul className="cd-features">
                 {features.map((f) => (
                   <li key={f.title} className="cd-feature hm-reveal">
@@ -108,6 +110,7 @@ export default function CaseStudyDetail({ study, preview = false }) {
                   </li>
                 ))}
               </ul>
+              )}
             </div>
           </section>
 

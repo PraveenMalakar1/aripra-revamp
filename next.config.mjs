@@ -39,6 +39,8 @@ const nextConfig = {
       { source: '/our-work', destination: '/case-studies', permanent: true },
       // the client's name is Cardaddys (2026-11-26); the old address keeps working
       { source: '/case-studies/cardaddy', destination: '/case-studies/cardaddys', permanent: true },
+      // card 1's product name is withheld (founders, 2026-12-11): new address
+      { source: '/case-studies/audiofy', destination: '/case-studies/ai-call-analysis-platform', permanent: true },
       ...OLD_WORDPRESS.map((source) => ({ source, destination: '/', permanent: true })),
       // the old site's sitemaps: to the new sitemap rather than the homepage
       ...['/wp-sitemap.xml', '/sitemap_index.xml', '/:type(post|page|category|author|elementskit_content|wpr_templates|wpr_mega_menu)-sitemap.xml']
