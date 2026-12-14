@@ -2,7 +2,8 @@
 // study page, the private previews and the homepage's "Featured case
 // studies" section are hidden on the live site until the founders approve
 // them, and shown on staging for testing. Off unless the server's env sets
-// NEXT_PUBLIC_SHOW_CASE_STUDIES=true (staging only; see .env.example); always
+// NEXT_PUBLIC_SHOW_CASE_STUDIES=true (scripts/deploy.sh sets it for every
+// staging deploy; see also .env.example); always
 // on for `npm run dev`. Read when the site is built, so a change needs a full
 // deploy. While off, those addresses redirect to the homepage (next.config.mjs)
 // and every link to them is left out.
