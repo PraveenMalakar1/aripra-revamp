@@ -24,7 +24,9 @@ import MomentsCarousel from './MomentsCarousel';
 const STUDIES = PUBLISHED_CASE_STUDIES.filter((s) => s.href);
 const STEP_MS = 3000;
 const SWIPE_PX = 40; // horizontal distance that counts as a swipe
-const name = (s) => (s.client ? `${s.client} · ${s.project}` : s.project);
+// the block's label: its own homepage label if it has one (data.js `homeLabel`),
+// otherwise "client · project"
+const name = (s) => s.homeLabel || (s.client ? `${s.client} · ${s.project}` : s.project);
 
 // a card's content, shared by the spotlight and the phone row
 function CardBody({ s }) {

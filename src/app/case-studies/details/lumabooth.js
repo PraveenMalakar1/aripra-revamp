@@ -2,7 +2,7 @@
 // draft after their review of the preview page (2026-12-09), as supplied:
 // "Every Apple device" (we build the iOS and Mac apps only; the Windows app is
 // LumaSoft's own), no competitor prices, no "best-selling", a softer Problem,
-// credit to LumaSoft's engineers. Re-check the 4.6 rating and the review count
+// credit to LumaSoft's engineers. Re-check the 4.6 rating and the ratings count ("ratings", not "reviews": founders 2026-12-14; 1,654 at 4.6 that day)
 // on the day it's published.
 // Sharing permission: Open. DRAFT: private preview only until the client approves (see ../data.js `draft`).
 // TODO (from the doc, not published): client quote from MS (LumaSoft); confirm naming and sharing permission with client.
@@ -20,7 +20,7 @@ const lumaBooth = {
     },
     {
       "value": 1600,
-      "label": "App Store reviews",
+      "label": "App Store ratings",
       "suffix": "+"
     },
     {
@@ -87,7 +87,7 @@ const lumaBooth = {
   "outcome": [
     "LumaBooth now runs on iPad, iPhone and Mac from one codebase. Operators set up an event once and it works the same on every booth, online or offline.",
     "It runs on hardware operators already own, at $18 a month for two devices.",
-    "The app holds a 4.6-star rating from over 1,600 App Store reviews. Twelve years on, Aripra is still part of the team that builds it."
+    "The app holds a 4.6-star rating from over 1,600 App Store ratings. Twelve years on, Aripra is still part of the team that builds it."
   ],
   "facts": [
     [

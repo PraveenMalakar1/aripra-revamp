@@ -21,7 +21,7 @@ export function CaseCard({ study, hidden = false, design = 'new' }) {
 // Body: headline, "Company | Product", a divider, the problem teaser, the key
 // stat, the link.
 function NewCard({ study, hidden }) {
-  const { client, project, title, context, highlights, href } = study;
+  const { client, project, descriptor, title, context, highlights, href } = study;
   return (
     <li className="cs-card cs-card--v2 hm-reveal" hidden={hidden}>
       <CaseThumb study={study} sizes={SIZES} className="cs-card-thumb" />
@@ -29,7 +29,10 @@ function NewCard({ study, hidden }) {
         <h3 className="cs-card-title">
           {href ? <Link href={href} className="cs-card-link">{title}</Link> : title}
         </h3>
-        <p className="cs-card-by">{client ? <>{client} <span aria-hidden="true">|</span> {project}</> : project}</p>
+        <p className="cs-card-by">
+          {client ? <>{client} <span aria-hidden="true">|</span> {project}</> : project}
+          {descriptor && <span className="cs-card-desc"> · {descriptor}</span>}
+        </p>
       </div>
       {context && <p className="cs-card-context">{context}</p>}
       <p className="cs-card-stat">

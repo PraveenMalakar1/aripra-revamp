@@ -25,6 +25,8 @@ export default function StatNumber({ value, prefix = '', suffix = '' }) {
   }, [inView, value, prefix, suffix]);
 
   return (
-    <span ref={ref}>{prefix}{fmt(value)}{suffix}</span>
+    // one text piece: separate pieces made copied/extracted text read "1,600 +"
+    // (founders, 2026-12-14)
+    <span ref={ref}>{`${prefix}${fmt(value)}${suffix}`}</span>
   );
 }

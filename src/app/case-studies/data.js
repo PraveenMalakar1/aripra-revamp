@@ -68,6 +68,8 @@ export const CASE_STUDIES = [
     filters: { industry: ['automotive'], type: ['operations-automation', 'ai-engineering'], subniche: ['fleet-operations'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'Route Portal',
+    descriptor: 'Fleet Operations', // card attribution, after the product name (founders, 2026-12-11)
+    homeLabel: 'CarPlanet · Route Portal · Fleet Operations', // homepage block only (founders, 2026-12-11)
     title: 'From manual payments and no visibility to a transport operation that runs itself.', // homepage copy, 2026-11-24
     context: 'Payments were calculated by hand. Billing patterns were invisible. Driver costs were out of control.', // founders, 2026-11-26
     highlights: [{ value: '£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
@@ -79,7 +81,8 @@ export const CASE_STUDIES = [
     slug: 'carplanet-website',
     filters: { industry: ['automotive'], type: ['web-development'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
-    project: 'Website',
+    project: 'Online Storefront', // was "Website" (founders, 2026-12-11)
+    homeLabel: 'CarPlanet · Online Storefront', // homepage block only (founders, 2026-12-11) (was "Website")
     title: 'From invisible to Google to 434,000 visitors in six months.',
     context: 'The old site was a JavaScript bundle. Google found nothing. Every customer had to be paid for or referred.',
     highlights: [{ value: '14x', label: 'visitor growth' }, { label: 'Best Used Car Website, UK 2025.' }],
@@ -91,7 +94,9 @@ export const CASE_STUDIES = [
     slug: 'cardaddys',
     filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['car-buying'] }, // tags: FILTERS above
     client: 'CarPlanet',
-    project: 'Cardaddys' /* client's spelling, 2026-11-26 */,
+    project: 'CarDaddy', // founders' spelling on the card, 2026-12-11 (was "Cardaddys", the client's spelling, 2026-11-26)
+    descriptor: 'Car Acquisition', // card attribution, after the product name (founders, 2026-12-11)
+    homeLabel: 'CarPlanet · CarDaddy · Car Acquisition', // homepage block only (founders, 2026-12-11)
     title: 'From spreadsheets and WhatsApp to an end-to-end car acquisition pipeline.',
     context: 'Every stage of the buying operation leaked time. Eligibility was checked manually. Valuations were sent by hand.',
     highlights: [{ value: 'Instant eligibility screening.', label: 'Full pipeline automated from lead to inventory.' }], // AW-5, 2026-12-07
@@ -104,6 +109,7 @@ export const CASE_STUDIES = [
     filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['automotive-retail'] }, // tags: FILTERS above
     client: 'CarPlanet',
     project: 'AutoGrid',
+    descriptor: 'Prep Operations', // card attribution, after the product name (founders, 2026-12-11)
     // card copy: AW-5 index doc, card 7 (2026-12-07)
     title: 'From FileMaker and manual prep sheets to an operation that runs twice the volume.',
     context: 'Finance proposals took 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
@@ -117,6 +123,8 @@ export const CASE_STUDIES = [
     filters: { industry: ['legal'], type: ['web-development', 'ai-engineering'], subniche: ['edtech'] }, // tags: FILTERS above
     client: null,
     project: 'CaseBriefCo',
+    descriptor: 'Subscription Platform', // card attribution, after the product name (founders, 2026-12-11)
+    homeLabel: 'CaseBriefCo · Subscription Platform', // homepage block only (founders, 2026-12-11)
     title: 'From a physical archive to a subscription platform used by Bar exam students across the US.',
     context: 'A lawyer’s library of case studies, outlines, and exam materials could only reach students in a room.',
     highlights: [{ value: 'Two live websites.', label: 'AI research tool built in. $14/month or $90/year.' }], // AW-5, 2026-12-07
@@ -129,10 +137,12 @@ export const CASE_STUDIES = [
     filters: { industry: ['events'], type: ['mobile-app', 'desktop-software'], subniche: ['photo-booth-software'] }, // tags: FILTERS above
     client: 'LumaSoft',
     project: 'LumaBooth',
+    descriptor: 'Photo Booth', // card attribution, after the product name (founders, 2026-12-11)
     // card copy: AW-5 index doc, card 6 (2026-12-07)
-    title: 'From a lighter iPad app to a best-selling photo booth on every Apple device.',
-    context: 'One app was Mac-only. Another was iPad-only and feature-light. Neither ran on iPhone. Building a separate app for each device would have tripled the work.',
-    highlights: [{ value: '4.6★', label: 'from 1,600+ App Store reviews' }, { value: '$18/month', label: 'against up to $189 for competitors' }],
+    // card text and key stat: founders' feedback on the preview (2026-12-14), as supplied
+    title: 'One photo booth app on every Apple device.',
+    context: 'dslrBooth ran only on Mac and LumaBooth only on iPad, and neither ran on iPhone. LumaSoft wanted one product on every device, from one codebase.',
+    highlights: [{ value: '4.6★', label: 'from 1,600+ App Store ratings' }, { value: '$18', label: 'a month for two devices' }],
     href: '/case-studies/lumabooth',
     image: '/case-studies/lumabooth.png', // logo supplied 2026-11-27
     photo: '/case-studies/photos/lumabooth.jpg', photoAlt: 'A photo booth van at an event',
@@ -187,6 +197,7 @@ export const CASE_STUDIES = [
     filters: { industry: ['consumer-apps'], type: ['mobile-app'] }, // tags: FILTERS above
     client: 'Momentary Lapps',
     project: 'Bluetooth Streamer Pro',
+    descriptor: 'Audio Streaming', // card attribution, after the product name (founders, 2026-12-11)
     title: 'From call-only Bluetooth to full audio streaming, with no extra hardware.',
     highlights: [{ value: '3.8 stars.', label: 'Tens of thousands of users.' }],
     href: '/case-studies/bluetooth-streamer-pro',
@@ -197,6 +208,7 @@ export const CASE_STUDIES = [
     filters: { industry: ['consumer-apps'], type: ['mobile-app'] }, // tags: FILTERS above
     client: 'Momentary Lapps',
     project: 'Accusation Nation',
+    descriptor: 'Party Game', // card attribution, after the product name (founders, 2026-12-11)
     title: 'One phone. A whole room playing.',
     highlights: [{ value: '4.6 stars.', label: '300+ cards. One phone runs the game.' }],
     href: '/case-studies/accusation-nation',
