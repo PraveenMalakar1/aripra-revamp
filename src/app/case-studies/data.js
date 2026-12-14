@@ -54,7 +54,7 @@ export const CASE_STUDIES = [
   {
     slug: 'ai-call-analysis-platform', // was 'audiofy': product name withheld (founders, 2026-12-11)
     filters: { industry: ['automotive'], type: ['ai-engineering'], subniche: ['automotive-retail'] }, // tags: FILTERS above
-    client: 'CarPlanet',
+    client: 'UK Used Car Marketplace', // client name withheld (founders, 2026-12-14)
     project: 'AI Call Analysis Platform',
     title: 'From blind management to knowing exactly what’s happening on every call.',
     context: 'Management had no visibility into 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
