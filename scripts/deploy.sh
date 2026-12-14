@@ -68,14 +68,12 @@ else
   echo "→ Dependencies unchanged, skipping install"
 fi
 
-# Case studies (src/app/_shared/features.js): always on for staging, so testers
-# can see them whatever .env.production says (user, 2026-12-14: they went
-# missing on a staging deploy). Production keeps its own setting (off until
-# the founders approve).
+# Case studies: the build decides from the branch (next.config.mjs: main = off,
+# staging = on) and prints "→ Case studies shown/hidden". Also forced on here
+# for the staging process, as a second safety net.
 if [ "$APP" = "aripra-staging" ]; then
   export NEXT_PUBLIC_SHOW_CASE_STUDIES=true
 fi
-echo "→ Case studies: ${NEXT_PUBLIC_SHOW_CASE_STUDIES:-(from .env.production, off if not set)}"
 
 echo "→ Building"
 npm run build

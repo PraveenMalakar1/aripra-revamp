@@ -1,5 +1,29 @@
 import os from 'node:os';
-import { SHOW_CASE_STUDIES } from './src/app/_shared/features.js';
+import { execSync } from 'node:child_process';
+
+// Case studies on or off (src/app/_shared/features.js; user, 2026-12-14:
+// hidden on the live site until the founders approve, shown on staging for
+// testing). Decided here, when the site is built, from the git branch being
+// built: `main` (the live site) = off, any other branch (staging, our own) =
+// on, so it no longer depends on a server setting that can go missing (it did,
+// twice). NEXT_PUBLIC_SHOW_CASE_STUDIES=true turns it on anywhere (for the live
+// site once approved); `npm run dev` is always on. No git or a detached
+// checkout = off, the safe side.
+function buildBranch() {
+  try {
+    return execSync('git rev-parse --abbrev-ref HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return '';
+  }
+}
+const branch = buildBranch();
+const SHOW_CASE_STUDIES =
+  process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES === 'true' ||
+  process.env.NODE_ENV === 'development' ||
+  (branch !== '' && branch !== 'HEAD' && branch !== 'main');
+// passed on to the pages (features.js reads it)
+process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES = String(SHOW_CASE_STUDIES);
+console.log(`→ Case studies ${SHOW_CASE_STUDIES ? 'shown' : 'hidden'} (branch: ${branch || 'unknown'})`);
 
 // The old WordPress site's addresses (its sitemap, 2026-12-04), sent to the
 // homepage as WordPress closes (user, 2026-12-04: every broken or old
@@ -31,6 +55,7 @@ const localAddresses = Object.values(os.networkInterfaces())
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: localAddresses,
+  env: { NEXT_PUBLIC_SHOW_CASE_STUDIES: String(SHOW_CASE_STUDIES) },
   // Old or guessed addresses that should land on a real page (founders,
   // 2026-11-24: "/work" gave a 404). The old site's URLs get their own
   // redirect map at launch (see the founders' launch doc, section 7).
