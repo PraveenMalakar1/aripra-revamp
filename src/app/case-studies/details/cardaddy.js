@@ -1,6 +1,6 @@
 // Cardaddys: copy AW-CS-05 | CarPlanet: Cardaddys + Buyer Portal (generated from the Word doc, text as supplied).
-// Sharing permission: Confirm with Tasleem before publishing
-// TODO (from the doc, not published): INTERNAL: Confirm sharing permission with Tasleem before publishing. Client quote still needed.
+// Sharing permission: Confirm with Taslim before publishing
+// TODO (from the doc, not published): INTERNAL: Confirm sharing permission with Taslim before publishing. Client quote still needed.
 const carDaddy = {
   "slug": "cardaddys",
   "name": "Cardaddys",

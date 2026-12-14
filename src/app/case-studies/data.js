@@ -135,13 +135,13 @@ export const CASE_STUDIES = [
   {
     slug: 'lumabooth',
     filters: { industry: ['events'], type: ['mobile-app', 'desktop-software'], subniche: ['photo-booth-software'] }, // tags: FILTERS above
-    client: 'LumaSoft',
+    client: 'Lumasoft',
     project: 'LumaBooth',
     descriptor: 'Photo Booth', // card attribution, after the product name (founders, 2026-12-11)
     // card copy: AW-5 index doc, card 6 (2026-12-07)
     // card text and key stat: founders' feedback on the preview (2026-12-14), as supplied
     title: 'One photo booth app on every Apple device.',
-    context: 'dslrBooth ran only on Mac and LumaBooth only on iPad, and neither ran on iPhone. LumaSoft wanted one product on every device, from one codebase.',
+    context: 'dslrBooth ran only on Mac and LumaBooth only on iPad, and neither ran on iPhone. Lumasoft wanted one product on every device, from one codebase.',
     highlights: [{ value: '4.6★', label: 'from 1,600+ App Store ratings' }, { value: '$18', label: 'a month for two devices' }],
     href: '/case-studies/lumabooth',
     image: '/case-studies/lumabooth.png', // logo supplied 2026-11-27

@@ -1,7 +1,7 @@
 // Route Portal: copy AW-CS-02 | CarPlanet: Route Portal (generated from the Word doc, text as supplied).
 // 2026-11-24: synced to the updated AW-CS-02 doc (CarPlanet version); fraud framing removed (outcome stat, problem, "AI job verification", outcome), per the updated doc.
 // Sharing permission: Open
-// TODO (from the doc, not published): Still needed: Tasleem quote. Confirm exact figures before publishing.
+// TODO (from the doc, not published): Still needed: Taslim quote. Confirm exact figures before publishing.
 const routePortal = {
   "slug": "route-portal",
   "name": "Route Portal",

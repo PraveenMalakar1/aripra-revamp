@@ -1,9 +1,9 @@
 // AutoGrid: copy AW-CS-07 | CarPlanet: AutoGrid (generated from the Word doc, text as supplied;
 // long dashes written as a normal dash, site rule 2026-11-26).
-// Sharing permission: confirm with Tasleem (doc). Published like the other case studies (founders, 2026-12-01).
+// Sharing permission: confirm with Taslim (doc). Published like the other case studies (founders, 2026-12-01).
 // Stats: the doc's bold part is the number, the rest its label.
 // Not published (placeholders in the doc): Client and SME rows (left out like the other CarPlanet studies),
-// core stack and SME to confirm with Anup, client quote from Tasleem.
+// core stack and SME to confirm with Anup, client quote from Taslim.
 const autoGrid = {
   "slug": "autogrid",
   "name": "AutoGrid",

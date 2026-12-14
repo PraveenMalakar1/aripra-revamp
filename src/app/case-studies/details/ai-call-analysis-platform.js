@@ -7,8 +7,8 @@
 // Left out on purpose: Geography (dropped on the LumaBooth review, founders
 // 2026-12-09) and SMEs (internal).
 // TODO (from the doc's placeholder notes, not published): client quote from
-// Tasleem; confirm naming and sharing permission with Tasleem; all stats are
-// monthly averages, approximate/rounded - confirm with Tasleem before publishing.
+// Taslim; confirm naming and sharing permission with Taslim; all stats are
+// monthly averages, approximate/rounded - confirm with Taslim before publishing.
 const aiCallAnalysis = {
   "slug": "ai-call-analysis-platform",
   "name": "AI Call Analysis Platform",
@@ -63,7 +63,7 @@ const aiCallAnalysis = {
     ],
     [
       "Client",
-      "CarPlanet (Tasleem Miah)"
+      "CarPlanet (Taslim Miah)"
     ],
     [
       "Engagement",

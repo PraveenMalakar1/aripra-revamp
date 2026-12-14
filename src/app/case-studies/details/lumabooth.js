@@ -1,15 +1,15 @@
-// LumaBooth: copy AW-CS-06 | LumaSoft: LumaBooth. Text: the founders' updated
+// LumaBooth: copy AW-CS-06 | Lumasoft: LumaBooth ("Lumasoft", small s, as on the App Store: founders 2026-12-14). Text: the founders' updated
 // draft after their review of the preview page (2026-12-09), as supplied:
 // "Every Apple device" (we build the iOS and Mac apps only; the Windows app is
-// LumaSoft's own), no competitor prices, no "best-selling", a softer Problem,
-// credit to LumaSoft's engineers. Re-check the 4.6 rating and the ratings count ("ratings", not "reviews": founders 2026-12-14; 1,654 at 4.6 that day)
+// Lumasoft's own), no competitor prices, no "best-selling", a softer Problem,
+// credit to Lumasoft's engineers. Re-check the 4.6 rating and the ratings count ("ratings", not "reviews": founders 2026-12-14; 1,654 at 4.6 that day)
 // on the day it's published.
 // Sharing permission: Open. DRAFT: private preview only until the client approves (see ../data.js `draft`).
-// TODO (from the doc, not published): client quote from MS (LumaSoft); confirm naming and sharing permission with client.
+// TODO (from the doc, not published): client quote from MS (Lumasoft); confirm naming and sharing permission with client.
 const lumaBooth = {
   "slug": "lumabooth",
   "name": "LumaBooth",
-  "badge": "Client Story - LumaSoft",
+  "badge": "Client Story - Lumasoft",
   "title": "Every event. Branded. Every Apple device. One app.",
   "subtitle": "LumaBooth runs on iPad, iPhone and Mac from one codebase, with the full feature set on every device, so event professionals can run any event the same way.",
   "description": "LumaBooth runs on iPad, iPhone and Mac from one codebase, with the full feature set on every device, so event professionals can run any event the same way.",
@@ -33,19 +33,19 @@ const lumaBooth = {
     },
     {
       "value": 12,
-      "label": "as LumaSoft’s development partner",
+      "label": "as Lumasoft’s development partner",
       "suffix": " years"
     }
   ],
   "client": [
-    "LumaSoft makes photo booth software for event professionals. Operators run its apps at events to capture, brand, print and share guest photos and videos. Aripra has worked alongside LumaSoft’s own senior engineers since 2014. The first app we built with them was dslrBooth for Mac, followed by the LumaBooth iOS app and the first version of their business web app."
+    "Lumasoft makes photo booth software for event professionals. Operators run its apps at events to capture, brand, print and share guest photos and videos. Aripra has worked alongside Lumasoft’s own senior engineers since 2014. The first app we built with them was dslrBooth for Mac, followed by the LumaBooth iOS app and the first version of their business web app."
   ],
   "problem": [
     "dslrBooth was the full-featured booth, but it ran only on Mac. LumaBooth brought the booth to iPad, built around the iPad’s own camera. Operators wanted the same full feature set on every device they own, including iPhone and professional cameras.",
-    "LumaSoft wanted one product, not a separate app for each device, so everything had to come from the same code.",
+    "Lumasoft wanted one product, not a separate app for each device, so everything had to come from the same code.",
     "It also had to work anywhere. Events run in halls and outdoor venues with weak or no internet, and the booth could not stop when the signal did."
   ],
-  "builtIntro": "Working alongside LumaSoft’s engineers, we grew LumaBooth onto every Apple device and made every event the operator’s own.",
+  "builtIntro": "Working alongside Lumasoft’s engineers, we grew LumaBooth onto every Apple device and made every event the operator’s own.",
   "features": [
     {
       "title": "The full feature set in LumaBooth",
@@ -87,7 +87,7 @@ const lumaBooth = {
   "outcome": [
     "LumaBooth now runs on iPad, iPhone and Mac from one codebase. Operators set up an event once and it works the same on every booth, online or offline.",
     "It runs on hardware operators already own, at $18 a month for two devices.",
-    "The app holds a 4.6-star rating from over 1,600 App Store ratings. Twelve years on, Aripra is still part of the team that builds it."
+    "The app holds a 4.6-star rating from over 1,600 people on the App Store. Twelve years on, Aripra is still part of the team that builds it."
   ],
   "facts": [
     [
@@ -96,11 +96,11 @@ const lumaBooth = {
     ],
     [
       "Client",
-      "LumaSoft"
+      "Lumasoft"
     ],
     [
       "Engagement",
-      "Embedded team, alongside LumaSoft’s own senior engineers"
+      "Embedded team, alongside Lumasoft’s own senior engineers"
     ],
     [
       "Core stack",

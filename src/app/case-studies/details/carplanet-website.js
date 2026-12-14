@@ -1,6 +1,6 @@
 // CarPlanet Website: copy AW-CS-04 | CarPlanet: Website (generated from the Word doc, text as supplied).
 // Sharing permission: Open
-// TODO (from the doc, not published): Still needed: Tasleem quote. All stats verified against Analytics - confirm before publishing.
+// TODO (from the doc, not published): Still needed: Taslim quote. All stats verified against Analytics - confirm before publishing.
 const carPlanetWebsite = {
   "slug": "carplanet-website",
   "name": "CarPlanet Website",
