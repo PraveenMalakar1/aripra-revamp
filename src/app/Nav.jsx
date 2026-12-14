@@ -6,12 +6,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import { SERVICE_NAV, num } from './services/nav/serviceList';
+import { SHOW_CASE_STUDIES } from './_shared/features';
 
 const NAV_LINKS = [
   // order (founders, 2026-11-02): Services, Our Work, How We Work, About, Careers.
   // No "Home" link: the logo goes home (founders, 2026-11-02)
   { label: 'Services', href: '/services', sub: SERVICE_NAV.map((s) => ({ label: s.label, href: `/services#${s.id}` })) },
-  { label: 'Our Work', href: '/case-studies' }, // was "Case Study" (founders, 2026-10-19)
+  // was "Case Study" (founders, 2026-10-19); hidden on the live site for now (_shared/features.js)
+  ...(SHOW_CASE_STUDIES ? [{ label: 'Our Work', href: '/case-studies' }] : []),
   // dropdown: Meridian™ (copy AW-3, 2026-11-12; was AI-Native Delivery), with
   // its descriptor in smaller grey text beneath (AW-3 nav note, 2026-12-10)
   { label: 'How We Work', href: '/how-we-work', sub: [{ label: 'Meridian™', desc: 'AI-Native Delivery Platform', href: '/how-we-work#meridian' }] },
