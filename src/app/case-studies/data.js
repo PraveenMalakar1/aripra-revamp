@@ -94,9 +94,9 @@ export const CASE_STUDIES = [
     slug: 'cardaddys',
     filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['car-buying'] }, // tags: FILTERS above
     client: 'CarPlanet',
-    project: 'CarDaddy', // founders' spelling on the card, 2026-12-11 (was "Cardaddys", the client's spelling, 2026-11-26)
+    project: 'Cardaddys', // the client's spelling (2026-11-26; back from "CarDaddy", user 2026-12-14)
     descriptor: 'Car Acquisition', // card attribution, after the product name (founders, 2026-12-11)
-    homeLabel: 'CarPlanet · CarDaddy · Car Acquisition', // homepage block only (founders, 2026-12-11)
+    homeLabel: 'CarPlanet · Cardaddys · Car Acquisition', // homepage block only (founders, 2026-12-11)
     title: 'From spreadsheets and WhatsApp to an end-to-end car acquisition pipeline.',
     context: 'Every stage of the buying operation leaked time. Eligibility was checked manually. Valuations were sent by hand.',
     highlights: [{ value: 'Instant eligibility screening.', label: 'Full pipeline automated from lead to inventory.' }], // AW-5, 2026-12-07

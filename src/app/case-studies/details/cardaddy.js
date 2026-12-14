@@ -1,4 +1,8 @@
-// Cardaddys: copy AW-CS-05 | CarPlanet: Cardaddys + Buyer Portal (generated from the Word doc, text as supplied).
+// CarDaddy: copy AW-CS-05 | CarPlanet: CarDaddy + Buyer Portal, updated version
+// (Word doc Aripra-CS05-CarDaddy.docx, text as supplied, 2026-12-14). The doc
+// spells it "CarDaddy"; the site uses "Cardaddys", the client's spelling (user,
+// 2026-12-14); the page address stays /case-studies/cardaddys. "Tasleem" in the doc is spelled
+// "Taslim" (user, 2026-12-14).
 // Sharing permission: Confirm with Taslim before publishing
 // TODO (from the doc, not published): INTERNAL: Confirm sharing permission with Taslim before publishing. Client quote still needed.
 const carDaddy = {
@@ -6,8 +10,8 @@ const carDaddy = {
   "name": "Cardaddys",
   "badge": "Client Story - Cardaddys",
   "title": "From private seller to CarPlanet inventory. Automated.",
-  "subtitle": "Cardaddys manages the entire car acquisition pipeline: valuation, scheduling, pickup. No manual bottlenecks.",
-  "description": "Cardaddys manages the entire car acquisition pipeline: valuation, scheduling, pickup. No manual bottlenecks.",
+  "subtitle": "Cardaddys manages the car acquisition pipeline: valuation, lead handling, scheduling and purchase. No manual bottlenecks.",
+  "description": "Cardaddys manages the car acquisition pipeline: valuation, lead handling, scheduling and purchase. No manual bottlenecks.",
   "stats": [
     {
       "value": 7057,
@@ -15,7 +19,7 @@ const carDaddy = {
     },
     {
       "value": 74,
-      "label": "screened out automatically, no agent involved",
+      "label": "screened automatically, no agent involved",
       "suffix": "%"
     },
     {
@@ -47,28 +51,27 @@ const carDaddy = {
   "builtIntro": "Cardaddys connects two products: a seller-facing valuation website and an internal buyer portal.",
   "features": [
     {
-      "title": "Cardaddys - the seller-facing website",
+      "title": "Seller website",
       "body": [
-        "Private sellers enter their registration and mileage and receive a valuation. Before a human ever sees the lead, the system screens the vehicle automatically against CarPlanet’s buying criteria.",
-        "Vehicles are rejected instantly if they fall outside the parameters: mileage over 100,000 or under 10,000, older than 10 years, last keeper under 6 months, valuation outside £7,000 to £20,000, retail value over £20,000, electric, red paint, write-off category S, Jaguar diesel, Land Rover, or the seller more than 90 miles from head office. If the car does not qualify, it does not proceed. No agent time wasted."
+        "Rebuilt mobile-first. Private sellers enter their registration and the system estimates mileage from MOT history, so they confirm rather than type. They receive a valuation, book an appointment (on-site or home collection) and capture guided photos of the car, marking any damage as they go. Before a human sees the lead, the system screens the vehicle automatically against CarPlanet’s buying criteria. A car that misses the main criteria isn’t always dropped: some still receive an offer through a part-exchange route and can book an appointment. Agent time goes to the leads worth calling."
       ]
     },
     {
       "title": "Automated valuation",
       "body": [
-        "Qualifying vehicles are valued using an internal pricing matrix built on AutoTrader’s retail pricing and ratings data. The system calculates a Cardaddys offer price in a median of 0.59 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
+        "Qualifying vehicles are valued against live retail market data. The system calculates a Cardaddys offer price in a median of 0.59 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
       ]
     },
     {
-      "title": "Competitive benchmarking",
+      "title": "Lead routing",
       "body": [
-        "An internal microservice benchmarks every qualifying lead against WeBuyAnyCar, Motorway, and Carwow in real time. Agents know what the customer has been quoted elsewhere before picking up the phone."
+        "A rule-based queue decides which lead each agent calls next. New enquiries come first, promised callbacks stay with the same agent, there’s a cap on how often one seller is called, and only qualifying leads enter the queue."
       ]
     },
     {
       "title": "Call system integration",
       "body": [
-        "Agents work directly from the platform. Telephony is built in - calls are placed within the portal, logs and recordings captured automatically. WhatsApp is handled through SuperChat, which manages message volume to protect CarPlanet’s account rating."
+        "Agents work directly from the platform. Telephony is built in. Calls are placed within the portal, with logs and recordings captured automatically. WhatsApp message volume is managed to protect CarPlanet’s account rating."
       ]
     },
     {
@@ -78,21 +81,25 @@ const carDaddy = {
       ]
     },
     {
-      "title": "Pickup and inventory flow",
+      "title": "Purchase sync and follow-up",
       "body": [
-        "After a car is purchased, it moves into AutoGrid, drivers pick it up via Route Portal, and it appears in CarPlanet’s purchased inventory. Lead to stock, tracked in one system."
+        "When a car is bought, CarPlanet’s stock system tells Cardaddys and the lead updates itself. Qualified leads and purchases are sent back to the ad platforms as offline conversions, so ad spend follows cars bought, not clicks. Automated email journeys, triggered by events in the CRM, keep sellers informed along the way."
       ]
     }
   ],
   "outcome": [
-    "7,057 leads a month. 74% screened out automatically - no agent involved. About 1,840 clear screening. Of those, roughly 85 become purchased cars.",
-    "There is no AI in this system. The filtering is a deterministic rules engine: same decision every time, under a second, no model to tune, no edge cases to guard against. That is deliberate. When the rules are clear, rules are better.",
-    "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the car moves directly into the fleet system. The manual coordination that held this operation together is gone."
+    "7,057 leads a month. 74% screened automatically, no agent involved. About 1,840 clear screening. Of those, roughly 85 become purchased cars.",
+    "There is no AI in this system. The filtering is a rules engine: same decision every time, under a second, no model to tune. That is deliberate. When the rules are clear, rules are better.",
+    "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the stock system and the CRM stay in step without anyone re-keying it. The manual coordination that held this operation together is gone."
   ],
   "facts": [
     [
       "Product",
-      "Cardaddys + Buyer Portal - Car Acquisition Platform"
+      "Cardaddys + Buyer Portal: Car Acquisition Platform"
+    ],
+    [
+      "Client",
+      "CarPlanet (Taslim Miah), UK"
     ],
     [
       "Core stack",
@@ -100,11 +107,11 @@ const carDaddy = {
     ],
     [
       "Frontend",
-      "CRA + React 18 (live) · Next.js + Tailwind (in flight)"
+      "Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 (website and CRM)"
     ],
     [
       "Integrations",
-      "AutoTrader · WeBuyAnyCar · Motorway · Carwow · Gamma Horizon · Xbee · SwitchboardFREE · SuperChat (WhatsApp) · Stream Chat · Twilio · Elastic Email · AutoGrid · Route Portal"
+      "Vehicle data and pricing feed · telephony and call recording · WhatsApp · email and SMS · ad-platform conversions · analytics and A/B testing · client stock system"
     ]
   ]
 };
