@@ -83,8 +83,8 @@ export const CASE_STUDIES = [
     client: 'CarPlanet',
     project: 'Online Storefront', // was "Website" (founders, 2026-12-11)
     homeLabel: 'CarPlanet · Online Storefront', // homepage block only (founders, 2026-12-11) (was "Website")
-    title: 'From invisible to Google to 434,000 visitors in six months.',
-    context: 'The old site was a JavaScript bundle. Google found nothing. Every customer had to be paid for or referred.',
+    title: 'From a site they couldn’t change to 434,000 visitors in six months.', // AM-5 / AW-1, founders 2026-12-14
+    context: 'The old site was run by a third party. Little organic traffic, a cap on stock, and every change meant asking permission.', // AM-5, founders 2026-12-14
     highlights: [{ value: '14x', label: 'visitor growth' }, { label: 'Best Used Car Website, UK 2025.' }],
     href: '/case-studies/carplanet-website',
     image: '/case-studies/carplanet-website.png',
@@ -111,9 +111,9 @@ export const CASE_STUDIES = [
     project: 'AutoGrid',
     descriptor: 'Prep Operations', // card attribution, after the product name (founders, 2026-12-11)
     // card copy: AW-5 index doc, card 7 (2026-12-07)
-    title: 'From FileMaker and manual prep sheets to an operation that runs twice the volume.',
+    title: 'From FileMaker and manual prep sheets to an operation that more than doubled its volume.', // AM-5, founders 2026-12-14
     context: 'Finance proposals took 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
-    highlights: [{ value: '45 min to 3-5 min', label: 'per finance proposal' }, { value: '2x', label: 'cars through prep, same team' }],
+    highlights: [{ value: '45 min to 3-5 min', label: 'per finance proposal' }, { value: '2.5x', label: 'cars through prep' }],
     href: '/case-studies/autogrid',
     image: '/case-studies/autogrid.png', // supplied 2026-12-01
     photo: '/case-studies/photos/autogrid.jpg', photoAlt: 'A row of cars parked on a dealership lot',

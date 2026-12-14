@@ -12,6 +12,7 @@ import CaseThumb from './CaseThumb';
 import '../_shared/shared.css';
 import './case-study-detail.css';
 import './case-studies-page.css'; // the Our Work card styles, for the preview's card
+import { withStar } from '../_shared/RatingStar';
 
 // Case study detail template (layout: Figma "Case study - detail page", node
 // 690:303; copy: the AW-CS-0x documents). Content comes from
@@ -61,7 +62,7 @@ export default function CaseStudyDetail({ study, preview = false }) {
                 {stats.map((s) => (
                   <li key={s.label || s.text} className="cd-stat">
                     <span className={s.text?.length > 8 || allTextSmall ? 'cd-stat-value is-text' : 'cd-stat-value'}>
-                      {s.text ?? <StatNumber value={s.value} prefix={s.prefix} suffix={s.suffix} />}
+                      {s.text ? withStar(s.text) : <StatNumber value={s.value} prefix={s.prefix} suffix={s.suffix} />}
                     </span>
                     <span className="cd-stat-label">{s.label}</span>
                   </li>

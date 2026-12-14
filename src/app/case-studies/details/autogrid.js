@@ -2,32 +2,32 @@
 // long dashes written as a normal dash, site rule 2026-11-26).
 // Sharing permission: confirm with Taslim (doc). Published like the other case studies (founders, 2026-12-01).
 // Stats: the doc's bold part is the number, the rest its label.
-// Not published (placeholders in the doc): Client and SME rows (left out like the other CarPlanet studies),
-// core stack and SME to confirm with Anup, client quote from Taslim.
+// Not published (placeholders in the doc): SME row (internal),
+// SME (still "[To confirm]" in the doc), client quote from Taslim. Build facts stack rows and the 1,500+ / 2.5x
+// figures: the founders' updated doc, 2026-12-14.
 const autoGrid = {
   "slug": "autogrid",
   "name": "AutoGrid",
   "badge": "Client Story - AutoGrid",
-  "title": "From manual prep sheets to a live operation that preps twice the cars.",
-  "subtitle": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
-  "description": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
+  "title": "From manual prep sheets to a live operation that more than doubled its prep volume.",
+  "subtitle": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
+  "description": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
   "stats": [
     {
       "text": "45 min to 3-5 min",
-      "label": "per finance proposal - decision back while the customer is still on the lot"
+      "label": "per finance proposal: decision back while the customer is still on the lot"
     },
     {
-      "value": 2,
-      "suffix": "x",
-      "label": "cars through prep per month, no additional headcount"
+      "text": "2.5x",
+      "label": "cars through prep per month"
     },
     {
       "value": 595,
       "label": "staff hours freed every month, the equivalent of 4 full-time roles"
     },
     {
-      "text": "2 to 490",
-      "label": "QC checks per month: volume doubled and quality went up"
+      "text": "QC checks: 2 per month to 490",
+      "label": "while prep volume rose 2.5x"
     }
   ],
   "client": [
@@ -51,7 +51,7 @@ const autoGrid = {
     {
       "title": "Quality control at scale.",
       "body": [
-        "AutoGrid introduced a structured QC layer into the prep process. Before it, QC happened fewer than twice a month across the whole operation. Now around 490 cars a month go through a formal QC check, roughly 4 in 10 of everything prepped."
+        "AutoGrid introduced a structured QC layer into the prep process. Before it, QC happened fewer than twice a month across the whole operation. Now around 490 cars a month go through a formal QC check."
       ]
     },
     {
@@ -68,14 +68,18 @@ const autoGrid = {
     }
   ],
   "outcome": [
-    "CarPlanet now preps 1,170 cars a month, up from 600 before AutoGrid. The same operation handles twice the volume, with more checks on each car and a faster turnaround.",
+    "CarPlanet now preps 1,500+ cars a month, up from 600 before AutoGrid. The same operation handles 2.5x the volume, with more checks on each car and a faster turnaround.",
     "Median overall prep time has come down from 7 days to 5. The share of cars taking more than 30 days has fallen from 10% to 6%. The slowest 10% of cars now finish in 20 days instead of 30.",
     "The finance and warranty automations together have saved approximately 595 staff hours every month, the equivalent of four full-time roles freed up on an ongoing basis."
   ],
   "facts": [
     [
       "Product",
-      "AutoGrid - Car Preparation and Operations Platform"
+      "AutoGrid: Car Preparation and Operations Platform"
+    ],
+    [
+      "Client",
+      "CarPlanet (Taslim Miah)"
     ],
     [
       "Geography",
@@ -84,6 +88,54 @@ const autoGrid = {
     [
       "Engagement",
       "Dedicated engineering team"
+    ],
+    [
+      "Frontend",
+      "Next.js 14 · React 18 · TypeScript · Material UI · TanStack Query & Table"
+    ],
+    [
+      "Backend",
+      "Node.js · Express.js · TypeScript"
+    ],
+    [
+      "Database",
+      "MySQL (TypeORM)"
+    ],
+    [
+      "Real-time",
+      "Socket.IO · Redis"
+    ],
+    [
+      "Calling",
+      "Wildix x-bees (click-to-call, call logs) · WildJar (call tracking by lead source)"
+    ],
+    [
+      "Background jobs",
+      "Scheduled cron workers (warranty sweeps, stock sync, reports)"
+    ],
+    [
+      "Storage",
+      "AWS S3 (photos, documents, policy PDFs)"
+    ],
+    [
+      "Data & charts",
+      "Recharts · D3 · CSV / Excel / PDF export"
+    ],
+    [
+      "Automation",
+      "Puppeteer (document generation) · Sharp (image processing)"
+    ],
+    [
+      "AI",
+      "Google Gemini"
+    ],
+    [
+      "Deployment",
+      "PM2 · blue/green frontend releases with zero downtime"
+    ],
+    [
+      "Integrations",
+      "Auto Trader · Finance lender platform · Warranty providers · Wildix · WildJar · DocuSign · Twilio · Google Maps · Mailchimp · Elastic Email · Microsoft Outlook"
     ]
   ]
 };
