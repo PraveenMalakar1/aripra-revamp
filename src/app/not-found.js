@@ -4,6 +4,7 @@ import Footer from './Footer';
 import PageHero from './_shared/PageHero';
 import { BOOKING_HREF } from './_shared/company';
 import './_shared/shared.css';
+import { SHOW_CASE_STUDIES } from './_shared/features';
 
 // Branded 404 (founders, 2026-11-23; replaces Next.js's plain default): the
 // site's nav, the light page hero and footer, with ways back to the main
@@ -23,7 +24,7 @@ export default function NotFound() {
           <p className="nf-lead">The link may be broken, or the page may have moved. Here’s where to go next.</p>
           <div className="nf-actions">
             <Link href="/" className="hm-btn hm-btn--primary">Back to the homepage →</Link>
-            <Link href="/case-studies" className="hm-btn hm-btn--secondary">See our work →</Link>
+            {SHOW_CASE_STUDIES && <Link href="/case-studies" className="hm-btn hm-btn--secondary">See our work →</Link>}
           </div>
           <p className="nf-help">
             Looking for something specific? <Link href={BOOKING_HREF}>Get in touch</Link> and we’ll point you to it.

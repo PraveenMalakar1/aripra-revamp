@@ -3,6 +3,7 @@ import Link from 'next/link';
 import CookieSettingsLink from './_shared/CookieSettingsLink';
 import AskAi from './_shared/AskAi';
 import { LINKEDIN_HREF } from './_shared/company';
+import { SHOW_CASE_STUDIES } from './_shared/features';
 
 // Shared site footer (2026 Figma, node 457:243). Styles: globals.css (.site-footer).
 // Items with href: null have no destination yet and render as plain text
@@ -13,7 +14,7 @@ const COLUMNS = [
     links: [
       // same order as the navbar, then Contact (homepage copy v4, 2026-11-04)
       { label: 'SERVICES', href: '/services' },
-      { label: 'OUR WORK', href: '/case-studies' },
+      ...(SHOW_CASE_STUDIES ? [{ label: 'OUR WORK', href: '/case-studies' }] : []), // hidden on the live site for now
       { label: 'HOW WE WORK', href: '/how-we-work' },
       { label: 'ABOUT', href: '/about' },
       { label: 'CAREERS', href: '/careers' },

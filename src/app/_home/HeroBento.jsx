@@ -3,6 +3,7 @@ import { BOOKING_HREF } from '../_shared/company';
 import ScrollCue from '../_shared/ScrollCue';
 import HeroVideo from './HeroVideo';
 import HeroBg from './HeroBg';
+import { SHOW_CASE_STUDIES } from '../_shared/features';
 
 // Homepage hero, "Odometer" (founders' final pick, 2026-11-05; copy v4).
 // Split layout: text on the left (60%): the two-line headline with "£200M"
@@ -56,7 +57,8 @@ export default function HeroBento() {
           <p className="hfb-into hm-rise" style={rise(350)}>Hear it from Faheem, CarPlanet’s co-founder. →</p>
           <div className="hfb-ctas hm-rise" style={rise(650)}>
             <Link href={BOOKING_HREF} className="hm-btn hm-btn--primary">Find out if we’re the right fit →</Link>
-            <Link href="/#work" className="hm-btn hm-btn--secondary">See more results like this →</Link>
+            {/* goes to "Featured case studies", so it's hidden with them (_shared/features.js) */}
+            {SHOW_CASE_STUDIES && <Link href="/#work" className="hm-btn hm-btn--secondary">See more results like this →</Link>}
           </div>
         </div>
         {/* no label on the video: the line into it is in the text */}

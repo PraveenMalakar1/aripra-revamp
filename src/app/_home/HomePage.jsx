@@ -11,6 +11,7 @@ import WhoWeAre from './WhoWeAre';
 import NotForYou from './NotForYou';
 import Services from './Services';
 import CaseStudy from './CaseStudy';
+import { SHOW_CASE_STUDIES } from '../_shared/features';
 import Testimonials from './Testimonials';
 import Objections from './Objections';
 import FinalCta from '../_shared/FinalCta';
@@ -32,7 +33,7 @@ export default function HomePage() {
           <Testimonials />
           {/* stats on the dark card (founders' pick, 2026-11-04) */}
           <StatsBrand />
-          <CaseStudy />
+          {SHOW_CASE_STUDIES && <CaseStudy />}{/* hidden on the live site for now (_shared/features.js) */}
           <Situation />
           <Moments />
           <Services />

@@ -1,4 +1,5 @@
 import os from 'node:os';
+import { SHOW_CASE_STUDIES } from './src/app/_shared/features.js';
 
 // The old WordPress site's addresses (its sitemap, 2026-12-04), sent to the
 // homepage as WordPress closes (user, 2026-12-04: every broken or old
@@ -34,7 +35,12 @@ const nextConfig = {
   // 2026-11-24: "/work" gave a 404). The old site's URLs get their own
   // redirect map at launch (see the founders' launch doc, section 7).
   async redirects() {
+    // case studies switched off (live site, src/app/_shared/features.js): their
+    // addresses go to the homepage for now (temporary, so they can come back)
+    const hidden = SHOW_CASE_STUDIES ? [] : ['/case-studies', '/case-studies/:path*', '/preview/:path*']
+      .map((source) => ({ source, destination: '/', permanent: false }));
     return [
+      ...hidden,
       { source: '/work', destination: '/case-studies', permanent: true },
       { source: '/our-work', destination: '/case-studies', permanent: true },
       // the client's name is Cardaddys (2026-11-26); the old address keeps working
