@@ -214,6 +214,18 @@ export const CASE_STUDIES = [
     href: '/case-studies/accusation-nation',
     photo: '/case-studies/photos/accusation-nation.jpg', photoAlt: 'Friends laughing together around a table',
   },
+  // Card 13 (founders, AM-5, 2026-12-14; AW-CS-13): client name withheld
+  {
+    slug: 'wifi-testing-suite',
+    filters: { industry: ['networking'], type: ['mobile-app', 'desktop-software'], subniche: ['wifi-tools'] }, // tags: FILTERS above
+    client: 'A cybersecurity company',
+    project: 'Wi-Fi Testing Suite',
+    title: 'From needing dedicated hardware to a full Wi-Fi testing suite on a Mac and an iPhone.',
+    context: 'Network engineers needed professional tools to scan, survey, test and fix Wi-Fi, without carrying dedicated hardware.',
+    highlights: [{ value: 'About 14 apps.', label: 'One developer. Mac and iOS.' }],
+    href: '/case-studies/wifi-testing-suite',
+    photo: '/case-studies/photos/wifi-testing-suite.jpg', photoAlt: 'A MacBook and an iPhone on a dark desk',
+  },
 ];
 
 // what the homepage and the Our Work page show

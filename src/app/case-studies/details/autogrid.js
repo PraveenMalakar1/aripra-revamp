@@ -107,7 +107,7 @@ const autoGrid = {
     ],
     [
       "Calling",
-      "Wildix x-bees (click-to-call, call logs) · WildJar (call tracking by lead source)"
+      "Telephony (click-to-call, call logs) · call tracking by lead source"
     ],
     [
       "Background jobs",
@@ -127,7 +127,7 @@ const autoGrid = {
     ],
     [
       "AI",
-      "Google Gemini"
+      "Generative AI"
     ],
     [
       "Deployment",
@@ -135,7 +135,7 @@ const autoGrid = {
     ],
     [
       "Integrations",
-      "Auto Trader · Finance lender platform · Warranty providers · Wildix · WildJar · DocuSign · Twilio · Google Maps · Mailchimp · Elastic Email · Microsoft Outlook"
+      "Vehicle listings · finance lender platform · warranty providers · e-signature · SMS and email · maps · calendar and email"
     ]
   ]
 };

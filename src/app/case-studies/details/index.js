@@ -10,11 +10,12 @@ import wifiSurvey from './wifi-survey-app';
 import wifiAnalysis from './wifi-analysis-tool';
 import bluetoothStreamer from './bluetooth-streamer-pro';
 import accusationNation from './accusation-nation';
+import wifiTestingSuite from './wifi-testing-suite';
 import { CASE_STUDIES } from '../data';
 
 // Case study detail content, keyed by slug. Add a file per case study here;
 // its slug must match the listing entry in ../data.js (which gets an `href`).
-const ALL = [aiCallAnalysis, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid, networkCompliance, wifiSurvey, wifiAnalysis, bluetoothStreamer, accusationNation];
+const ALL = [aiCallAnalysis, routePortal, caseBriefCo, carPlanetWebsite, carDaddy, lumaBooth, autoGrid, networkCompliance, wifiSurvey, wifiAnalysis, bluetoothStreamer, accusationNation, wifiTestingSuite];
 
 // public pages (/case-studies/<slug>, sitemap): drafts left out
 const isDraft = (slug) => CASE_STUDIES.find((c) => c.slug === slug)?.draft;
