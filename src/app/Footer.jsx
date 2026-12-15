@@ -4,6 +4,7 @@ import CookieSettingsLink from './_shared/CookieSettingsLink';
 import AskAi from './_shared/AskAi';
 import { LINKEDIN_HREF } from './_shared/company';
 import { SHOW_CASE_STUDIES } from './_shared/features';
+import { LEGAL_PAGES, isLegalPageShown } from './_shared/legal';
 
 // Shared site footer (2026 Figma, node 457:243). Styles: globals.css (.site-footer).
 // Items with href: null have no destination yet and render as plain text
@@ -33,6 +34,13 @@ const COLUMNS = [
   },
   // "Information" (Terms & Conditions, Privacy Policy: no pages yet) removed
   // (founders, 2026-11-12): brand | Quick Links (two columns) | Contact
+  // Legal (Jira AM-27, founders 2026-12-15): one column; only the pages that
+  // are on this build (legal.js: no live page until its text is in)
+  {
+    title: 'Legal',
+    className: 'site-footer-legal',
+    links: LEGAL_PAGES.filter(isLegalPageShown).map((p) => ({ label: p.title.toUpperCase(), href: `/${p.slug}` })),
+  },
 ];
 
 // Social profiles (the Upwork rating badge was removed: founders, 2026-11-02);
@@ -56,8 +64,8 @@ export default function Footer() {
           <p>AI-Native Engineering. Built for Founders.</p>
         </div>
 
-        {COLUMNS.filter((col) => !col.hidden).map((col) => (
-          <nav key={col.title} className="site-footer-col" aria-label={col.title}>
+        {COLUMNS.filter((col) => !col.hidden && col.links.length > 0).map((col) => (
+          <nav key={col.title} className={col.className ? `site-footer-col ${col.className}` : 'site-footer-col'} aria-label={col.title}>
             <h2 className="site-footer-title">{col.title}</h2>
             <ul>
               {col.links.map((l) => <li key={l.label}><FooterLink {...l} /></li>)}
@@ -94,7 +102,8 @@ export default function Footer() {
         </div>
         <p className="site-footer-copy">
           <Image src="/home/icon-copyright.svg" alt="" width={16} height={16} />
-          {new Date().getFullYear()} Aripra. All rights reserved.
+          {/* founders, Jira AM-27 (2026-12-15): "© 2026 Aripra Infotech Pvt. Ltd." */}
+          {new Date().getFullYear()} Aripra Infotech Pvt. Ltd.
           <span className="site-footer-sep" aria-hidden="true">·</span>
           <CookieSettingsLink className="site-footer-cookie" />
         </p>

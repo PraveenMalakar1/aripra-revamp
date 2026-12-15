@@ -1,10 +1,6 @@
-// AutoGrid: copy AW-CS-07 | CarPlanet: AutoGrid (generated from the Word doc, text as supplied;
-// long dashes written as a normal dash, site rule 2026-11-26).
-// Sharing permission: confirm with Taslim (doc). Published like the other case studies (founders, 2026-12-01).
-// Stats: the doc's bold part is the number, the rest its label.
-// Not published (placeholders in the doc): SME row (internal),
-// SME (still "[To confirm]" in the doc), client quote from Taslim. Build facts stack rows and the 1,500+ / 2.5x
-// figures: the founders' updated doc, 2026-12-14.
+// AutoGrid: copy AW-CS-07 (Aripra-CS07-AutoGrid.docx, founders 2026-12-15, text as supplied).
+// Stats: the doc's bold part is the number, the rest its label. Figures rounded (founders 2026-12-15).
+// Not published: SME row ("[To confirm]"), client quote placeholder. Confirm naming and sharing permission with Taslim.
 const autoGrid = {
   "slug": "autogrid",
   "name": "AutoGrid",
@@ -14,20 +10,21 @@ const autoGrid = {
   "description": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
   "stats": [
     {
-      "text": "45 min to 3-5 min",
+      "text": "About 45 min to 3-5 min",
       "label": "per finance proposal: decision back while the customer is still on the lot"
     },
     {
-      "text": "2.5x",
+      "text": "~2.5x",
       "label": "cars through prep per month"
     },
     {
-      "value": 595,
-      "label": "staff hours freed every month, the equivalent of 4 full-time roles"
+      "value": 600,
+      "prefix": "~",
+      "label": "staff hours freed every month, roughly 4 full-time roles"
     },
     {
-      "text": "QC checks: 2 per month to 490",
-      "label": "while prep volume rose 2.5x"
+      "text": "QC checks: fewer than 2 per month to around 490",
+      "label": "while prep volume rose about 2.5x"
     }
   ],
   "client": [
@@ -36,7 +33,7 @@ const autoGrid = {
   "problem": [
     "CarPlanet was running its prep operation on FileMaker. As the business grew, the cracks showed.",
     "Prep tasks were logged manually. There was no structured way to assign work, track progress, or hold staff accountable for what they had done. QC was almost non-existent, fewer than two checks a month across the entire operation. Nobody had a live view of where any car was in the process.",
-    "Finance proposals took 45 minutes each. Staff typed the same customer details into multiple lender portals one at a time, waited for decisions, and chased responses. For a business selling at scale, this was a bottleneck on every sale.",
+    "Finance proposals took about 45 minutes each. Staff typed the same customer details into multiple lender portals one at a time, waited for decisions, and chased responses. For a business selling at scale, this was a bottleneck on every sale.",
     "Warranty activation was manual too. After a sale, staff logged in to the provider portal and re-entered details they already had in the system. It happened later, it got missed, and it added work to every handover.",
     "The business was growing faster than its processes could keep up."
   ],
@@ -45,7 +42,7 @@ const autoGrid = {
     {
       "title": "Prep workflow management.",
       "body": [
-        "Every car that comes in for preparation is tracked through AutoGrid from arrival to completion. Tasks are assigned to named staff members. Progress is visible in real time. 98% of tasks are now linked to the person who completed them, up from 81% in FileMaker. When something slips, there is no ambiguity about where it is or who is responsible."
+        "Every car that comes in for preparation is tracked through AutoGrid from arrival to completion. Tasks are assigned to named staff members. Progress is visible in real time. About 98% of tasks are now linked to the person who completed them, up from about 81% in FileMaker. When something slips, there is no ambiguity about where it is or who is responsible."
       ]
     },
     {
@@ -57,20 +54,20 @@ const autoGrid = {
     {
       "title": "Finance proposal automation.",
       "body": [
-        "When a customer wants finance, AutoGrid pulls their details and submits to multiple lenders simultaneously. No portal typing, no waiting for one before trying the next. A proposal that took 45 minutes now takes 3 to 5. Since August 2025, 2,112 proposals have gone out automatically, with over 1,000 customers pre-approved. Decisions come back in minutes, while the customer is still on the lot."
+        "When a customer wants finance, AutoGrid pulls their details and submits to multiple lenders simultaneously. No portal typing, no waiting for one before trying the next. A proposal that took about 45 minutes now takes 3 to 5. Since August 2025, more than 2,100 proposals have gone out automatically, with over 1,000 customers pre-approved. Decisions come back in minutes, while the customer is still on the lot."
       ]
     },
     {
       "title": "Warranty activation.",
       "body": [
-        "When a sale is confirmed, AutoGrid activates the warranty automatically. Staff no longer log in to provider portals or re-enter details. 1,796 warranties have been activated this way since September 2025, at a 97.7% success rate. Policy documents are saved against the car automatically. Every customer drives away with active cover from day one."
+        "When a sale is confirmed, AutoGrid activates the warranty automatically. Staff no longer log in to provider portals or re-enter details. About 1,800 warranties have been activated this way since September 2025, at a success rate of about 98%. Policy documents are saved against the car automatically. Every customer drives away with active cover from day one."
       ]
     }
   ],
   "outcome": [
-    "CarPlanet now preps 1,500+ cars a month, up from 600 before AutoGrid. The same operation handles 2.5x the volume, with more checks on each car and a faster turnaround.",
-    "Median overall prep time has come down from 7 days to 5. The share of cars taking more than 30 days has fallen from 10% to 6%. The slowest 10% of cars now finish in 20 days instead of 30.",
-    "The finance and warranty automations together have saved approximately 595 staff hours every month, the equivalent of four full-time roles freed up on an ongoing basis."
+    "CarPlanet now preps 1,500+ cars a month, up from about 600 before AutoGrid. The same operation handles about 2.5x the volume, with more checks on each car and a faster turnaround.",
+    "Median overall prep time has come down from about a week to 5 days. The share of cars taking more than 30 days has fallen from about 10% to about 6%. The slowest 10% of cars now finish in about 20 days instead of about 30.",
+    "The finance and warranty automations together have saved roughly 600 staff hours every month, the equivalent of about four full-time roles freed up on an ongoing basis."
   ],
   "facts": [
     [
@@ -135,7 +132,7 @@ const autoGrid = {
     ],
     [
       "Integrations",
-      "Vehicle listings · finance lender platform · warranty providers · e-signature · SMS and email · maps · calendar and email"
+      "Vehicle listings · finance lender platform · warranty providers · PDF tools · SMS and email · maps · calendar and email"
     ]
   ]
 };

@@ -57,8 +57,9 @@ export const CASE_STUDIES = [
     client: 'UK Used Car Marketplace', // client name withheld (founders, 2026-12-14)
     project: 'AI Call Analysis Platform',
     title: 'From blind management to knowing exactly what’s happening on every call.',
-    context: 'Management had no visibility into 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
+    context: 'Management had no visibility into about 40,000 calls a month. No one knew what was being said, promised, or missed on any of them.', // problem only, no solution (AW-5, 2026-12-07)
     highlights: [{ value: '50%+', label: 'of calls flagging compliance failures, all previously invisible.' }], // AW-5, 2026-12-07
+    homeHighlights: [{ value: '~4 in 10', label: 'customers who were leaving, stayed' }], // homepage block only (AW-1, founders 2026-12-15); the Our Work card keeps `highlights` (AW-5)
     href: '/case-studies/ai-call-analysis-platform',
     // no `image`: the old logo showed the withheld product name (removed 2026-12-11)
     photo: '/case-studies/photos/ai-call-analysis-platform.jpg', photoAlt: 'Call centre agents with headsets at their desks',
@@ -72,7 +73,7 @@ export const CASE_STUDIES = [
     homeLabel: 'CarPlanet · Route Portal · Fleet Operations', // homepage block only (founders, 2026-12-11)
     title: 'From manual payments and no visibility to a transport operation that runs itself.', // homepage copy, 2026-11-24
     context: 'Payments were calculated by hand. Billing patterns were invisible. Driver costs were out of control.', // founders, 2026-11-26
-    highlights: [{ value: '£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
+    highlights: [{ value: '~£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
     href: '/case-studies/route-portal',
     image: '/case-studies/route-portal.png',
     photo: '/case-studies/photos/route-portal.jpg', photoAlt: 'A row of parked trucks',
@@ -83,9 +84,9 @@ export const CASE_STUDIES = [
     client: 'CarPlanet',
     project: 'Online Storefront', // was "Website" (founders, 2026-12-11)
     homeLabel: 'CarPlanet · Online Storefront', // homepage block only (founders, 2026-12-11) (was "Website")
-    title: 'From a site they couldn’t change to 434,000 visitors in six months.', // AM-5 / AW-1, founders 2026-12-14
+    title: 'From a site they couldn’t change to more than 430,000 visitors in six months.', // AW-5 / AW-1, founders 2026-12-15
     context: 'The old site was run by a third party. Little organic traffic, a cap on stock, and every change meant asking permission.', // AM-5, founders 2026-12-14
-    highlights: [{ value: '14x', label: 'visitor growth' }, { label: 'Best Used Car Website, UK 2025.' }],
+    highlights: [{ value: '~14x', label: 'visitor growth' }, { label: 'Used Car Retailer of the Year, Motor Trader Industry Awards 2026.' }], // AW-5, founders 2026-12-15
     href: '/case-studies/carplanet-website',
     image: '/case-studies/carplanet-website.png',
     photo: '/case-studies/photos/carplanet-website.jpg', photoAlt: 'Cars on display in a car dealership showroom',
@@ -100,23 +101,10 @@ export const CASE_STUDIES = [
     title: 'From spreadsheets and WhatsApp to an end-to-end car acquisition pipeline.',
     context: 'Every stage of the buying operation leaked time. Eligibility was checked manually. Valuations were sent by hand.',
     highlights: [{ value: 'Instant eligibility screening.', label: 'Full pipeline automated from lead to inventory.' }], // AW-5, 2026-12-07
+    homeHighlights: [{ value: '~74%', label: 'of leads screened automatically, no agent involved' }], // homepage block only (AW-1, founders 2026-12-15); the Our Work card keeps `highlights` (AW-5)
     href: '/case-studies/cardaddys',
     image: '/case-studies/cardaddy.png',
     photo: '/case-studies/photos/cardaddys.jpg', photoAlt: 'A couple shaking hands with a car salesman in a showroom',
-  },
-  {
-    slug: 'autogrid',
-    filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['automotive-retail'] }, // tags: FILTERS above
-    client: 'CarPlanet',
-    project: 'AutoGrid',
-    descriptor: 'Prep Operations', // card attribution, after the product name (founders, 2026-12-11)
-    // card copy: AW-5 index doc, card 7 (2026-12-07)
-    title: 'From FileMaker and manual prep sheets to an operation that more than doubled its volume.', // AM-5, founders 2026-12-14
-    context: 'Finance proposals took 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
-    highlights: [{ value: '45 min to 3-5 min', label: 'per finance proposal' }, { value: '2.5x', label: 'cars through prep' }],
-    href: '/case-studies/autogrid',
-    image: '/case-studies/autogrid.png', // supplied 2026-12-01
-    photo: '/case-studies/photos/autogrid.jpg', photoAlt: 'A row of cars parked on a dealership lot',
   },
   {
     slug: 'casebriefco',
@@ -128,26 +116,37 @@ export const CASE_STUDIES = [
     title: 'From a physical archive to a subscription platform used by Bar exam students across the US.',
     context: 'A lawyer’s library of case studies, outlines, and exam materials could only reach students in a room.',
     highlights: [{ value: 'Two live websites.', label: 'AI research tool built in. $14/month or $90/year.' }], // AW-5, 2026-12-07
+    homeHighlights: [{ value: '$14/month or $90/year', label: 'a lawyer’s archive, now a subscription business' }], // homepage block only (AW-1, founders 2026-12-15); the Our Work card keeps `highlights` (AW-5)
     href: '/case-studies/casebriefco',
     image: '/case-studies/casebriefco.png',
     photo: '/case-studies/photos/casebriefco.jpg', photoAlt: 'A law library with old books and marble busts',
   },
+  // Card 6 (founders, AM-5, 2026-12-15): the client name, the app name and any
+  // price must not appear anywhere (client's request). Stock photo, no logo.
   {
-    slug: 'lumabooth',
-    filters: { industry: ['events'], type: ['mobile-app', 'desktop-software'], subniche: ['photo-booth-software'] }, // tags: FILTERS above
-    client: 'Lumasoft',
-    project: 'LumaBooth',
-    descriptor: 'Photo Booth', // card attribution, after the product name (founders, 2026-12-11)
-    // card copy: AW-5 index doc, card 6 (2026-12-07)
-    // card text and key stat: founders' feedback on the preview (2026-12-14), as supplied
-    title: 'One photo booth app on every Apple device.',
-    context: 'dslrBooth ran only on Mac and LumaBooth only on iPad, and neither ran on iPhone. Lumasoft wanted one product on every device, from one codebase.',
-    highlights: [{ value: '4.6★', label: 'from 1,600+ App Store ratings' }, { value: '$18', label: 'a month for two devices' }],
-    href: '/case-studies/lumabooth',
-    image: '/case-studies/lumabooth.png', // logo supplied 2026-11-27
-    photo: '/case-studies/photos/lumabooth.jpg', photoAlt: 'A photo booth van at an event',
-    draft: true,
-    previewToken: '96ceb27e0e',
+    slug: 'event-photography-app',
+    filters: { industry: ['events'], type: ['mobile-app', 'desktop-software'] }, // tags: FILTERS above
+    client: 'A photography app company',
+    project: 'Event Photography App',
+    title: 'From a lighter iPad app to a best-selling photography app on every Apple device.',
+    context: 'One app was Mac-only. Another was iPad-only and feature-light. Neither ran on iPhone. Building a separate app for each device would have tripled the work.',
+    highlights: [{ value: '4.6★', label: 'on the App Store. One app on iPad, iPhone and Mac.' }],
+    href: '/case-studies/event-photography-app',
+    photo: '/case-studies/photos/event-photography-app.jpg', photoAlt: 'A photo booth van at a night event',
+  },
+  {
+    slug: 'autogrid',
+    filters: { industry: ['automotive'], type: ['operations-automation'], subniche: ['automotive-retail'] }, // tags: FILTERS above
+    client: 'CarPlanet',
+    project: 'AutoGrid',
+    descriptor: 'Prep Operations', // card attribution, after the product name (founders, 2026-12-11)
+    // card copy: AW-5 index doc, card 7 (2026-12-07)
+    title: 'From FileMaker and manual prep sheets to an operation that more than doubled its volume.', // AM-5, founders 2026-12-14
+    context: 'Finance proposals took about 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
+    highlights: [{ value: 'About 45 min to 3-5 min', label: 'per finance proposal' }, { value: 'About 2.5x', label: 'cars through prep' }], // AW-5, founders 2026-12-15
+    href: '/case-studies/autogrid',
+    image: '/case-studies/autogrid.png', // supplied 2026-12-01
+    photo: '/case-studies/photos/autogrid.jpg', photoAlt: 'A row of cars parked on a dealership lot',
   },
   // Cards 8-10 (AW-5 index + AW-CS-08/09/10, 2026-12-07): client name withheld
   // pending permission, shown as "A cybersecurity company" (user, 2026-12-09; was "IT Services and Software Company" per AW-5
@@ -190,8 +189,7 @@ export const CASE_STUDIES = [
     image: '/case-studies/wifi-analysis-tool.png', // our own placeholder logo: the client's can't be shown (user, 2026-12-07)
     photo: '/case-studies/photos/wifi-analysis-tool.jpg', photoAlt: 'A Wi-Fi access point with its antennas',
   },
-  // Cards 11-12 (user, 2026-12-10; AW-CS-11/12): no context line yet
-  // (waiting for the founders' text).
+  // Cards 11-12 (user, 2026-12-10; AW-CS-11/12)
   {
     slug: 'bluetooth-streamer-pro',
     filters: { industry: ['consumer-apps'], type: ['mobile-app'] }, // tags: FILTERS above
@@ -199,6 +197,7 @@ export const CASE_STUDIES = [
     project: 'Bluetooth Streamer Pro',
     descriptor: 'Audio Streaming', // card attribution, after the product name (founders, 2026-12-11)
     title: 'From call-only Bluetooth to full audio streaming, with no extra hardware.',
+    context: 'Cars, headsets and hearing aids that only handle calls over Bluetooth left users buying $100+ of aftermarket hardware or running a cable.', // AW-5, founders 2026-12-15
     highlights: [{ value: '3.8 stars.', label: 'Tens of thousands of users.' }],
     href: '/case-studies/bluetooth-streamer-pro',
     photo: '/case-studies/photos/bluetooth-streamer-pro.jpg', photoAlt: 'Wireless headphones beside a smartphone',
@@ -210,6 +209,7 @@ export const CASE_STUDIES = [
     project: 'Accusation Nation',
     descriptor: 'Party Game', // card attribution, after the product name (founders, 2026-12-11)
     title: 'One phone. A whole room playing.',
+    context: 'The client wanted a party game a whole group could play from a single phone, with nobody needing their own device.', // AW-5, founders 2026-12-15
     highlights: [{ value: '4.6 stars.', label: '300+ cards. One phone runs the game.' }],
     href: '/case-studies/accusation-nation',
     photo: '/case-studies/photos/accusation-nation.jpg', photoAlt: 'Friends laughing together around a table',

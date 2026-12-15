@@ -1,31 +1,31 @@
-// CarPlanet Online Storefront: copy AW-CS-04 | CarPlanet: Online Storefront (the founders' updated doc,
-// 2026-12-14, text as supplied). Sharing permission: Open.
-// Not published (from the doc): SME row (internal),
-// client quote from Taslim. INTERNAL: confirm stats and sharing permission with Taslim before publishing.
+// CarPlanet Online Storefront: copy AW-CS-04 (Aripra-CS04-CarPlanetWebsite.docx, founders 2026-12-15, text as supplied).
+// Sharing permission: Open. Figures rounded (founders 2026-12-15). Not published: SME row, client quote placeholder.
+// INTERNAL (doc): confirm stats and sharing permission with Taslim before publishing.
 const carPlanetWebsite = {
   "slug": "carplanet-website",
   "name": "CarPlanet Online Storefront",
   "badge": "Client Story - CarPlanet Online Storefront",
-  "title": "31,000 visitors a year. Then we rebuilt it. Now it’s 434,000 in six months.",
+  "title": "About 31,000 visitors a year. Then we rebuilt it. Now it’s more than 430,000 in six months.",
   "subtitle": "CarPlanet’s old website was run by a third party. Every change meant asking permission. We brought it in-house and rebuilt it.",
   "description": "CarPlanet’s old website was run by a third party. Every change meant asking permission. We brought it in-house and rebuilt it.",
   "stats": [
     {
       "value": 14,
+      "prefix": "~",
       "suffix": "x",
-      "label": "growth in visitors (31K/year to 434K in 6 months)"
+      "label": "growth in visitors (about 31K a year to 430K+ in 6 months)"
     },
     {
-      "text": "3 min 27 sec",
-      "label": "average engagement time (up from 1 min 34 sec)"
+      "text": "~3.5 min",
+      "label": "average engagement time (up from about 1.5 min)"
     },
     {
-      "value": 0,
+      "text": "Zero",
       "label": "downtime since launch"
     },
     {
-      "text": "Best Used Car Website",
-      "label": "Car Dealer Industry Award, UK 2025"
+      "text": "Used Car Retailer of the Year (100+ vehicles)",
+      "label": "Motor Trader Industry Awards 2026"
     }
   ],
   "client": [
@@ -44,19 +44,19 @@ const carPlanetWebsite = {
     {
       "title": "Search and filtering",
       "body": [
-        "1,500+ vehicles, filterable in milliseconds. Location, make, model, drive type, price, and more. Filter state is retained on page refresh. No waiting, no reloading."
+        "2,000+ vehicles, filterable in milliseconds. Location, make, model, drive type, price, and more. Filter state is retained on page refresh. No waiting, no reloading."
       ]
     },
     {
       "title": "Multi-channel lead capture",
       "body": [
-        "Every car listing has five conversion paths: an inquiry form, a £19.99 refundable reservation that holds the car for 48 hours, a test drive booking, a video call booking, and a finance application. A customer who isn’t ready to buy today can still be captured."
+        "Every car listing has five conversion paths: an inquiry form, a refundable reservation, made by paying a minimum amount, that holds the car for 48 hours, a test drive booking, a video call booking, and a finance application. A customer who isn’t ready to buy today can still be captured."
       ]
     },
     {
       "title": "Finance integrations",
       "body": [
-        "Two providers built in. Evolution Funding calculates Hire Purchase and Personal Contract Purchase options based on the customer’s details. IND runs a credit score check. Both GDPR-compliant. The customer gets a finance answer without leaving the site."
+        "Two providers built in. Evolution Funding calculates Hire Purchase and Personal Contract Purchase options based on the customer’s details. iVendi runs a credit score check. Both GDPR-compliant. The customer gets a finance answer without leaving the site."
       ]
     },
     {
@@ -78,23 +78,17 @@ const carPlanetWebsite = {
       ]
     },
     {
-      "title": "Live chat",
+      "title": "Athena, our AI chatbot",
       "body": [
-        "Visitor Chat handles inbound chat with identity verification before showing cars. Customers who arrive with a question get a real answer, fast."
-      ]
-    },
-    {
-      "title": "Trade car website",
-      "body": [
-        "A second website for CarPlanet’s Enfield Trade Centre, for end-of-life and high-mileage vehicles sold as-is. Built as a replica of the main site, launched a month after the main rebuild. Same architecture, different audience."
+        "CarPlanet’s previous chat was an older chatbot. Visitors struggled to start a conversation and often didn’t get a relevant answer in time, so potential leads dropped away. We replaced it with Athena, our in-house AI chatbot. Response quality and lead generation have both improved significantly since it went live."
       ]
     }
   ],
   "outcome": [
-    "In 2023, the full year before the rebuild, CarPlanet had around 31,000 visitors. In the first six months of 2025: 434,000.",
-    "Engagement time more than doubled. From 1 minute 34 seconds to 3 minutes 27 seconds. Customers are finding what they came for and staying to act on it.",
-    "Zero downtime since launch.",
-    "The Car Dealer industry awarded CarPlanet Best Used Car Website in the UK in 2025. The award is on the site."
+    "In 2023, the full year before the rebuild, CarPlanet had around 31,000 visitors. In the first six months of 2025: more than 430,000.",
+    "Engagement time more than doubled. From about a minute and a half to about three and a half minutes. Customers are finding what they came for and staying to act on it.",
+    "No downtime since launch.",
+    "In 2026, CarPlanet won Used Car Retailer of the Year (100+ vehicles) at the Motor Trader Industry Awards, and was Highly Commended for Used Car Online Sales Experience at the Car Dealer Used Car Awards."
   ],
   "facts": [
     [

@@ -1,10 +1,6 @@
-// CarDaddy: copy AW-CS-05 | CarPlanet: CarDaddy + Buyer Portal, updated version
-// (Word doc Aripra-CS05-CarDaddy.docx, text as supplied, 2026-12-14). The doc
-// spells it "CarDaddy"; the site uses "Cardaddys", the client's spelling (user,
-// 2026-12-14); the page address stays /case-studies/cardaddys. "Tasleem" in the doc is spelled
-// "Taslim" (user, 2026-12-14).
-// Sharing permission: Confirm with Taslim before publishing
-// TODO (from the doc, not published): INTERNAL: Confirm sharing permission with Taslim before publishing. Client quote still needed.
+// Cardaddys: copy AW-CS-05 (Aripra-CS05-CarDaddy.docx, founders 2026-12-15, text as supplied). "Cardaddys", "Taslim".
+// Figures rounded (founders 2026-12-15). Not published: SME row, client quote placeholder.
+// INTERNAL (doc): confirm sharing permission with Taslim before publishing.
 const carDaddy = {
   "slug": "cardaddys",
   "name": "Cardaddys",
@@ -14,30 +10,34 @@ const carDaddy = {
   "description": "Cardaddys manages the car acquisition pipeline: valuation, lead handling, scheduling and purchase. No manual bottlenecks.",
   "stats": [
     {
-      "value": 7057,
+      "value": 7000,
+      "prefix": "~",
       "label": "leads processed per month"
     },
     {
       "value": 74,
-      "label": "screened automatically, no agent involved",
-      "suffix": "%"
+      "prefix": "~",
+      "suffix": "%",
+      "label": "screened automatically, no agent involved"
     },
     {
-      "text": "0.59s",
+      "text": "~0.6s",
       "label": "median time from enquiry to valuation"
     },
     {
       "value": 85,
+      "prefix": "~",
       "label": "cars acquired per month"
     },
     {
       "value": 33,
-      "label": "year-on-year lead growth",
-      "prefix": "+",
-      "suffix": "%"
+      "prefix": "~",
+      "suffix": "%",
+      "label": "year-on-year lead growth"
     },
     {
-      "value": 181726,
+      "value": 180000,
+      "suffix": "+",
       "label": "all-time leads processed"
     }
   ],
@@ -59,7 +59,7 @@ const carDaddy = {
     {
       "title": "Automated valuation",
       "body": [
-        "Qualifying vehicles are valued against live retail market data. The system calculates a Cardaddys offer price in a median of 0.59 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
+        "Qualifying vehicles are valued against live retail market data. The system calculates a Cardaddys offer price in a median of about 0.6 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
       ]
     },
     {
@@ -88,7 +88,7 @@ const carDaddy = {
     }
   ],
   "outcome": [
-    "7,057 leads a month. 74% screened automatically, no agent involved. About 1,840 clear screening. Of those, roughly 85 become purchased cars.",
+    "About 7,000 leads a month. Around 74% screened automatically, no agent involved. About 1,800 clear screening. Of those, roughly 85 become purchased cars.",
     "There is no AI in this system. The filtering is a rules engine: same decision every time, under a second, no model to tune. That is deliberate. When the rules are clear, rules are better.",
     "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the stock system and the CRM stay in step without anyone re-keying it. The manual coordination that held this operation together is gone."
   ],

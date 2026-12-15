@@ -19,6 +19,8 @@ import MomentsCarousel from './MomentsCarousel';
 // move one either way (founders, 2026-11-19). Phones get the same cards in
 // the shared "Sound familiar?" row instead (MomentsCarousel.jsx): endless
 // swiping with momentum and the slow drift (founders, 2026-11-19).
+// Own headline / key stat where the homepage copy (AW-1) differs from the
+// Our Work card (AW-5): data.js `homeTitle`, `homeHighlights`.
 // Styles: .csx-* in home.css.
 
 const STUDIES = PUBLISHED_CASE_STUDIES.filter((s) => s.href);
@@ -36,10 +38,10 @@ function CardBody({ s }) {
       <CaseThumb study={s} sizes="420px" className="csx-logo" />
       <span className="csx-card-body">
         <span className="csx-card-name">{name(s)}</span>
-        <span className="csx-card-title">{s.title}</span>
+        <span className="csx-card-title">{s.homeTitle || s.title}</span>
         <span className="csx-card-stat">
           <span className="csx-card-stat-label">Key stat</span>
-          <KeyStat highlights={s.highlights} />
+          <KeyStat highlights={s.homeHighlights || s.highlights} />
         </span>
         <span className="csx-card-cta" aria-hidden="true">Read the case study →</span>
       </span>

@@ -1,6 +1,7 @@
 import { SITE_URL } from './_shared/company';
 import { CASE_STUDY_DETAILS } from './case-studies/details';
 import { SHOW_CASE_STUDIES } from './_shared/features';
+import { LEGAL_PAGES, hasContent } from './_shared/legal';
 
 // sitemap.xml for search engines (founders, 2026-11-23): every page on the
 // site; the case study pages come from their data, so new ones are added
@@ -13,6 +14,8 @@ const PAGES = [
   { path: '/about', priority: 0.8 },
   { path: '/contact', priority: 0.8 },
   { path: '/careers', priority: 0.5 },
+  // legal pages once their text is in (legal.js)
+  ...LEGAL_PAGES.filter(hasContent).map((p) => ({ path: `/${p.slug}`, priority: 0.3 })),
 ];
 
 export default function sitemap() {

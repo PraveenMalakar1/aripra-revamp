@@ -86,10 +86,7 @@ function Dropdown({ row, options, on, toggle }) {
 
 export default function CaseFilterGrid({ studies, children }) {
   const [active, setActive] = useState(null); // null until the address is read
-  // localhost-only switcher: new card design (AM-5) vs the old one, to compare
-  const [design, setDesign] = useState('new');
-  const [demo, setDemo] = useState(false);
-  useEffect(() => { setActive(fromAddress()); setDemo(/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)); }, []);
+  useEffect(() => { setActive(fromAddress()); }, []);
   useEffect(() => { if (active) toAddress(active); }, [active]); // address follows the chips
 
   const toggle = (row, slug) => setActive((prev) => {
@@ -142,7 +139,7 @@ export default function CaseFilterGrid({ studies, children }) {
       </div>
 
       <ul className={anyOn ? 'hm-wrap cs-grid is-filtered' : 'hm-wrap cs-grid'}>
-        {studies.map((s) => <CaseCard key={s.slug} study={s} hidden={!matches(s, on)} design={design} />)}
+        {studies.map((s) => <CaseCard key={s.slug} study={s} hidden={!matches(s, on)} />)}
         {shown === 0 && (
           <li className="cs-empty">
             <p>No case studies match these filters yet.</p>
@@ -151,15 +148,6 @@ export default function CaseFilterGrid({ studies, children }) {
         )}
         {children /* the "And many more" tile (hidden by CSS while filtered) */}
       </ul>
-
-      {demo && (
-        <div className="csf-demo" role="group" aria-label="Card design (local demo only)">
-          <span>Card design</span>
-          {[['old', 'Old'], ['new', 'New']].map(([k, t]) => (
-            <button key={k} type="button" aria-pressed={design === k} onClick={() => setDesign(k)}>{t}</button>
-          ))}
-        </div>
-      )}
     </>
   );
 }
