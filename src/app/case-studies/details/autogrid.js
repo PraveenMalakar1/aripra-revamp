@@ -87,52 +87,12 @@ const autoGrid = {
       "Dedicated engineering team"
     ],
     [
-      "Frontend",
-      "Next.js 14 · React 18 · TypeScript · Material UI · TanStack Query & Table"
-    ],
-    [
-      "Backend",
-      "Node.js · Express.js · TypeScript"
-    ],
-    [
-      "Database",
-      "MySQL (TypeORM)"
-    ],
-    [
-      "Real-time",
-      "Socket.IO · Redis"
-    ],
-    [
-      "Calling",
-      "Telephony (click-to-call, call logs) · call tracking by lead source"
-    ],
-    [
-      "Background jobs",
-      "Scheduled cron workers (warranty sweeps, stock sync, reports)"
-    ],
-    [
-      "Storage",
-      "AWS S3 (photos, documents, policy PDFs)"
-    ],
-    [
-      "Data & charts",
-      "Recharts · D3 · CSV / Excel / PDF export"
-    ],
-    [
-      "Automation",
-      "Puppeteer (document generation) · Sharp (image processing)"
-    ],
-    [
-      "AI",
-      "Generative AI"
-    ],
-    [
-      "Deployment",
-      "PM2 · blue/green frontend releases with zero downtime"
+      "Tech stack",
+      "Next.js · React · TypeScript · Node.js · Express · MySQL · AWS · Generative AI"
     ],
     [
       "Integrations",
-      "Vehicle listings · finance lender platform · warranty providers · PDF tools · SMS and email · maps · calendar and email"
+      "Vehicle listings · finance lenders · warranty providers · PDF tools · telephony and call tracking · SMS and email · maps · calendar and email"
     ]
   ]
 };

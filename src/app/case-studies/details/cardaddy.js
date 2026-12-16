@@ -102,16 +102,12 @@ const carDaddy = {
       "CarPlanet (Taslim Miah), UK"
     ],
     [
-      "Core stack",
-      "Node.js · TypeScript · Express · MongoDB · Socket.IO · JWT · AWS EC2 · PM2"
-    ],
-    [
-      "Frontend",
-      "Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 (website and CRM)"
+      "Tech stack",
+      "Next.js · React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · AWS"
     ],
     [
       "Integrations",
-      "Vehicle data and pricing feed · telephony and call recording · WhatsApp · email and SMS · ad-platform conversions · analytics and A/B testing · client stock system"
+      "Vehicle data · telephony · WhatsApp · email and SMS · ad platforms · analytics · client stock system"
     ]
   ]
 };

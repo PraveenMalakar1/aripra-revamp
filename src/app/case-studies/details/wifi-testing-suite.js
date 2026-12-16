@@ -88,16 +88,12 @@ const wifiTestingSuite = {
       "US"
     ],
     [
-      "Platform",
-      "macOS and iOS"
-    ],
-    [
       "Engagement",
       "2011 to 2018, 1 developer"
     ],
     [
-      "Core stack",
-      "Objective-C · C · C++ · macOS SDK · iOS SDK"
+      "Tech stack",
+      "macOS and iOS · Objective-C · C · C++"
     ]
   ]
 };

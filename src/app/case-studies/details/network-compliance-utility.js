@@ -79,12 +79,8 @@ const networkCompliance = {
       "Withheld pending permission"
     ],
     [
-      "Platform",
-      "Windows and macOS"
-    ],
-    [
-      "Core stack",
-      "C#, .NET Framework 4.5+, Windows Services, MSI installer"
+      "Tech stack",
+      "Windows and macOS · C# · .NET Framework · Windows Services"
     ]
   ]
 };

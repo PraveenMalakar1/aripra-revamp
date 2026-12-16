@@ -78,9 +78,9 @@ const carPlanetWebsite = {
       ]
     },
     {
-      "title": "Athena, our AI chatbot",
+      "title": "Our AI chatbot",
       "body": [
-        "CarPlanet’s previous chat was an older chatbot. Visitors struggled to start a conversation and often didn’t get a relevant answer in time, so potential leads dropped away. We replaced it with Athena, our in-house AI chatbot. Response quality and lead generation have both improved significantly since it went live."
+        "CarPlanet’s previous chat was an older chatbot. Visitors struggled to start a conversation and often didn’t get a relevant answer in time, so potential leads dropped away. We replaced it with our in-house AI chatbot. Response quality and lead generation have both improved significantly since it went live."
       ]
     }
   ],
@@ -108,7 +108,7 @@ const carPlanetWebsite = {
       "Dedicated engineering team"
     ],
     [
-      "Core stack",
+      "Tech stack",
       "Next.js · Node.js · MySQL"
     ],
     [

@@ -67,7 +67,7 @@ const aiCallAnalysis = {
       "Dedicated engineering team"
     ],
     [
-      "Core stack",
+      "Tech stack",
       "React.js · Node.js · MongoDB · Python"
     ]
   ]

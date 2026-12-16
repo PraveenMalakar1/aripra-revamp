@@ -85,12 +85,8 @@ const wifiSurvey = {
       "Withheld pending permission"
     ],
     [
-      "Platform",
-      "iOS (iPhone and iPad), Apple App Store"
-    ],
-    [
-      "Core stack",
-      "Objective-C, Swift, iOS frameworks, iPerf, local database"
+      "Tech stack",
+      "iOS · Objective-C · Swift · iPerf"
     ]
   ]
 };

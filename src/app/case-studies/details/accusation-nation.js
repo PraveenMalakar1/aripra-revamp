@@ -91,16 +91,16 @@ const accusationNation = {
       "Momentary Lapps LLC (Ryan O’Leary)"
     ],
     [
-      "Platform",
-      "iPhone and iPad, Apple App Store"
+      "Geography",
+      "US"
     ],
     [
       "Engagement",
       "Time & Materials, 1 iOS developer"
     ],
     [
-      "Core stack",
-      "Objective-C, iOS SDK"
+      "Tech stack",
+      "iOS · Objective-C · iOS SDK"
     ]
   ]
 };

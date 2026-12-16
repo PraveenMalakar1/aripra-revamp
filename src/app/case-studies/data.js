@@ -73,7 +73,8 @@ export const CASE_STUDIES = [
     homeLabel: 'CarPlanet · Route Portal · Fleet Operations', // homepage block only (founders, 2026-12-11)
     title: 'From manual payments and no visibility to a transport operation that runs itself.', // homepage copy, 2026-11-24
     context: 'Payments were calculated by hand. Billing patterns were invisible. Driver costs were out of control.', // founders, 2026-11-26
-    highlights: [{ value: '~£60,000', label: 'saved per month' }, { value: '3', label: 'irregular billing patterns caught and closed automatically' }],
+    highlights: [{ value: '~£60,000', label: 'saved per month' }, { label: 'Every job verified automatically.' }], // AW-5, founders 2026-12-16
+    homeHighlights: [{ value: '~£60,000', label: 'saved per month' }, { value: 'Every job', label: 'verified automatically' }], // homepage block, AW-1 v4, founders 2026-12-16
     href: '/case-studies/route-portal',
     image: '/case-studies/route-portal.png',
     photo: '/case-studies/photos/route-portal.jpg', photoAlt: 'A row of parked trucks',

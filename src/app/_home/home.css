@@ -264,6 +264,10 @@
 .hm-logos-item { flex: none; }
 .hm-logos-img { display: block; width: auto; height: 34px; filter: grayscale(1); opacity: 0.6; transition: filter 240ms ease, opacity 240ms ease; }
 .hm-logos-item:hover .hm-logos-img { filter: none; opacity: 1; }
+/* a client shown by name, not logo (withheld client), sized to sit with the logos */
+.hm-logos-text { display: flex; align-items: center; gap: 8px; height: 34px; color: #52525B; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; filter: grayscale(1); opacity: 0.6; transition: filter 240ms ease, opacity 240ms ease; }
+.hm-logos-text-icon { width: 28px; height: 28px; }
+.hm-logos-item:hover .hm-logos-text { filter: none; opacity: 1; }
 @keyframes hm-logos { to { transform: translateX(-50%); } }
 
 /* ---- testimonials: moving row (VoicesMarquee.jsx, founders' pick "A",
@@ -291,6 +295,8 @@
   .hm-voice-figure { padding: 28px 20px; }
   .hm-logos-list { gap: 44px; padding-right: 44px; }
   .hm-logos-img { height: 26px; }
+  .hm-logos-text { height: 26px; font-size: 16px; gap: 6px; }
+  .hm-logos-text-icon { width: 22px; height: 22px; }
   .hm-moments-close { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {

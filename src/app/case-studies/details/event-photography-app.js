@@ -95,7 +95,7 @@ const eventPhotographyApp = {
       "Embedded engineering team, alongside the client’s own senior engineers"
     ],
     [
-      "Core stack",
+      "Tech stack",
       "Swift · Objective-C · SwiftUI · UIKit · AVFoundation · Metal"
     ]
   ]

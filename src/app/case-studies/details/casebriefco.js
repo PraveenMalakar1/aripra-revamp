@@ -63,16 +63,20 @@ const caseBriefCo = {
       "CaseBriefCo: Legal Study Platform + Book E-commerce"
     ],
     [
+      "Client",
+      "US-based lawyer and law tutor"
+    ],
+    [
       "Geography",
       "USA"
     ],
     [
-      "Core stack",
-      "React · Node.js · Stripe"
+      "Tech stack",
+      "React · Node.js"
     ],
     [
       "Integrations",
-      "AI research integration · Postal/courier API"
+      "Stripe payments · AI research · postal and courier APIs"
     ]
   ]
 };

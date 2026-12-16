@@ -92,12 +92,8 @@ const wifiAnalysis = {
       "Withheld pending permission"
     ],
     [
-      "Platform",
-      "Windows and macOS"
-    ],
-    [
-      "Core stack",
-      "C#, .NET Framework, Windows wireless APIs"
+      "Tech stack",
+      "Windows and macOS · C# · .NET Framework · Windows wireless APIs"
     ]
   ]
 };

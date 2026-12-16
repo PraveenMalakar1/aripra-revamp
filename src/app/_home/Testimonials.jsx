@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import localFont from 'next/font/local';
 import { TESTIMONIALS } from './voicesData';
 import MomentsCarousel from './MomentsCarousel';
 
@@ -7,12 +8,23 @@ import MomentsCarousel from './MomentsCarousel';
 // with arrows (founders' pick "A", 2026-11-02); then a client-logo marquee. Testimonial copy is
 // verbatim from the old site. Logos: public/home/clients/ (client supplied).
 const LOGOS = [
-  { name: 'Lumasoft', src: '/home/clients/lumasoft.png', w: 268 },
+  // Lumasoft logo replaced by its old icon + "Photography App", client name withheld (user, 2026-12-16)
+  { name: 'Photography App', text: true, icon: '/home/clients/lumasoft-icon.png' },
   { name: 'OctoPro', src: '/home/clients/octopro.png', w: 272 },
   { name: 'Jamay Consulting', src: '/home/clients/jamay.png', w: 264 },
   { name: 'Casebriefsco.com', src: '/home/clients/casebriefsco.png', w: 307 },
   { name: 'Steel Traditions', src: '/home/clients/steel-traditions.png', w: 348 },
 ];
+
+// "Photography App" in the logo strip: a rounded, logo-style face like the
+// old Lumasoft wordmark (user, 2026-12-16). Nunito ExtraBold, self-hosted
+// (latin, OFL, from Google Fonts), like JetBrains Mono in Terminal.jsx.
+const logoFont = localFont({
+  src: '../_shared/fonts/Nunito-800.woff2',
+  weight: '800',
+  display: 'swap',
+  fallback: ['ui-rounded', 'Arial Rounded MT Bold', 'system-ui', 'sans-serif'],
+});
 
 // one testimonial card. `className` adds the layout's own class; copies
 // that only exist to make a loop seamless are hidden from screen readers.
@@ -49,7 +61,14 @@ const LogoRow = ({ hidden }) => (
   <ul className="hm-logos-list" aria-hidden={hidden || undefined}>
     {[...LOGOS, ...LOGOS].map((l, i) => (
       <li key={`${l.name}-${i}`} className="hm-logos-item">
-        <Image src={l.src} alt={hidden || i >= LOGOS.length ? '' : l.name} width={l.w} height={60} className="hm-logos-img" />
+        {l.text
+          ? (
+            <span className={`hm-logos-text ${logoFont.className}`} aria-hidden={hidden || i >= LOGOS.length || undefined}>
+              {l.icon && <Image src={l.icon} alt="" width={48} height={48} className="hm-logos-text-icon" />}
+              {l.name}
+            </span>
+          )
+          : <Image src={l.src} alt={hidden || i >= LOGOS.length ? '' : l.name} width={l.w} height={60} className="hm-logos-img" />}
       </li>
     ))}
   </ul>
