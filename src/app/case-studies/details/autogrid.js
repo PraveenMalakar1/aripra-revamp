@@ -54,7 +54,7 @@ const autoGrid = {
     {
       "title": "Finance proposal automation.",
       "body": [
-        "When a customer wants finance, AutoGrid pulls their details and submits to multiple lenders simultaneously. No portal typing, no waiting for one before trying the next. A proposal that took about 45 minutes now takes 3 to 5. Since August 2025, more than 2,100 proposals have gone out automatically, with over 1,000 customers pre-approved. Decisions come back in minutes, while the customer is still on the lot."
+        "When a customer wants finance, AutoGrid pulls their details and submits to multiple lenders simultaneously. No portal typing, no waiting for one before trying the next. A proposal that took about 45 minutes now takes 3 to 5. Ever since it went live, more than 2,100 proposals have gone out automatically, with over 1,000 customers pre-approved. Decisions come back in minutes, while the customer is still on the lot."
       ]
     },
     {
