@@ -81,7 +81,7 @@ export default function LegalPage({ slug }) {
     <div className="site-page">
       <Nav />
       <main>
-        <PageHero id={id} badge="Legal" title={page.title}>
+        <PageHero id={id} badge="Legal" title={page.title} className="lg-hero pg-hero--no-dim">
           {page.updated && <p className="lg-updated">{page.updated}</p>}
         </PageHero>
         {hasContent(page) && (

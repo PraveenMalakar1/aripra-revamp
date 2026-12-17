@@ -55,7 +55,7 @@
    and phones keep the content-sized hero and no dim. Browsers without
    scroll-driven animations (Firefox) show the section normally. */
 @media (min-width: 1101px) {
-  .site-page :is(.pg-hero:not(.ct-hero), .pg-hero.cd-hero) { min-height: calc(100svh - var(--hero-peek)); justify-content: center; } /* .site-page: beats the case study pages' own min-height */
+  .site-page :is(.pg-hero:not(.ct-hero, .lg-hero), .pg-hero.cd-hero) { min-height: calc(100svh - var(--hero-peek)); justify-content: center; } /* .site-page: beats the case study pages' own min-height */
   @supports (animation-timeline: scroll()) {
     /* .pg-hero--no-dim: Our Work, so its case study cards show clearly in the first screen (founders, 2026-11-13) */
     .site-page main > :is(.hm-hero, .pg-hero):not(.ct-hero, .pg-hero--no-dim) + * { animation: hero-peek-dim linear both; animation-timeline: scroll(root); animation-range: 0px 150px; }
