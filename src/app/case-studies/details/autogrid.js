@@ -6,8 +6,8 @@ const autoGrid = {
   "name": "AutoGrid",
   "badge": "Client Story - AutoGrid",
   "title": "From manual prep sheets to a live operation that more than doubled its prep volume.",
-  "subtitle": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
-  "description": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced quality control at scale, and eliminated thousands of hours of admin.",
+  "subtitle": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced a formal quality control step, and eliminated thousands of hours of admin.",
+  "description": "CarPlanet replaced a FileMaker system with AutoGrid, a purpose-built prep and automation platform that more than doubled throughput, introduced a formal quality control step, and eliminated thousands of hours of admin.",
   "stats": [
     {
       "text": "About 45 min to 3-5 min",
@@ -23,8 +23,10 @@ const autoGrid = {
       "label": "staff hours freed every month, roughly 4 full-time roles"
     },
     {
-      "text": "QC checks: fewer than 2 per month to around 490",
-      "label": "while prep volume rose about 2.5x"
+      "value": 98,
+      "prefix": "~",
+      "suffix": "%",
+      "label": "of prep tasks traced to the person who did them, up from ~81%"
     }
   ],
   "client": [
@@ -32,7 +34,7 @@ const autoGrid = {
   ],
   "problem": [
     "CarPlanet was running its prep operation on FileMaker. As the business grew, the cracks showed.",
-    "Prep tasks were logged manually. There was no structured way to assign work, track progress, or hold staff accountable for what they had done. QC was almost non-existent, fewer than two checks a month across the entire operation. Nobody had a live view of where any car was in the process.",
+    "Prep tasks were logged manually. There was no structured way to assign work, track progress, or hold staff accountable for what they had done. QC existed, but it was ad hoc and only happened when someone pushed for it. Nobody had a live view of where any car was in the process.",
     "Finance proposals took about 45 minutes each. Staff typed the same customer details into multiple lender portals one at a time, waited for decisions, and chased responses. For a business selling at scale, this was a bottleneck on every sale.",
     "Warranty activation was manual too. After a sale, staff logged in to the provider portal and re-entered details they already had in the system. It happened later, it got missed, and it added work to every handover.",
     "The business was growing faster than its processes could keep up."
@@ -46,9 +48,9 @@ const autoGrid = {
       ]
     },
     {
-      "title": "Quality control at scale.",
+      "title": "Quality control.",
       "body": [
-        "AutoGrid introduced a structured QC layer into the prep process. Before it, QC happened fewer than twice a month across the whole operation. Now around 490 cars a month go through a formal QC check."
+        "AutoGrid introduced a structured QC layer into the prep process. Before it, QC was ad hoc and only happened when someone pushed for it. Now QC is a formal step in the prep workflow."
       ]
     },
     {
@@ -65,7 +67,7 @@ const autoGrid = {
     }
   ],
   "outcome": [
-    "CarPlanet now preps 1,500+ cars a month, up from about 600 before AutoGrid. The same operation handles about 2.5x the volume, with more checks on each car and a faster turnaround.",
+    "CarPlanet now preps 1,500+ cars a month, up from about 600 before AutoGrid. The same operation handles about 2.5x the volume, with more structure and a faster turnaround.",
     "Median overall prep time has come down from about a week to 5 days. The share of cars taking more than 30 days has fallen from about 10% to about 6%. The slowest 10% of cars now finish in about 20 days instead of about 30.",
     "The finance and warranty automations together have saved roughly 600 staff hours every month, the equivalent of about four full-time roles freed up on an ongoing basis."
   ],

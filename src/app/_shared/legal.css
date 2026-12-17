@@ -7,3 +7,21 @@
 .lg-body ul { margin: 0 0 16px; padding-left: 22px; }
 .lg-body li { margin-bottom: 8px; }
 .lg-body a { color: var(--brand-navy); text-decoration: underline; text-underline-offset: 3px; }
+.lg-body strong { color: #18181B; font-weight: 600; }
+/* text still to be confirmed ([in brackets]): visible on staging only */
+.lg-todo { padding: 0 3px; border-radius: 4px; background: #FEF3C7; color: #92400E; }
+/* Cookie Policy table */
+.lg-table-wrap { margin: 8px 0 24px; overflow-x: auto; }
+.lg-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.lg-table th, .lg-table td { padding: 12px 14px; border-bottom: 1px solid #E4E4E7; text-align: left; vertical-align: top; }
+.lg-table th { color: var(--brand-navy); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.lg-table td:first-child { color: #18181B; font-weight: 600; }
+@media (max-width: 640px) {
+  .lg-table thead { display: none; }
+  .lg-table, .lg-table tbody, .lg-table tr, .lg-table td { display: block; width: 100%; }
+  .lg-table tr { padding: 12px 0; border-bottom: 1px solid #E4E4E7; }
+  .lg-table td { padding: 4px 0; border: 0; }
+  .lg-table td:not(:first-child)::before { content: attr(data-label) ": "; color: #71717A; font-weight: 600; }
+}
+/* wording we suggested, waiting for the founders' feedback (staging only) */
+.lg-suggest { padding: 0 2px; border-radius: 4px; background: #DBEAFE; color: #1E3A8A; }

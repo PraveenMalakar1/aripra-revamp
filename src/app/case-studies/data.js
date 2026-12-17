@@ -143,7 +143,7 @@ export const CASE_STUDIES = [
     descriptor: 'Prep Operations', // card attribution, after the product name (founders, 2026-12-11)
     // card copy: AW-5 index doc, card 7 (2026-12-07)
     title: 'From FileMaker and manual prep sheets to an operation that more than doubled its volume.', // AM-5, founders 2026-12-14
-    context: 'Finance proposals took about 45 minutes. Prep tasks were logged manually. QC barely existed. The business was growing faster than the system could keep up.',
+    context: 'Finance proposals took about 45 minutes. Prep tasks were logged manually. QC was ad hoc. The business was growing faster than the system could keep up.',
     highlights: [{ value: 'About 45 min to 3-5 min', label: 'per finance proposal' }, { value: 'About 2.5x', label: 'cars through prep' }], // AW-5, founders 2026-12-15
     href: '/case-studies/autogrid',
     image: '/case-studies/autogrid.png', // supplied 2026-12-01
