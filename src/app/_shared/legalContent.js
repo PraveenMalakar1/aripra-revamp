@@ -1,4 +1,5 @@
-// Legal page text (generated from the founders' Word docs, text as supplied, 2026-12-17):
+// Legal page text (generated from the founders' Word docs, text as supplied, 2026-12-17;
+// Privacy Policy and Cookie Policy from the updated docs, 2026-12-17):
 //   terms-of-use    Aripra-AW11-TermsOfUse.docx
 //   privacy-policy  Aripra-AW12-PrivacyPolicy.docx
 //   cookie-policy   Aripra-Legal-CookiePolicy.docx
@@ -9,6 +10,9 @@
 // (Tag Manager GTM-KF2R8CT has Google Analytics only, checked 2026-12-15):
 // the Privacy Policy's advertising sentence and "[and advertising
 // measurement]" are left out, and the Cookie Policy's Advertising row removed.
+// Privacy and Cookie Policy: "[analytics cookies are set by default,]" kept without the
+// brackets (confirmed: outside the asked countries consent is granted on the
+// first visit, consent.js).
 // {{Double braces}}: wording suggested by us, not the founders (user's go-ahead,
 // 2026-12-17), filling the docs' bracketed gaps and matching the site's
 // country-based cookie banner; shown highlighted on staging for the founders'
@@ -91,13 +95,15 @@ const LEGAL_CONTENT = {
   ],
   "privacy-policy": [
     {
-      "h2": "1. Who we are"
+      "h2": "1. Who we are",
+      "p": ""
     },
     {
       "p": "Aripra Infotech Pvt. Ltd. (“Aripra”, “we”) of First Floor, HB-37, Scheme No 94, Near SBI Bank Musakhedi Branch, Ring Rd Square Musakhedi, above Mahindra Showroom, Indore, Madhya Pradesh 452001, India, decides how your personal data is used on this website. Contact: contactus@aripratech.com."
     },
     {
-      "h2": "2. What we collect and why"
+      "h2": "2. What we collect and why",
+      "p": ""
     },
     {
       "lead": "When you contact us or book a call.",
@@ -108,39 +114,44 @@ const LEGAL_CONTENT = {
       "p": "If you email hr@aripratech.com we receive your message, CV and any links you send. We use them to assess your application. Our lawful basis is taking steps at your request, and our legitimate interest in recruiting."
     },
     {
-      "lead": "{{When you use the site.}}",
-      "p": "Google cookies collect information about how the site is used, such as pages viewed, device and browser type, approximate location and how you arrived. {{If you visit from the UK, the EU, the EEA or Switzerland, we only set these after you accept them. Elsewhere they are on from your first visit.}} You can change your mind at any time{{ using “Cookie settings” at the bottom of any page}}. Our lawful basis is your consent{{ where the law requires it, and otherwise our legitimate interest in understanding how the site is used}}."
+      "lead": "When you use the site.",
+      "p": "Google cookies collect information about how the site is used, such as pages viewed, device and browser type, approximate location and how you arrived. In the UK, the EU and EEA, Switzerland, and where we can’t tell where you are, we only set these after you accept them. In other countries we don’t show the banner, analytics cookies are set by default, and you can switch them off at any time using “Cookie settings” in the footer. Our lawful basis is your consent where we ask for it, and otherwise our legitimate interest in understanding how the site is used."
     },
     {
-      "lead": "Region preference.",
-      "p": "We set a small first-party cookie, aripra-region, to remember {{whether visitors from your country are asked about cookies first (“ask” for the UK, the EU, the EEA and Switzerland, “open” elsewhere). It lasts 24 hours}}. It does not identify you."
+      "lead": "Region setting.",
+      "p": "When you visit, we use your IP address, through Cloudflare, to work out your country. We store the result in a small first-party cookie called aripra-region for 24 hours. It decides whether we show you the cookie banner, and it holds nothing else."
     },
     {
-      "h2": "3. Who we share it with"
+      "h2": "3. Who we share it with",
+      "p": ""
     },
     {
-      "p": "We share data only with providers who help us run the site and our business: Google (analytics, {{as described in section 2}}), Calendly (scheduling), our email and hosting providers, and professional advisers. We don’t sell your personal data."
+      "p": "We share data only with providers who help us run the site and our business: Google (analytics), Calendly (scheduling), Cloudflare (website delivery, security and country detection), our email and hosting providers, and professional advisers. We don’t sell your personal data."
     },
     {
-      "h2": "4. “Ask AI about Aripra” links"
+      "h2": "4. “Ask AI about Aripra” links",
+      "p": ""
     },
     {
       "p": "These links open ChatGPT, Claude, Google AI, Perplexity, Grok or Copilot with a prewritten question about us. We don’t send them your data. Anything you then do on those services is covered by their own privacy policies."
     },
     {
-      "h2": "5. Moving data abroad"
+      "h2": "5. Moving data abroad",
+      "p": ""
     },
     {
       "p": "We are based in India, and our providers may process data in other countries, including the United States. Where the law requires it, we use safeguards such as standard contractual clauses."
     },
     {
-      "h2": "6. How long we keep it"
+      "h2": "6. How long we keep it",
+      "p": ""
     },
     {
       "p": "Enquiry and booking details: up to 24 months after our last contact. Job applications: up to 12 months. Cookie data: as set out in our Cookie Policy. We delete or anonymise data when it is no longer needed."
     },
     {
-      "h2": "7. Your rights"
+      "h2": "7. Your rights",
+      "p": ""
     },
     {
       "lead": "UK and EU visitors:",
@@ -158,19 +169,22 @@ const LEGAL_CONTENT = {
       "p": "To use any right, email contactus@aripratech.com. We will reply within the time the law requires."
     },
     {
-      "h2": "8. Security"
+      "h2": "8. Security",
+      "p": ""
     },
     {
       "p": "We use reasonable technical and organisational measures to protect your data, but no system is completely secure."
     },
     {
-      "h2": "9. Children"
+      "h2": "9. Children",
+      "p": ""
     },
     {
       "p": "This site is for businesses and is not directed at anyone under 18."
     },
     {
-      "h2": "10. Changes"
+      "h2": "10. Changes",
+      "p": ""
     },
     {
       "p": "We will update this page when our practices change, and show the date above."
@@ -187,7 +201,7 @@ const LEGAL_CONTENT = {
       "h2": "Your choice"
     },
     {
-      "p": "{{If you visit from the UK, the EU, the EEA or Switzerland, we ask whether you accept cookies when you first visit, and nothing beyond the essentials is set unless you accept. If you visit from anywhere else, analytics cookies are on from your first visit. Wherever you are,}} you can change your choice at any time using “Cookie settings” at the bottom of any page."
+      "p": "In the UK, the EU and EEA, Switzerland, and where we can’t tell where you are, we ask whether you accept cookies. Nothing beyond the essentials is set unless you accept. In other countries we don’t show the banner, analytics cookies are set by default, and you can switch them off at any time using “Cookie settings” at the bottom of any page."
     },
     {
       "table": {
@@ -200,7 +214,7 @@ const LEGAL_CONTENT = {
         "rows": [
           [
             "Essential: aripra-region",
-            "Remembers {{whether visitors from your country are asked about cookies first. Lasts 24 hours.}}",
+            "Remembers whether to show you the cookie banner, based on your country. Lasts 24 hours.",
             "Aripra",
             "Yes"
           ],
@@ -214,7 +228,7 @@ const LEGAL_CONTENT = {
             "Analytics",
             "Measures how the site is used, so we can improve it",
             "Google",
-            "{{UK, EU, EEA and Switzerland: no, only after you accept. Elsewhere: yes, until you switch them off}}"
+            "Depends on your country: see “Your choice” above"
           ],
           [
             "Booking page",
