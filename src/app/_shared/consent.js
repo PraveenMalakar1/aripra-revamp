@@ -12,6 +12,7 @@ import { REGION_COOKIE } from './consentRegion';
 
 export const CONSENT_KEY = 'aripra-cookie-consent'; // 'granted' | 'denied'
 export const CONSENT_OPEN_EVENT = 'aripra:cookie-settings'; // reopens the banner
+export const CONSENT_CHANGE_EVENT = 'aripra:consent-change'; // fired after a choice (the Contact page calendar listens)
 
 const SIGNALS = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'];
 const all = (value) => Object.fromEntries(SIGNALS.map((s) => [s, value]));
@@ -40,6 +41,7 @@ export function saveConsent(granted) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); }; // eslint-disable-line prefer-rest-params
     window.gtag('consent', 'update', all(granted ? 'granted' : 'denied'));
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   }
 }
 
