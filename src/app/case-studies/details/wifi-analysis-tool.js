@@ -89,7 +89,7 @@ const wifiAnalysis = {
     ],
     [
       "Client",
-      "Withheld pending permission"
+      "Withheld"
     ],
     [
       "Tech stack",

@@ -3,13 +3,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { CALENDLY_URL } from '../_shared/company';
 import { track } from '../_shared/track';
-import { CONSENT_CHANGE_EVENT, noBannerNeeded, readConsent } from '../_shared/consent';
+import { CONSENT_CHANGE_EVENT, readConsent } from '../_shared/consent';
 
-// Consent gate (founders, Jira AM-25, 2026-12-18): in the countries that see
-// the cookie banner, the calendar (Calendly may set its own cookies) waits
-// behind a "Load booking calendar" button until the visitor accepts cookies or
-// clicks it. Everyone else gets the calendar straight away.
-const calendarAllowed = () => noBannerNeeded() || readConsent() === 'granted';
+// Consent gate (founders, Jira AM-25, 2026-12-18): for every visitor, the
+// calendar (Calendly may set its own cookies) waits behind a "Load booking
+// calendar" button until the visitor accepts cookies or clicks it.
+const calendarAllowed = () => readConsent() === 'granted';
 const onConsentChange = (cb) => {
   window.addEventListener(CONSENT_CHANGE_EVENT, cb);
   return () => window.removeEventListener(CONSENT_CHANGE_EVENT, cb);

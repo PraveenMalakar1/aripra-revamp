@@ -76,7 +76,7 @@ const networkCompliance = {
     ],
     [
       "Client",
-      "Withheld pending permission"
+      "Withheld"
     ],
     [
       "Tech stack",

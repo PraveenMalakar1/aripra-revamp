@@ -81,7 +81,7 @@ const wifiTestingSuite = {
     ],
     [
       "Client",
-      "Withheld pending permission"
+      "Withheld"
     ],
     [
       "Geography",

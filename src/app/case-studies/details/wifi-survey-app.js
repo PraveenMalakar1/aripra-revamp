@@ -82,7 +82,7 @@ const wifiSurvey = {
     ],
     [
       "Client",
-      "Withheld pending permission"
+      "Withheld"
     ],
     [
       "Tech stack",
