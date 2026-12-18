@@ -17,13 +17,14 @@ import LEGAL_CONTENT from './legalContent';
 // dead link goes live.
 // Text arrived 2026-12-17 (legalContent.js). `draft: true`: the docs say
 // "Draft for legal review before publishing", so the pages stay preview-only
-// (staging, local) until the founders approve; set draft to false (and add
-// `updated: 'Last updated: …'`) to publish a page on the live site.
+// (staging, local) until the founders approve; set draft to false to publish
+// a page on the live site. `updated`: the line under the title (founders,
+// 2026-12-18).
 export const LEGAL_PAGES = [
-  { slug: 'terms-of-use', title: 'Terms of Use', content: LEGAL_CONTENT['terms-of-use'], draft: true },
-  { slug: 'privacy-policy', title: 'Privacy Policy', content: LEGAL_CONTENT['privacy-policy'], draft: true },
-  { slug: 'cookie-policy', title: 'Cookie Policy', content: LEGAL_CONTENT['cookie-policy'], draft: true },
-  { slug: 'disclaimer', title: 'Disclaimer', content: LEGAL_CONTENT.disclaimer, draft: true },
+  { slug: 'terms-of-use', title: 'Terms of Use', content: LEGAL_CONTENT['terms-of-use'], updated: 'Last updated: 18 December 2026', draft: true },
+  { slug: 'privacy-policy', title: 'Privacy Policy', content: LEGAL_CONTENT['privacy-policy'], updated: 'Last updated: 18 December 2026', draft: true },
+  { slug: 'cookie-policy', title: 'Cookie Policy', content: LEGAL_CONTENT['cookie-policy'], updated: 'Last updated: 18 December 2026', draft: true },
+  { slug: 'disclaimer', title: 'Disclaimer', content: LEGAL_CONTENT.disclaimer, updated: 'Last updated: 18 December 2026', draft: true },
 ];
 
 export const hasContent = (page) => Boolean(page?.content?.length);

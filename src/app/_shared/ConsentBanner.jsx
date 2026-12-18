@@ -44,8 +44,8 @@ export default function ConsentBanner() {
     <section className="ck" role="region" aria-label="Cookie consent">
       <h2 className="ck-title">We use cookies</h2>
       <p className="ck-text">
-        With your permission, we and Google use cookies to measure how people use this site, so we can improve it.
-        Google may also use this data to measure and personalise ads. Nothing is set unless you accept.
+        {/* founders, 2026-12-18: analytics only (no Google Ads tag), so the ads sentence is removed */}
+        With your permission, we and Google use cookies to measure how people use this site, so we can improve it. Nothing is set unless you accept.
       </p>
       <p className="ck-text ck-links">
         <a href={GOOGLE_DATA_HREF} target="_blank" rel="noopener noreferrer">How Google uses this data</a>

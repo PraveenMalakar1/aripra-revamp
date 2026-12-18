@@ -53,7 +53,7 @@ const carDaddy = {
     {
       "title": "Seller website",
       "body": [
-        "Rebuilt mobile-first. Private sellers enter their registration and the system estimates mileage from MOT history, so they confirm rather than type. They receive a valuation, book an appointment (on-site or home collection) and capture guided photos of the car, marking any damage as they go. Before a human sees the lead, the system screens the vehicle automatically against CarPlanet’s buying criteria. A car that misses the main criteria isn’t always dropped: some still receive an offer through a part-exchange route and can book an appointment. Agent time goes to the leads worth calling."
+        "Rebuilt mobile-first. Private sellers enter their registration and the system estimates mileage from MOT history, so they confirm rather than type. They receive a valuation, book an appointment (on-site or home collection) and capture guided photos of the car, marking any damage as they go. Leads are screened automatically before a human sees them, so agent time goes to the leads worth calling. Cars that don’t fit the main buying route can still be offered a part-exchange deal."
       ]
     },
     {
@@ -65,31 +65,31 @@ const carDaddy = {
     {
       "title": "Lead routing",
       "body": [
-        "A rule-based queue decides which lead each agent calls next. New enquiries come first, promised callbacks stay with the same agent, there’s a cap on how often one seller is called, and only qualifying leads enter the queue."
+        "The platform decides which lead each agent calls next, so the right leads reach the right agents and nothing is left waiting."
       ]
     },
     {
       "title": "Call system integration",
       "body": [
-        "Agents work directly from the platform. Telephony is built in. Calls are placed within the portal, with logs and recordings captured automatically. WhatsApp message volume is managed to protect CarPlanet’s account rating."
+        "Agents work directly from the platform. Telephony is built in. Calls are placed within the portal, with logs and recordings captured automatically."
       ]
     },
     {
       "title": "Buyer Portal",
       "body": [
-        "Once a seller accepts an offer, the buyer team takes over. The Buyer Portal gives them a map view of all scheduled pickups, drag-and-drop booking cards, and a scheduling system with up to four two-hour slots per day per buyer. Bookings on the same route are grouped automatically. Buyers visit the seller, inspect the car, and complete the purchase."
+        "Once a seller accepts an offer, the buyer team takes over. The Buyer Portal gives them a map view of all scheduled pickups, drag-and-drop booking cards, and a scheduling system that plans each buyer’s day and groups pickups on the same route. Buyers visit the seller, inspect the car, and complete the purchase."
       ]
     },
     {
       "title": "Purchase sync and follow-up",
       "body": [
-        "When a car is bought, CarPlanet’s stock system tells Cardaddys and the lead updates itself. Qualified leads and purchases are sent back to the ad platforms as offline conversions, so ad spend follows cars bought, not clicks. Automated email journeys, triggered by events in the CRM, keep sellers informed along the way."
+        "When a car is bought, CarPlanet’s stock system tells Cardaddys and the lead updates itself. Results feed back into CarPlanet’s advertising, so spend follows cars bought, not clicks. Automated email journeys, triggered by events in the CRM, keep sellers informed along the way."
       ]
     }
   ],
   "outcome": [
     "About 7,000 leads a month. Around 74% screened automatically, no agent involved. About 1,800 clear screening. Of those, roughly 85 become purchased cars.",
-    "There is no AI in this system. The filtering is a rules engine: same decision every time, under a second, no model to tune. That is deliberate. When the rules are clear, rules are better.",
+    "Screening is fast and consistent: the same decision every time, in under a second.",
     "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the stock system and the CRM stay in step without anyone re-keying it. The manual coordination that held this operation together is gone."
   ],
   "facts": [

@@ -7,8 +7,8 @@ const networkCompliance = {
   "name": "Network Compliance Utility",
   "badge": "Client Story - Network Compliance Utility",
   "title": "From unenforceable policy to automatic network compliance, without touching a single user.",
-  "subtitle": "A specialist IT services company needed a tool that enforced single-network policies on managed devices automatically. We built a background utility for Windows and macOS that removes the security risk of unintended network bridging without depending on users to do anything.",
-  "description": "A specialist IT services company needed a tool that enforced single-network policies on managed devices automatically. We built a background utility for Windows and macOS that removes the security risk of unintended network bridging without depending on users to do anything.",
+  "subtitle": "A specialist cybersecurity company needed a tool that enforced single-network policies on managed devices automatically. We built a background utility for Windows and macOS that removes the security risk of unintended network bridging without depending on users to do anything.",
+  "description": "A specialist cybersecurity company needed a tool that enforced single-network policies on managed devices automatically. We built a background utility for Windows and macOS that removes the security risk of unintended network bridging without depending on users to do anything.",
   "stats": [
     {
       "text": "Windows + macOS",
@@ -24,7 +24,7 @@ const networkCompliance = {
     }
   ],
   "client": [
-    "A specialist IT services and software company serving enterprise, government and education clients. The tool was built to close a compliance and security gap no existing product handled: automatic enforcement of single-network policies on managed Windows and macOS devices."
+    "A specialist cybersecurity company serving enterprise, government and education clients. The tool was built to close a compliance and security gap no existing product handled: automatic enforcement of single-network policies on managed Windows and macOS devices."
   ],
   "problem": [
     "Modern laptops have multiple ways to connect to a network. A staff member can be plugged into the office Ethernet with Wi-Fi still running. A contractor can attach a USB adapter and create a secondary connection nobody knows about. A remote worker can be on the corporate VPN while their machine is also on a home network.",
@@ -49,13 +49,13 @@ const networkCompliance = {
     {
       "title": "Enterprise deployment.",
       "body": [
-        "The tool installs silently via standard deployment tools. License key, password, adapter roles and policies can all be set in a single command. No cloud account, no server, no ongoing configuration."
+        "The tool deploys silently through standard IT tools, with no cloud account and no server."
       ]
     },
     {
       "title": "Tamper resistance.",
       "body": [
-        "Regular users cannot change the policy. Only password-protected administrators can modify the setup. On Windows, settings survive OS updates and are restored automatically."
+        "Only administrators can change the policy, and the setup survives updates."
       ]
     },
     {

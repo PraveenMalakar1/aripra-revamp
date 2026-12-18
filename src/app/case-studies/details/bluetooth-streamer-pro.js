@@ -35,7 +35,7 @@ const bluetoothStreamer = {
     "Cars from just a few years back often have factory Bluetooth that only handles hands-free calls, not music. Some headsets and hearing aids are the same.",
     "The usual fix was $100+ of aftermarket hardware feeding the car’s aux port, or a cable. Neither is wireless, and neither is cheap."
   ],
-  "builtIntro": "A native iOS app for iPhone and iPad. It makes the car stereo, headset or hearing aid think it is on a phone call, then streams any audio from the phone through that connection. No cable, no adapter.",
+  "builtIntro": "A native iOS app for iPhone and iPad. It streams any audio from the phone to a call-only Bluetooth device. No cable, no adapter.",
   "features": [
     {
       "title": "Try before you buy.",
@@ -52,7 +52,7 @@ const bluetoothStreamer = {
     {
       "title": "Output selection.",
       "body": [
-        "Users choose where the audio goes, with a guard against audio loops."
+        "Users choose where the audio goes."
       ]
     },
     {
@@ -70,7 +70,7 @@ const bluetoothStreamer = {
   ],
   "outcome": [
     "Live on the App Store since 2016 and rated 3.8 stars. Its listing cites tens of thousands of users.",
-    "Reviewers use it for podcasts, audiobooks and language lessons in cars that can’t stream. The audio runs at phone-call quality by design, so it suits spoken content best.",
+    "Reviewers use it for podcasts, audiobooks and language lessons in cars that can’t stream. It works best for spoken content.",
     "Still supported on request."
   ],
   "facts": [

@@ -39,7 +39,7 @@ const carPlanetWebsite = {
     "Thin lead capture. Customers could reserve a car, but there was no test drive booking.",
     "For a business whose storefront is the website, marketing, tracking and growth all waited on someone else."
   ],
-  "builtIntro": "A full rebuild in Next.js, brought in-house so CarPlanet controls every page, tag and change. No cap on stock. Server-side rendering means every car listing is crawlable by Google.",
+  "builtIntro": "A full rebuild in Next.js, brought in-house so CarPlanet controls every page, tag and change. No cap on stock. Every car listing can be found on Google.",
   "features": [
     {
       "title": "Search and filtering",
@@ -68,13 +68,13 @@ const carPlanetWebsite = {
     {
       "title": "AutoGrid integration",
       "body": [
-        "When a car completes preparation in AutoGrid, it posts to the website automatically with all its details. No manual uploads. No lag between a car being ready and it being live."
+        "Cars appear on the website automatically once they are ready for sale. No manual uploads. No lag between a car being ready and it being live."
       ]
     },
     {
       "title": "AutoTrader sync",
       "body": [
-        "CarPlanet pays AutoTrader to list their inventory on the UK’s largest car marketplace. The integration keeps both platforms in sync without duplication of effort."
+        "Inventory is listed on AutoTrader, the UK’s largest car marketplace, and kept in sync with the website automatically."
       ]
     },
     {

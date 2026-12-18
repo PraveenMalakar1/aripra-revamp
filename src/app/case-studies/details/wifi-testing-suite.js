@@ -43,19 +43,19 @@ const wifiTestingSuite = {
     {
       "title": "Network speed tester.",
       "body": [
-        "Measures bandwidth between two devices. It works as a client, a server or both, from iPhone to iPhone, iPhone to Mac, or to any device running iPerf 3. Each release was built on a different version of the iPerf library. The networking core is written in C and C++ for accurate measurement."
+        "Measures bandwidth between two devices. It works as a client, a server or both, from iPhone to iPhone, iPhone to Mac, or to any device running iPerf 3."
       ]
     },
     {
       "title": "Wi-Fi network inspector.",
       "body": [
-        "Shows the details of the network a device is on: access point maker, MAC address, network name, and the device’s own IP and MAC address. Results can be named, saved and emailed. When App Store rules tightened, later versions dropped signal strength, channel and security type, and the app stayed approved."
+        "Shows the details of the network a device is on: access point maker, MAC address, network name, and the device’s own IP and MAC address. Results can be named, saved and emailed."
       ]
     },
     {
       "title": "Sensor recorder.",
       "body": [
-        "Records every sensor on the device to a file and can send the data to a server. Its main job was as a remote GPS for the client’s desktop Wi-Fi analysis tool, which adds the location to its readings. That makes outdoor Wi-Fi surveys possible."
+        "Records every sensor on the device to a file and can send the data to a server. It could supply location data to survey tools, which made outdoor Wi-Fi surveys possible."
       ]
     },
     {

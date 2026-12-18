@@ -62,7 +62,7 @@ const autoGrid = {
     {
       "title": "Warranty activation.",
       "body": [
-        "When a sale is confirmed, AutoGrid activates the warranty automatically. Staff no longer log in to provider portals or re-enter details. About 1,800 warranties have been activated this way since September 2025, at a success rate of about 98%. Policy documents are saved against the car automatically. Every customer drives away with active cover from day one."
+        "When a customer buys a warranty, AutoGrid activates it automatically. Staff no longer log in to provider portals or re-enter details. About 1,800 warranties have been activated this way ever since it went live, at a success rate of about 98%. Policy documents are saved against the car automatically. Customers who buy a warranty drive away with active cover from day one."
       ]
     }
   ],
