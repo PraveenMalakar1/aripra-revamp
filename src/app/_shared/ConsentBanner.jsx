@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CONSENT_OPEN_EVENT, readConsent, saveConsent } from './consent';
+import { CONSENT_OPEN_EVENT, noBannerNeeded, readConsent, saveConsent } from './consent';
 import { legalHref } from './legal';
 
 // Cookie consent banner (founders, 2026-11-23). Shown until the visitor
@@ -24,7 +24,7 @@ export default function ConsentBanner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!readConsent()) setOpen(true); // every visitor until they choose (founders, 2026-12-18); after load, so server and browser HTML match
+    if (!readConsent() && !noBannerNeeded()) setOpen(true); // after load, so server and browser HTML match
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_OPEN_EVENT, reopen);
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen);

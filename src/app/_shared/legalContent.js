@@ -105,7 +105,7 @@ const LEGAL_CONTENT = {
     },
     {
       "lead": "When you contact us or book a call.",
-      "p": "If you book through our Calendly page or email us, we receive the details you give: typically your name, email address, company, time zone and any message. We use them to reply, schedule the call and assess whether we can help. Our lawful basis is our legitimate interest in responding to enquiries, and taking steps at your request before a contract. The booking calendar on our Contact page is provided by Calendly. It loads only after you accept cookies or choose to load it."
+      "p": "If you book through our Calendly page or email us, we receive the details you give: typically your name, email address, company, time zone and any message. We use them to reply, schedule the call and assess whether we can help. Our lawful basis is our legitimate interest in responding to enquiries, and taking steps at your request before a contract. The booking calendar on our Contact page is provided by Calendly. Outside the United States, it loads only after you accept cookies or choose to load it."
     },
     {
       "lead": "When you apply for a role.",
@@ -113,13 +113,17 @@ const LEGAL_CONTENT = {
     },
     {
       "lead": "When you use the site.",
-      "p": "Google cookies collect information about how the site is used, such as pages viewed, device and browser type, approximate location and how you arrived. We only set these after you accept them, and you can change your choice at any time using “Cookie settings” in the footer. Our lawful basis is your consent."
+      "p": "Google cookies collect information about how the site is used, such as pages viewed, device and browser type, approximate location and how you arrived. In the United States we don’t show the banner and these cookies are set by default. You can switch them off at any time using “Cookie settings” in the footer. Everywhere else, and where we can’t tell where you are, we only set these after you accept them. Our lawful basis is your consent where we ask for it, and otherwise our legitimate interest in understanding how the site is used."
+    },
+    {
+      "lead": "Region setting.",
+      "p": "When you visit, we use your IP address, through Cloudflare, to work out your country. We store the result in a small first-party cookie called aripra-region for 24 hours. It decides whether we show you the cookie banner, and it holds nothing else."
     },
     {
       "h2": "3. Who we share it with"
     },
     {
-      "p": "We share data only with providers who help us run the site and our business: Google (analytics), Calendly (scheduling), Cloudflare (website delivery and security), our email and hosting providers, and professional advisers. We don’t sell your personal data."
+      "p": "We share data only with providers who help us run the site and our business: Google (analytics), Calendly (scheduling), Cloudflare (website delivery, security and country detection), our email and hosting providers, and professional advisers. We don’t sell your personal data."
     },
     {
       "h2": "4. “Ask AI about Aripra” links"
@@ -131,7 +135,7 @@ const LEGAL_CONTENT = {
       "h2": "5. Moving data abroad"
     },
     {
-      "p": "We are based in India, and our providers may process data in other countries, including the United States. Where the law requires it, we use safeguards such as standard contractual clauses."
+      "p": "We are based in India, and our providers may process data in other countries, including the United States. Where the law requires it, we rely on the safeguards our providers offer, such as standard contractual clauses."
     },
     {
       "h2": "6. How long we keep it"
@@ -187,7 +191,7 @@ const LEGAL_CONTENT = {
       "h2": "Your choice"
     },
     {
-      "p": "We ask whether you accept cookies. Nothing beyond the essentials is set unless you accept. You can change your choice at any time using “Cookie settings” at the bottom of any page. The booking calendar on the Contact page stays closed until you accept cookies or choose to load it."
+      "p": "In the United States we don’t show the banner. Analytics cookies are set by default, and you can switch them off at any time using “Cookie settings” at the bottom of any page. Everywhere else, and where we can’t tell where you are, we ask whether you accept cookies first. Nothing beyond the essentials is set unless you accept. Outside the United States, the booking calendar on the Contact page stays closed until you accept cookies or choose to load it."
     },
     {
       "table": {
@@ -199,6 +203,12 @@ const LEGAL_CONTENT = {
         ],
         "rows": [
           [
+            "Essential: aripra-region",
+            "Remembers whether to show you the cookie banner, based on your country. Lasts 24 hours.",
+            "Aripra",
+            "Yes"
+          ],
+          [
             "Essential: consent choice",
             "Remembers whether you accepted or rejected cookies (saved in your browser’s local storage as aripra-cookie-consent, until you clear it or change your choice)",
             "Aripra",
@@ -208,13 +218,13 @@ const LEGAL_CONTENT = {
             "Analytics",
             "Measures how the site is used, so we can improve it",
             "Google",
-            "No: only after you accept"
+            "Depends on your country: see “Your choice” above"
           ],
           [
             "Booking page",
             "Cookies from the Calendly booking tool when it loads on the Contact page",
             "Calendly",
-            "No: only after you accept or choose to load it"
+            "Depends on your country: see “Your choice” above"
           ]
         ]
       }
