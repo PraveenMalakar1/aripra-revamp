@@ -9,7 +9,7 @@ import { LEGAL_PAGES, isLegalPageShown } from './_shared/legal';
 const PAGES = [
   { path: '/', priority: 1 },
   { path: '/services', priority: 0.9 },
-  ...(SHOW_CASE_STUDIES ? [{ path: '/case-studies', priority: 0.9 }] : []), // hidden on the live site for now
+  ...(SHOW_CASE_STUDIES ? [{ path: '/case-studies', priority: 0.9 }] : []),
   { path: '/how-we-work', priority: 0.8 },
   { path: '/about', priority: 0.8 },
   { path: '/contact', priority: 0.8 },

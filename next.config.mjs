@@ -1,29 +1,13 @@
 import os from 'node:os';
-import { execSync } from 'node:child_process';
 
-// Case studies on or off (src/app/_shared/features.js; user, 2026-12-14:
-// hidden on the live site until the founders approve, shown on staging for
-// testing). Decided here, when the site is built, from the git branch being
-// built: `main` (the live site) = off, any other branch (staging, our own) =
-// on, so it no longer depends on a server setting that can go missing (it did,
-// twice). NEXT_PUBLIC_SHOW_CASE_STUDIES=true turns it on anywhere (for the live
-// site once approved); `npm run dev` is always on. No git or a detached
-// checkout = off, the safe side.
-function buildBranch() {
-  try {
-    return execSync('git rev-parse --abbrev-ref HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-  } catch {
-    return '';
-  }
-}
-const branch = buildBranch();
-const SHOW_CASE_STUDIES =
-  process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES === 'true' ||
-  process.env.NODE_ENV === 'development' ||
-  (branch !== '' && branch !== 'HEAD' && branch !== 'main');
+// Case studies on or off (src/app/_shared/features.js). Shown everywhere,
+// the live site included (user, 2026-12-22: "complete staging on prod"; they
+// were hidden on `main` from 2026-12-14). To hide them again, build with
+// NEXT_PUBLIC_SHOW_CASE_STUDIES=false.
+const SHOW_CASE_STUDIES = process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES !== 'false';
 // passed on to the pages (features.js reads it)
 process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES = String(SHOW_CASE_STUDIES);
-console.log(`→ Case studies ${SHOW_CASE_STUDIES ? 'shown' : 'hidden'} (branch: ${branch || 'unknown'})`);
+console.log(`→ Case studies ${SHOW_CASE_STUDIES ? 'shown' : 'hidden'}`);
 
 // The old WordPress site's addresses (its sitemap, 2026-12-04), sent to the
 // homepage as WordPress closes (user, 2026-12-04: every broken or old
@@ -60,7 +44,7 @@ const nextConfig = {
   // 2026-11-24: "/work" gave a 404). The old site's URLs get their own
   // redirect map at launch (see the founders' launch doc, section 7).
   async redirects() {
-    // case studies switched off (live site, src/app/_shared/features.js): their
+    // case studies switched off (src/app/_shared/features.js): their
     // addresses go to the homepage for now (temporary, so they can come back)
     const hidden = SHOW_CASE_STUDIES ? [] : ['/case-studies', '/case-studies/:path*', '/preview/:path*']
       .map((source) => ({ source, destination: '/', permanent: false }));

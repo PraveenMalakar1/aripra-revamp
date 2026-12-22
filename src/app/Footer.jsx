@@ -15,7 +15,7 @@ const COLUMNS = [
     links: [
       // same order as the navbar, then Contact (homepage copy v4, 2026-11-04)
       { label: 'SERVICES', href: '/services' },
-      ...(SHOW_CASE_STUDIES ? [{ label: 'OUR WORK', href: '/case-studies' }] : []), // hidden on the live site for now
+      ...(SHOW_CASE_STUDIES ? [{ label: 'OUR WORK', href: '/case-studies' }] : []),
       { label: 'HOW WE WORK', href: '/how-we-work' },
       { label: 'ABOUT', href: '/about' },
       { label: 'CAREERS', href: '/careers' },

@@ -33,7 +33,7 @@ export default function HomePage() {
           <Testimonials />
           {/* stats on the dark card (founders' pick, 2026-11-04) */}
           <StatsBrand />
-          {SHOW_CASE_STUDIES && <CaseStudy />}{/* hidden on the live site for now (_shared/features.js) */}
+          {SHOW_CASE_STUDIES && <CaseStudy />}
           <Situation />
           <Moments />
           <Services />

@@ -11,15 +11,12 @@ import LEGAL_CONTENT from './legalContent';
 // `content`: blocks in order, each { h2 } (section heading), { p } (paragraph)
 // or { list: [...] } (bullet list); `updated`: the "Last updated" line, if the
 // doc has one.
-// A page without content (or a draft) is a preview only: shown on staging and local
-// machines (same switch as the case studies: every branch but `main`), left
-// out of the live site, its footer and the sitemap, so no empty legal page or
-// dead link goes live.
-// Text arrived 2026-12-17 (legalContent.js). `draft: true`: the docs say
-// "Draft for legal review before publishing", so the pages stay preview-only
-// (staging, local) until the founders approve; set draft to false to publish
-// a page on the live site. `updated`: the line under the title (founders,
-// 2026-12-18).
+// Text arrived 2026-12-17 (legalContent.js). All four pages show wherever the
+// case studies do, which includes the live site (user, 2026-12-22: "complete
+// staging on prod"). `draft: true`: the docs say "Draft for legal review
+// before publishing", so search engines are told not to list the page
+// (noindex, LegalPage.jsx); set draft to false once the founders approve.
+// `updated`: the line under the title (founders, 2026-12-18).
 export const LEGAL_PAGES = [
   { slug: 'terms-of-use', title: 'Terms of Use', content: LEGAL_CONTENT['terms-of-use'], updated: 'Last updated: 18 December 2026', draft: true },
   { slug: 'privacy-policy', title: 'Privacy Policy', content: LEGAL_CONTENT['privacy-policy'], updated: 'Last updated: 18 December 2026', draft: true },
