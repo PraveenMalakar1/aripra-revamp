@@ -1,39 +1,43 @@
-// Cardaddys: copy AW-CS-05 | CarPlanet: Cardaddys + Buyer Portal (generated from the Word doc, text as supplied).
-// Sharing permission: Confirm with Tasleem before publishing
-// TODO (from the doc, not published): INTERNAL: Confirm sharing permission with Tasleem before publishing. Client quote still needed.
+// Cardaddys: copy AW-CS-05 (Aripra-CS05-CarDaddy.docx, founders 2026-12-15, text as supplied). "Cardaddys", "Taslim".
+// Figures rounded (founders 2026-12-15). Not published: SME row, client quote placeholder.
+// INTERNAL (doc): confirm sharing permission with Taslim before publishing.
 const carDaddy = {
   "slug": "cardaddys",
   "name": "Cardaddys",
   "badge": "Client Story - Cardaddys",
   "title": "From private seller to CarPlanet inventory. Automated.",
-  "subtitle": "Cardaddys manages the entire car acquisition pipeline: valuation, scheduling, pickup. No manual bottlenecks.",
-  "description": "Cardaddys manages the entire car acquisition pipeline: valuation, scheduling, pickup. No manual bottlenecks.",
+  "subtitle": "Cardaddys manages the car acquisition pipeline: valuation, lead handling, scheduling and purchase. No manual bottlenecks.",
+  "description": "Cardaddys manages the car acquisition pipeline: valuation, lead handling, scheduling and purchase. No manual bottlenecks.",
   "stats": [
     {
-      "value": 7057,
+      "value": 7000,
+      "prefix": "~",
       "label": "leads processed per month"
     },
     {
       "value": 74,
-      "label": "screened out automatically, no agent involved",
-      "suffix": "%"
+      "prefix": "~",
+      "suffix": "%",
+      "label": "screened automatically, no agent involved"
     },
     {
-      "text": "0.59s",
+      "text": "~0.6s",
       "label": "median time from enquiry to valuation"
     },
     {
       "value": 85,
+      "prefix": "~",
       "label": "cars acquired per month"
     },
     {
       "value": 33,
-      "label": "year-on-year lead growth",
-      "prefix": "+",
-      "suffix": "%"
+      "prefix": "~",
+      "suffix": "%",
+      "label": "year-on-year lead growth"
     },
     {
-      "value": 181726,
+      "value": 180000,
+      "suffix": "+",
       "label": "all-time leads processed"
     }
   ],
@@ -47,68 +51,63 @@ const carDaddy = {
   "builtIntro": "Cardaddys connects two products: a seller-facing valuation website and an internal buyer portal.",
   "features": [
     {
-      "title": "Cardaddys - the seller-facing website",
+      "title": "Seller website",
       "body": [
-        "Private sellers enter their registration and mileage and receive a valuation. Before a human ever sees the lead, the system screens the vehicle automatically against CarPlanet’s buying criteria.",
-        "Vehicles are rejected instantly if they fall outside the parameters: mileage over 100,000 or under 10,000, older than 10 years, last keeper under 6 months, valuation outside £7,000 to £20,000, retail value over £20,000, electric, red paint, write-off category S, Jaguar diesel, Land Rover, or the seller more than 90 miles from head office. If the car does not qualify, it does not proceed. No agent time wasted."
+        "Rebuilt mobile-first. Private sellers enter their registration and the system estimates mileage from MOT history, so they confirm rather than type. They receive a valuation, book an appointment (on-site or home collection) and capture guided photos of the car, marking any damage as they go. Leads are screened automatically before a human sees them, so agent time goes to the leads worth calling. Cars that don’t fit the main buying route can still be offered a part-exchange deal."
       ]
     },
     {
       "title": "Automated valuation",
       "body": [
-        "Qualifying vehicles are valued using an internal pricing matrix built on AutoTrader’s retail pricing and ratings data. The system calculates a Cardaddys offer price in a median of 0.59 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
+        "Qualifying vehicles are valued against live retail market data. The system calculates a Cardaddys offer price in a median of about 0.6 seconds. Call agents can adjust based on condition and the conversation. The final offer goes to the seller via WhatsApp."
       ]
     },
     {
-      "title": "Competitive benchmarking",
+      "title": "Lead routing",
       "body": [
-        "An internal microservice benchmarks every qualifying lead against WeBuyAnyCar, Motorway, and Carwow in real time. Agents know what the customer has been quoted elsewhere before picking up the phone."
+        "The platform decides which lead each agent calls next, so the right leads reach the right agents and nothing is left waiting."
       ]
     },
     {
       "title": "Call system integration",
       "body": [
-        "Agents work directly from the platform. Telephony is built in - calls are placed within the portal, logs and recordings captured automatically. WhatsApp is handled through SuperChat, which manages message volume to protect CarPlanet’s account rating."
+        "Agents work directly from the platform. Telephony is built in. Calls are placed within the portal, with logs and recordings captured automatically."
       ]
     },
     {
       "title": "Buyer Portal",
       "body": [
-        "Once a seller accepts an offer, the buyer team takes over. The Buyer Portal gives them a map view of all scheduled pickups, drag-and-drop booking cards, and a scheduling system with up to four two-hour slots per day per buyer. Bookings on the same route are grouped automatically. Buyers visit the seller, inspect the car, and complete the purchase."
+        "Once a seller accepts an offer, the buyer team takes over. The Buyer Portal gives them a map view of all scheduled pickups, drag-and-drop booking cards, and a scheduling system that plans each buyer’s day and groups pickups on the same route. Buyers visit the seller, inspect the car, and complete the purchase."
       ]
     },
     {
-      "title": "Pickup and inventory flow",
+      "title": "Purchase sync and follow-up",
       "body": [
-        "After a car is purchased, it moves into AutoGrid, drivers pick it up via Route Portal, and it appears in CarPlanet’s purchased inventory. Lead to stock, tracked in one system."
+        "When a car is bought, CarPlanet’s stock system tells Cardaddys and the lead updates itself. Results feed back into CarPlanet’s advertising, so spend follows cars bought, not clicks. Automated email journeys, triggered by events in the CRM, keep sellers informed along the way."
       ]
     }
   ],
   "outcome": [
-    "7,057 leads a month. 74% screened out automatically - no agent involved. About 1,840 clear screening. Of those, roughly 85 become purchased cars.",
-    "There is no AI in this system. The filtering is a deterministic rules engine: same decision every time, under a second, no model to tune, no edge cases to guard against. That is deliberate. When the rules are clear, rules are better.",
-    "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the car moves directly into the fleet system. The manual coordination that held this operation together is gone."
+    "About 7,000 leads a month. Around 74% screened automatically, no agent involved. About 1,800 clear screening. Of those, roughly 85 become purchased cars.",
+    "Screening is fast and consistent: the same decision every time, in under a second.",
+    "Agents spend time on leads that have already been qualified. Valuations land in under a second. The buyer team has a structured daily schedule. When a deal closes, the stock system and the CRM stay in step without anyone re-keying it. The manual coordination that held this operation together is gone."
   ],
   "facts": [
     [
       "Product",
-      "Cardaddys + Buyer Portal - Car Acquisition Platform"
+      "Cardaddys + Buyer Portal: Car Acquisition Platform"
     ],
     [
-      "Status",
-      "Live (frontend rebuild in progress)"
+      "Client",
+      "CarPlanet (Taslim Miah), UK"
     ],
     [
-      "Core stack",
-      "Node.js · TypeScript · Express · MongoDB · Socket.IO · JWT · AWS EC2 · PM2"
-    ],
-    [
-      "Frontend",
-      "CRA + React 18 (live) · Next.js + Tailwind (in flight)"
+      "Tech stack",
+      "Next.js · React · TypeScript · Tailwind CSS · Node.js · Express · MongoDB · AWS"
     ],
     [
       "Integrations",
-      "AutoTrader · WeBuyAnyCar · Motorway · Carwow · Gamma Horizon · Xbee · SwitchboardFREE · SuperChat (WhatsApp) · Stream Chat · Twilio · Elastic Email · AutoGrid · Route Portal"
+      "Vehicle data · telephony · WhatsApp · email and SMS · ad platforms · analytics · client stock system"
     ]
   ]
 };

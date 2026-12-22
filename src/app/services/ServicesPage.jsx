@@ -4,6 +4,7 @@ import MotionProvider from '../_shared/MotionProvider';
 import PageHero from '../_shared/PageHero';
 import ServiceSidebar from './nav/ServiceSidebar';
 import ServiceStrip from './nav/ServiceStrip';
+import LegacyHash from './nav/LegacyHash';
 import ServiceSection from './ServiceSection';
 import { SERVICES } from './data';
 import '../_shared/shared.css';
@@ -54,6 +55,7 @@ export default function ServicesPage() {
         <Footer />
         {/* ≤1100px: thin services strip under the navbar (sidebar is hidden there) */}
         <ServiceStrip />
+        <LegacyHash />
       </div>
     </MotionProvider>
   );

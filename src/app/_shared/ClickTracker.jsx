@@ -32,7 +32,7 @@ export default function ClickTracker() {
       if (/^https?:\/\//.test(href) && !href.startsWith(location.origin)) return; // outbound: GA counts it
 
       if (el.matches('.hm-btn, .site-nav-cta')) return track('cta_click', base);
-      // cards hold a whole summary: report the case study's address name instead (e.g. "audiofy")
+      // cards hold a whole summary: report the case study's address name instead (e.g. "autogrid")
       if (el.matches('.cs-card-link, .csx-card-link')) return track('card_click', { ...base, click_text: href.split('/').pop() });
       if (el.closest('header, footer')) return track('nav_click', base);
     };

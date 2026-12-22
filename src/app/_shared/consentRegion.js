@@ -1,23 +1,16 @@
-// Which visitors see the cookie banner (user, 2026-12-07; see src/proxy.js).
-// UK GDPR / PECR, EU GDPR + ePrivacy and the Swiss rules need consent before
-// analytics cookies, so these countries are asked. Everyone else is tracked
-// from the first visit (and can still change it under "Cookie settings").
+// Which visitors see the cookie banner (see src/proxy.js).
+// Founders, Jira AM-25, 2026-12-21 (outreach is focused on the US): the United
+// States is the only "open" country: no banner, analytics on from the first
+// visit, calendar straight away (still changeable under "Cookie settings").
+// Everyone else, and unknown countries, are asked. Replaces the earlier
+// UK / EU / EEA / Swiss list (2026-12-07) and the banner-for-everyone change
+// (2026-12-18).
 export const REGION_COOKIE = 'aripra-region'; // 'ask' | 'open'
 
-const ASK = new Set([
-  'GB', // UK
-  // EU
-  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
-  'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
-  // rest of the EEA, Switzerland
-  'IS', 'LI', 'NO', 'CH',
-  // UK Crown dependencies, EU outermost regions with their own codes
-  'GG', 'JE', 'IM', 'GI', 'GF', 'GP', 'MQ', 'RE', 'YT', 'MF',
-]);
+const OPEN = new Set(['US']);
 
 // unknown country (no Cloudflare header, 'XX' unknown, 'T1' Tor) = ask
 export function consentRegion(country) {
   const c = (country || '').toUpperCase();
-  if (!c || c === 'XX' || c === 'T1') return 'ask';
-  return ASK.has(c) ? 'ask' : 'open';
+  return OPEN.has(c) ? 'open' : 'ask';
 }

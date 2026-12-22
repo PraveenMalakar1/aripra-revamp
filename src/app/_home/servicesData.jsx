@@ -29,8 +29,8 @@ export const SERVICES = [
   {
     // homepage copy update, 2026-11-05: replaces Ground-Up AI Build (keeps
     // its illustration for now)
-    id: 'ai-consultation-and-implementation',
-    title: 'AI Consultation and Implementation',
+    id: 'ai-systems-audit',
+    title: 'AI & Systems Audit', // renamed (AW-2, 2026-12-03)
     when: 'You know AI is relevant to your business. We tell you where it moves the needle, then build it.',
     Illustration: GroundUpCompact,
     body: [

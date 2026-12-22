@@ -4,14 +4,15 @@
 // choice is remembered in the browser (localStorage) and can be changed from
 // the footer's "Cookie settings" link. UK GDPR / PECR: consent before
 // analytics cookies, and rejecting as easy as accepting.
-// By country (user, 2026-12-07): only UK / EU / EEA / Swiss visitors are
-// asked. Everyone else starts "granted" with no banner, unless they chose
-// otherwise under "Cookie settings" (consentRegion.js, src/proxy.js).
+// By country (founders, 2026-12-21): US visitors start "granted" with no
+// banner, unless they chose otherwise under "Cookie settings"; everyone else
+// is asked (consentRegion.js, src/proxy.js).
 
 import { REGION_COOKIE } from './consentRegion';
 
 export const CONSENT_KEY = 'aripra-cookie-consent'; // 'granted' | 'denied'
 export const CONSENT_OPEN_EVENT = 'aripra:cookie-settings'; // reopens the banner
+export const CONSENT_CHANGE_EVENT = 'aripra:consent-change'; // fired after a choice (the Contact page calendar listens)
 
 const SIGNALS = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'];
 const all = (value) => Object.fromEntries(SIGNALS.map((s) => [s, value]));
@@ -40,6 +41,7 @@ export function saveConsent(granted) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); }; // eslint-disable-line prefer-rest-params
     window.gtag('consent', 'update', all(granted ? 'granted' : 'denied'));
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   }
 }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { CONSENT_OPEN_EVENT, noBannerNeeded, readConsent, saveConsent } from './consent';
+import { legalHref } from './legal';
 
 // Cookie consent banner (founders, 2026-11-23). Shown until the visitor
 // chooses; reopened by the footer's "Cookie settings" link. Accept and Reject
@@ -15,7 +16,10 @@ import { CONSENT_OPEN_EVENT, noBannerNeeded, readConsent, saveConsent } from './
 // choice. PRIVACY_HREF: link to our privacy policy once that page exists
 // (the policy also asks for it). Styles: .ck-* in shared.css.
 const GOOGLE_DATA_HREF = 'https://policies.google.com/technologies/partner-sites';
-const PRIVACY_HREF = null; // e.g. '/privacy' when the page is published
+// Privacy and Cookie Policy links (Jira AM-25: Cookie Policy linked from the
+// banner): only when those pages are on this build (legal.js)
+const PRIVACY_HREF = legalHref('privacy-policy');
+const COOKIE_POLICY_HREF = legalHref('cookie-policy');
 export default function ConsentBanner() {
   const [open, setOpen] = useState(false);
 
@@ -40,12 +44,13 @@ export default function ConsentBanner() {
     <section className="ck" role="region" aria-label="Cookie consent">
       <h2 className="ck-title">We use cookies</h2>
       <p className="ck-text">
-        With your permission, we and Google use cookies to measure how people use this site, so we can improve it.
-        Google may also use this data to measure and personalise ads. Nothing is set unless you accept.
+        {/* founders, 2026-12-18: analytics only (no Google Ads tag), so the ads sentence is removed */}
+        With your permission, we and Google use cookies to measure how people use this site, so we can improve it. Nothing is set unless you accept.
       </p>
       <p className="ck-text ck-links">
         <a href={GOOGLE_DATA_HREF} target="_blank" rel="noopener noreferrer">How Google uses this data</a>
-        {PRIVACY_HREF && <> · <a href={PRIVACY_HREF}>Privacy policy</a></>}
+        {PRIVACY_HREF && <> · <a href={PRIVACY_HREF}>Privacy Policy</a></>}
+        {COOKIE_POLICY_HREF && <> · <a href={COOKIE_POLICY_HREF}>Cookie Policy</a></>}
         <br />You can change your choice at any time under “Cookie settings” at the bottom of the page.
       </p>
       <div className="ck-actions">

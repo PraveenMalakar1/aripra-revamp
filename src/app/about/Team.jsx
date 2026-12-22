@@ -12,7 +12,6 @@ import TeamGrid from './TeamGrid';
 const LINKEDIN = {
   'Siddharth Singh Tanwar': 'https://www.linkedin.com/in/siddharth-tanwar-430571243/',
   'Shivansh Shukla': 'https://www.linkedin.com/in/shivansh-shukla-b3302a1a5/',
-  'Abhishek Rajput': 'https://www.linkedin.com/in/abhishek-rajput-a68172201/',
   'Mohit Chouhan': 'https://www.linkedin.com/in/mohit-chouhan-457020226/',
   'Praveen Malakar': 'https://www.linkedin.com/in/praveenmalakar/',
   'Jitendra Yadav': 'https://www.linkedin.com/in/jitendrayadav0208/',
@@ -59,7 +58,6 @@ const PHOTO = {
   'Varun Soni': 'varun-soni',
   'Hemant Devde': 'hemant-devde',
   'Jitendra Yadav': 'jitendra-yadav',
-  'Abhishek Rajput': 'abhishek-rajput',
   'Akshay Dubey': 'akshay-dubey',
   'Rishabh Nath': 'rishabh-nath',
   'Sohail Khan': 'sohail-khan',
@@ -87,7 +85,6 @@ const TEAM = [
   { name: 'Varun Soni', bio: 'AI-native engineer. Java and Spring Boot, with a product mindset. Thinks about what customers need next, not just what the spec says. Uses AI daily to move faster.' },
   { name: 'Hemant Devde', bio: 'AI-native engineer. Goes unusually deep in WebRTC and real-time peer-to-peer communication. Traces features across the full stack and knows where AI fits naturally into real-time systems.' },
   { name: 'Jitendra Yadav', bio: 'AI-native engineer. Builds end-to-end business management platforms: complex workflows, role-based access, reporting, secure auth. Integrating AI into the business logic he ships. Takes a requirement and comes back with something that runs in production.' },
-  { name: 'Abhishek Rajput', bio: 'AI engineer. Built production voice intelligence: streaming audio, speaker diarization, voiceprints. The version that handles background noise and overlapping speakers, not just an API call to an LLM. Knows exactly where AI prototypes break.' },
   { name: 'Akshay Dubey', bio: 'AI-native engineer. Leads development on a live booking platform, covering React interfaces, Node backends, and the architectural calls in between. Keeps code quality high and uses AI to make that faster.' },
   { name: 'Rishabh Nath', bio: 'AI-native engineer. Builds scalable web apps, real-time systems, and interactive editors, front to back. Has a habit of making things faster and cheaper, and of finding where AI makes that easier.' },
   { name: 'Sohail Khan', bio: 'AI-native engineer. Builds internal platforms and web apps on the MERN stack. Specialises in backend API design and has a gift for making complex requirements look simple, AI integrations included.' },

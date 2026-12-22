@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { REGION_COOKIE, consentRegion } from './app/_shared/consentRegion';
 
-// Cookie banner by country (user, 2026-12-07): visitors from the UK, the EU/EEA
-// and Switzerland are asked (Accept / Reject), everyone else is tracked from
-// the first visit with no banner. Cloudflare (in front of the live site) tells
+// Cookie banner by country (founders, 2026-12-21): US visitors are tracked from
+// the first visit with no banner; everyone else is asked (Accept / Reject).
+// The list is in consentRegion.js. Cloudflare (in front of the live site) tells
 // us the country in the `cf-ipcountry` header; this leaves it for the page in
 // a small cookie, read by the consent script in the page head (consent.js),
 // so the pages themselves stay static. No header (staging on its raw IP,

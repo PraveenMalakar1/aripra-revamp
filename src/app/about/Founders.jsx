@@ -36,7 +36,7 @@ export const FOUNDERS = [
     role: 'Akash leads client relationships and new business.',
     linkedin: 'https://www.linkedin.com/in/akashrobert/',
     area: 'Co-founder · Clients & new business',
-    cutout: { src: '/about/founder-akash-robert.webp', w: 997, h: 760, width: 70 },
+    cutout: { src: '/about/founder-akash-robert-2026.webp', w: 769, h: 712, width: 64 },
     quote: 'Most people who are good with clients aren’t engineers. Most engineers aren’t good with clients.',
     bio: [
       'Akash has spent two decades on both sides of that line. He’s the one who takes the first call with new clients, because nobody else at Aripra sits at that intersection.',

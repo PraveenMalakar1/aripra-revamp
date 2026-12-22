@@ -1,11 +1,11 @@
 import StatNumber from './StatNumber';
 import { yearsInBusiness } from './company';
 
-// "years / 33+ / Since 2014" stats strip (homepage, under the testimonials).
+// "years / 50+ / Since 2014" stats strip (homepage, under the testimonials).
 // Labels per homepage copy v4.
 const STATS = [
   { value: yearsInBusiness(), label: 'Years building software for founders' }, // since FOUNDED_YEAR
-  { value: 33, suffix: '+', label: 'Products built and shipped' },
+  { value: 50, suffix: '+', label: 'Products built and shipped' },
   { value: 2014, lead: 'Since', label: 'Longest client', static: true }, // a year: don’t count up
 ];
 

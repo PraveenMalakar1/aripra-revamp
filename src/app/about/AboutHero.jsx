@@ -13,7 +13,7 @@ export default function AboutHero() {
       titleWidth={884}
     >
       <p className="ab-hero-lead">
-        {yearsInBusinessWords()} years. 33 products built and shipped. Our longest client has been with us since 2014.
+        {yearsInBusinessWords()} years. 50+ products built and shipped. Our longest client has been with us since 2014.
         The approach hasn’t changed. The technology has, constantly.
       </p>
     </PageHero>

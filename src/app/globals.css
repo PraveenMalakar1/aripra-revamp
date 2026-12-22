@@ -64,6 +64,9 @@ html, body { background: #EEEEF2; }
 .site-header .site-nav-sub ul { width: max-content; min-width: 260px; margin: 0; padding: 8px; list-style: none; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #EDE8FF, 0 12px 32px rgba(17, 2, 59, 0.14); }
 .site-header .site-nav-sub-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--brand-ink); font-size: 14px; font-weight: 500; line-height: 1.4; white-space: nowrap; transition: background 160ms ease, color 160ms ease; }
 .site-header .site-nav-sub-link:hover { background: #FAF7FF; color: var(--brand-navy); }
+/* a dropdown item's descriptor, smaller and grey under its label (Meridian™, AW-3) */
+.site-header .site-nav-sub-text { display: flex; flex-direction: column; gap: 2px; }
+.site-header .site-nav-sub-desc { display: block; font-size: 12px; font-weight: 400; line-height: 1.4; color: #71717A; }
 .site-header .site-nav-sub-num { color: #6C47FF; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .site-header .site-nav-group { display: flex; flex-direction: column; }
 .site-header .site-nav-menu .site-nav-link.site-nav-link--sub { padding: 10px 16px 10px 32px; font-size: 14px; color: #52525B; }
@@ -111,7 +114,7 @@ html, body { background: #EEEEF2; }
 /* laptops and up: brand | Quick Links | Contact as equal thirds with a thin
    faint line between them, so the space reads as structure (founders,
    2026-11-17: footer option "D · Dividers") */
-.site-footer .site-footer-card { max-width: calc(var(--site-max) - 40px); margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 40px 0; border-radius: 24px; background: #0A0125; color: #fff; }
+.site-footer .site-footer-card { max-width: calc(var(--site-max) - 40px); margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); align-items: stretch; gap: 40px 0; border-radius: 24px; background: #0A0125; color: #fff; }
 .site-footer .site-footer-brand { max-width: 339px; display: flex; flex-direction: column; gap: 17px; }
 .site-footer .site-footer-brand p { margin: 0; font-size: 14px; line-height: 1.5; text-wrap: pretty; }
 .site-footer .site-footer-col { flex: none; display: flex; flex-direction: column; gap: 20px; }
@@ -123,8 +126,8 @@ html, body { background: #EEEEF2; }
 .site-footer .site-footer-col { padding-left: clamp(32px, 4vw, 64px); border-left: 1px solid rgba(255, 255, 255, 0.12); }
 .site-footer .site-footer-contact ul { gap: 20px; }
 /* Quick Links in two columns of three, so the three-column footer is evenly
-   filled (founders, 2026-11-12) */
-.site-footer .site-footer-col:not(.site-footer-contact) ul { display: grid; grid-template-columns: repeat(2, auto); grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: 48px; }
+   filled (founders, 2026-11-12); Legal (AM-27) stays one column */
+.site-footer .site-footer-col:not(.site-footer-contact, .site-footer-legal) ul { display: grid; grid-template-columns: repeat(2, auto); grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: 48px; }
 .site-footer .site-footer-contact li { display: flex; align-items: center; gap: 6px; }
 .site-footer .site-footer-contact li.is-top { align-items: flex-start; }
 .site-footer .site-footer-contact li > img, .site-footer .site-footer-icon-pin { flex: none; }

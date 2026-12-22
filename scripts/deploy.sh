@@ -68,6 +68,13 @@ else
   echo "→ Dependencies unchanged, skipping install"
 fi
 
+# Case studies: shown on staging and the live site (next.config.mjs), and the
+# build prints "→ Case studies shown/hidden". Also forced on here for the
+# staging process, as a second safety net.
+if [ "$APP" = "aripra-staging" ]; then
+  export NEXT_PUBLIC_SHOW_CASE_STUDIES=true
+fi
+
 echo "→ Building"
 npm run build
 

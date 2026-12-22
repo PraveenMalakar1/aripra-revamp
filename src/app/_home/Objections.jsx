@@ -35,14 +35,14 @@ export default function Objections() {
               <p>You get a team, you get a rate, and for a while it seems fine. Then something breaks and nobody owns it. The person who built it isn’t available. The documentation doesn’t exist. The next team you bring in charges you to understand what the last team left behind.</p>
               <p>The cost advantage is real. We won’t pretend otherwise. Our engineers are based in India and the price reflects that.</p>
               <p>What’s different is the accountability structure. You speak directly to the engineers responsible for your project, not a salesperson relaying messages. The person solving the problem is in the same conversation as the person who has it. The code is built to be understood by whoever comes next, not just the person who wrote it.</p>
-              <p>Our longest American client has been with us since 2014. CarPlanet, a UK automotive group, came to us three years ago. In that time, their revenue went from £19M to over £200M. That doesn’t happen by accident. It happens when the work holds up and the people building it care what happens years later.</p>
+              <p>Our longest American client has been with us since 2014. CarPlanet, a UK automotive group, came to us three years ago. In that time, their revenue went from about £19M to over £200M. That doesn’t happen by accident. It happens when the work holds up and the people building it care what happens years later.</p>
             </div>
           </details>
           <details className="hm-card hm-obj-card hm-reveal">
             <summary className="hm-obj-sum">
               <span className="hm-obj-head-text">
                 <h3 className="hm-obj-q">You’re a tech firm. Do you actually understand my industry?</h3>
-                <span className="hm-obj-lede">CarPlanet went from a single-site operation to a multi-location group with 2,000 cars in stock.</span>
+                <span className="hm-obj-lede">CarPlanet went from a single-site operation to a multi-location group with 2,000+ cars in stock.</span>
               </span>
               <Plus />
             </summary>
@@ -60,7 +60,7 @@ export default function Objections() {
               <Plus />
             </summary>
             <div className="hm-prose hm-obj-a">
-              <p>What we can point to: CarPlanet’s revenue went from £19M to over £200M in three years. The technology we built became a competitive advantage they’re now looking at licensing to others in their industry. They haven’t left.</p>
+              <p>What we can point to: CarPlanet’s revenue went from about £19M to over £200M in three years. The technology we built became a competitive advantage they’re now looking at licensing to others in their industry. They haven’t left.</p>
               <p>That’s not a pitch. That’s just what happened.</p>
               <p>We work with a small number of founders at a time, by choice. We take on work we know we can do well and say no to the rest. If we’re not the right fit, we’ll tell you on the call.</p>
             </div>
@@ -77,7 +77,7 @@ export default function Objections() {
             <div className="hm-prose hm-obj-a">
               <p>What we can tell you is why projects run long. Most delays come from requirements that weren’t clear enough at the start, decisions that took too long to make, or a client who was kept out of the loop until it was too late to course-correct.</p>
               <p>We start with your intent, not a fixed spec. Requirements emerge through the engagement. You’re in the conversation the whole way through, not waiting for a monthly update. When something needs a decision, we ask. When something’s drifting, we say so early.</p>
-              <p>CarPlanet is three years in. Four systems built, each one enabling the next. £19M to £200M. That’s not one project with one deadline. It’s what continuous, honest delivery looks like in practice.</p>
+              <p>CarPlanet is three years in. Four systems built, each one enabling the next. About £19M to £200M+. That’s not one project with one deadline. It’s what continuous, honest delivery looks like in practice.</p>
               <p>We’ll tell you what’s realistic before we start. And we’ll tell you just as honestly if something changes along the way.</p>
             </div>
           </details>
@@ -92,7 +92,7 @@ export default function Objections() {
             <div className="hm-prose hm-obj-a">
               <p>What we can tell you is what happens when things do go wrong.</p>
               <p>You speak directly to the engineers responsible for your project. Not a project manager. Not a support queue. The people who wrote the code. No handoffs. The engineer who starts on your codebase stays on it. If something breaks, the person fixing it is the person who built it.</p>
-              <p>Lumasoft came to us in 2014. We built their iOS photo and video app. It’s a best seller in the App Store. They’re still with us. Twelve years is a long time. Things go wrong over twelve years. They stayed because when something needed fixing, we fixed it and owned what went wrong.</p>
+              <p>A US photography app company came to us in 2014. We built their iOS photo and video app. It’s a best seller in the App Store. They’re still with us. Twelve years is a long time. Things go wrong over twelve years. They stayed because when something needed fixing, we fixed it and owned what went wrong.</p>
               <p>If we build something and it breaks, we fix it. That’s not a contract clause. It’s just how we operate.</p>
             </div>
           </details>

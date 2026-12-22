@@ -1,5 +1,13 @@
 import os from 'node:os';
-import { SHOW_CASE_STUDIES } from './src/app/_shared/features.js';
+
+// Case studies on or off (src/app/_shared/features.js). Shown everywhere,
+// the live site included (user, 2026-12-22: "complete staging on prod"; they
+// were hidden on `main` from 2026-12-14). To hide them again, build with
+// NEXT_PUBLIC_SHOW_CASE_STUDIES=false.
+const SHOW_CASE_STUDIES = process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES !== 'false';
+// passed on to the pages (features.js reads it)
+process.env.NEXT_PUBLIC_SHOW_CASE_STUDIES = String(SHOW_CASE_STUDIES);
+console.log(`→ Case studies ${SHOW_CASE_STUDIES ? 'shown' : 'hidden'}`);
 
 // The old WordPress site's addresses (its sitemap, 2026-12-04), sent to the
 // homepage as WordPress closes (user, 2026-12-04: every broken or old
@@ -31,11 +39,12 @@ const localAddresses = Object.values(os.networkInterfaces())
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins: localAddresses,
+  env: { NEXT_PUBLIC_SHOW_CASE_STUDIES: String(SHOW_CASE_STUDIES) },
   // Old or guessed addresses that should land on a real page (founders,
   // 2026-11-24: "/work" gave a 404). The old site's URLs get their own
   // redirect map at launch (see the founders' launch doc, section 7).
   async redirects() {
-    // case studies switched off (live site, src/app/_shared/features.js): their
+    // case studies switched off (src/app/_shared/features.js): their
     // addresses go to the homepage for now (temporary, so they can come back)
     const hidden = SHOW_CASE_STUDIES ? [] : ['/case-studies', '/case-studies/:path*', '/preview/:path*']
       .map((source) => ({ source, destination: '/', permanent: false }));
@@ -45,6 +54,8 @@ const nextConfig = {
       { source: '/our-work', destination: '/case-studies', permanent: true },
       // the client's name is Cardaddys (2026-11-26); the old address keeps working
       { source: '/case-studies/cardaddy', destination: '/case-studies/cardaddys', permanent: true },
+      // card 1's product name is withheld (founders, 2026-12-11): new address
+      { source: '/case-studies/audiofy', destination: '/case-studies/ai-call-analysis-platform', permanent: true },
       ...OLD_WORDPRESS.map((source) => ({ source, destination: '/', permanent: true })),
       // the old site's sitemaps: to the new sitemap rather than the homepage
       ...['/wp-sitemap.xml', '/sitemap_index.xml', '/:type(post|page|category|author|elementskit_content|wpr_templates|wpr_mega_menu)-sitemap.xml']

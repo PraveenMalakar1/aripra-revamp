@@ -1,115 +1,119 @@
-// CarPlanet Website: copy AW-CS-04 | CarPlanet: Website (generated from the Word doc, text as supplied).
-// Sharing permission: Open
-// TODO (from the doc, not published): Still needed: Tasleem quote. All stats verified against Analytics - confirm before publishing.
+// CarPlanet Online Storefront: copy AW-CS-04 (Aripra-CS04-CarPlanetWebsite.docx, founders 2026-12-15, text as supplied).
+// Sharing permission: Open. Figures rounded (founders 2026-12-15). Not published: SME row, client quote placeholder.
+// INTERNAL (doc): confirm stats and sharing permission with Taslim before publishing.
 const carPlanetWebsite = {
   "slug": "carplanet-website",
-  "name": "CarPlanet Website",
-  "badge": "Client Story - CarPlanet Website",
-  "title": "31,000 visitors a year. Then we rebuilt it. Now it’s 434,000 in six months.",
-  "subtitle": "CarPlanet’s old website worked. Google couldn’t see it. Customers couldn’t find it. Leads were leaking everywhere.",
-  "description": "CarPlanet’s old website worked. Google couldn’t see it. Customers couldn’t find it. Leads were leaking everywhere.",
+  "name": "CarPlanet Online Storefront",
+  "badge": "Client Story - CarPlanet Online Storefront",
+  "title": "About 31,000 visitors a year. Then we rebuilt it. Now it’s more than 430,000 in six months.",
+  "subtitle": "CarPlanet’s old website was run by a third party. Every change meant asking permission. We brought it in-house and rebuilt it.",
+  "description": "CarPlanet’s old website was run by a third party. Every change meant asking permission. We brought it in-house and rebuilt it.",
   "stats": [
     {
-      "value": 434000,
-      "label": "users in 6 months"
-    },
-    {
       "value": 14,
-      "label": "user growth",
-      "suffix": "x"
+      "prefix": "~",
+      "suffix": "x",
+      "label": "growth in visitors (about 31K a year to 430K+ in 6 months)"
     },
     {
-      "text": "3:27",
-      "label": "average engagement time (from 1:34)"
+      "text": "~3.5 min",
+      "label": "average engagement time (up from about 1.5 min)"
     },
     {
-      "value": 0,
-      "label": "downtime during migration"
+      "text": "Zero",
+      "label": "downtime since launch"
     },
     {
-      "text": "Best Used Car Website, UK 2025",
-      "label": "industry award"
+      "text": "Used Car Retailer of the Year (100+ vehicles)",
+      "label": "Motor Trader Industry Awards 2026"
     }
   ],
   "client": [
-    "CarPlanet is one of the UK’s leading used car marketplaces, with over 1,500 vehicles across multiple sites. The website is the front door: where customers search, where leads enter, where finance starts. A site that Google cannot index is invisible to the people looking for a car right now."
+    "CarPlanet is one of the UK’s leading used car marketplaces. Their storefront is the website. Every lead, every reservation, every finance application starts there. When the website doesn’t work, the business doesn’t grow."
   ],
   "problem": [
-    "CarPlanet’s existing website was built in React as a single-page application. JavaScript rendered everything on the client side. Google’s crawler arrived at a blank page. It could not read the inventory. It could not index the content. No index, no organic traffic.",
-    "The lead capture was a single contact form. Customers who wanted to enquire, reserve a car, book a test drive, or apply for finance had one path. A lot of intent was arriving at the site and going nowhere.",
-    "The site’s engagement metrics reflected it. Visitors arrived, found nothing fast, and left. Average time on page was 1 minute 34 seconds."
+    "CarPlanet’s previous website was built in PHP and managed by a third party. CarPlanet had no control over it. The layout was fixed and customisation was restricted, so every small change, even something as basic as setting up Google Tag Manager tracking, meant going back to the supplier.",
+    "The restrictions hurt in three ways:",
+    "Little organic traffic. The site couldn’t be tuned for search, so few customers found it without paid or referred help.",
+    "A cap on stock. There was a limit to how many cars could be uploaded, which stopped the site growing with the business.",
+    "Thin lead capture. Customers could reserve a car, but there was no test drive booking.",
+    "For a business whose storefront is the website, marketing, tracking and growth all waited on someone else."
   ],
-  "builtIntro": "A complete rebuild. Same brand, new architecture, new capability.",
+  "builtIntro": "A full rebuild in Next.js, brought in-house so CarPlanet controls every page, tag and change. No cap on stock. Every car listing can be found on Google.",
   "features": [
     {
-      "title": "Next.js with server-side rendering",
+      "title": "Search and filtering",
       "body": [
-        "The site was rewritten in Next.js. Every vehicle listing, every category page, every piece of content is server-rendered before it reaches the browser. Google now indexes the full inventory. The content that was invisible is now searchable, rankable, and findable."
+        "2,000+ vehicles, filterable in milliseconds. Location, make, model, drive type, price, and more. Filter state is retained on page refresh. No waiting, no reloading."
       ]
     },
     {
-      "title": "Search and filter across 1,500+ vehicles",
+      "title": "Multi-channel lead capture",
       "body": [
-        "Customers can search the live inventory by make, model, price, mileage, body type, fuel type, and more. Results return in milliseconds. The filter state persists in the URL so searches can be bookmarked and shared."
-      ]
-    },
-    {
-      "title": "Five lead capture paths",
-      "body": [
-        "The site now meets customers where their intent is. They can enquire about any vehicle, reserve it for £19.99, book a test drive, request a video call walkthrough, or start a finance application. Each path captures a different buyer ready at a different stage. No lead is forced into a single form."
+        "Every car listing has five conversion paths: an inquiry form, a refundable reservation, made by paying a minimum amount, that holds the car for 48 hours, a test drive booking, a video call booking, and a finance application. A customer who isn’t ready to buy today can still be captured."
       ]
     },
     {
       "title": "Finance integrations",
       "body": [
-        "Evolution Funding and IND are integrated directly. Customers can apply for finance from within the vehicle listing page. Both integrations are GDPR-compliant. Finance eligibility checks run without leaving the site."
+        "Two providers built in. Evolution Funding calculates Hire Purchase and Personal Contract Purchase options based on the customer’s details. iVendi runs a credit score check. Both GDPR-compliant. The customer gets a finance answer without leaving the site."
       ]
     },
     {
       "title": "Part exchange",
       "body": [
-        "Customers can value their current vehicle and apply it against any car on the site. The part exchange flow is built into the buying journey, not bolted on as an afterthought."
+        "Customers enter their registration number and mileage. A third-party integration values the vehicle automatically. No back-and-forth. No waiting for a callback."
       ]
     },
     {
-      "title": "AutoGrade auto-posting and AutoTrader sync",
+      "title": "AutoGrid integration",
       "body": [
-        "New inventory is posted automatically via AutoGrade integration. The AutoTrader feed is synchronised so listings appear on both platforms simultaneously without manual duplication. Inventory management is handled once."
+        "Cars appear on the website automatically once they are ready for sale. No manual uploads. No lag between a car being ready and it being live."
       ]
     },
     {
-      "title": "Visitor Chat",
+      "title": "AutoTrader sync",
       "body": [
-        "Live chat is integrated across the site. Visitors who are browsing but not ready to fill in a form have a direct line to the sales team. Chat transcripts are logged."
+        "Inventory is listed on AutoTrader, the UK’s largest car marketplace, and kept in sync with the website automatically."
       ]
     },
     {
-      "title": "Trade car website",
+      "title": "Our AI chatbot",
       "body": [
-        "A separate section of the site is dedicated to trade buyers. Different presentation, different pricing, same inventory feed."
+        "CarPlanet’s previous chat was an older chatbot. Visitors struggled to start a conversation and often didn’t get a relevant answer in time, so potential leads dropped away. We replaced it with our in-house AI chatbot. Response quality and lead generation have both improved significantly since it went live."
       ]
     }
   ],
   "outcome": [
-    "In the six months after launch, CarPlanet went from 31,000 visitors a year to 434,000. That is 14x growth. Average session engagement rose from 1 minute 34 seconds to 3 minutes 27 seconds. Not a bounce spike. Extended engagement from people who found what they came for.",
-    "The site won Best Used Car Website in the UK for 2025. No downtime during migration. The team switched over without losing a lead."
+    "In 2023, the full year before the rebuild, CarPlanet had around 31,000 visitors. In the first six months of 2025: more than 430,000.",
+    "Engagement time more than doubled. From about a minute and a half to about three and a half minutes. Customers are finding what they came for and staying to act on it.",
+    "No downtime since launch.",
+    "In 2026, CarPlanet won Used Car Retailer of the Year (100+ vehicles) at the Motor Trader Industry Awards, and was Highly Commended for Used Car Online Sales Experience at the Car Dealer Used Car Awards."
   ],
   "facts": [
     [
       "Product",
-      "CarPlanet Website Rebuild"
+      "CarPlanet Online Storefront"
     ],
     [
-      "Status",
-      "Live"
+      "Client",
+      "CarPlanet (Taslim Miah)"
     ],
     [
-      "Core stack",
+      "Geography",
+      "UK"
+    ],
+    [
+      "Engagement",
+      "Dedicated engineering team"
+    ],
+    [
+      "Tech stack",
       "Next.js · Node.js · MySQL"
     ],
     [
       "Integrations",
-      "Evolution Funding · IND · AutoTrader · AutoGrade · Visitor Chat"
+      "Finance providers · vehicle listings feed"
     ]
   ]
 };

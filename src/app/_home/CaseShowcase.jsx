@@ -1,16 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useInView } from 'motion/react';
 import { PUBLISHED_CASE_STUDIES } from '../case-studies/data';
 import KeyStat from '../case-studies/KeyStat';
+import CaseThumb from '../case-studies/CaseThumb';
 import MomentsCarousel from './MomentsCarousel';
 
 // Homepage case-study spotlight (founders' pick "B", 2026-10-19): every study
 // from the Our Work page; the centre card is large, its neighbours fan out
-// smaller. Card = logo, client · project, the study's headline and its key
+// smaller. Card = photo with tags (CaseThumb), client · project, the study's headline and its key
 // numbers (`highlights`, homepage copy v4; data in case-studies/data.js),
 // linking to the detail page. Under the cards, one line: the carousel
 // controls and "See all our work →".
@@ -19,26 +19,29 @@ import MomentsCarousel from './MomentsCarousel';
 // move one either way (founders, 2026-11-19). Phones get the same cards in
 // the shared "Sound familiar?" row instead (MomentsCarousel.jsx): endless
 // swiping with momentum and the slow drift (founders, 2026-11-19).
+// Own headline / key stat where the homepage copy (AW-1) differs from the
+// Our Work card (AW-5): data.js `homeTitle`, `homeHighlights`.
 // Styles: .csx-* in home.css.
 
 const STUDIES = PUBLISHED_CASE_STUDIES.filter((s) => s.href);
 const STEP_MS = 3000;
 const SWIPE_PX = 40; // horizontal distance that counts as a swipe
-const name = (s) => (s.client ? `${s.client} · ${s.project}` : s.project);
+// the block's label: its own homepage label if it has one (data.js `homeLabel`),
+// otherwise "client · project"
+const name = (s) => s.homeLabel || (s.client ? `${s.client} · ${s.project}` : s.project);
 
 // a card's content, shared by the spotlight and the phone row
 function CardBody({ s }) {
   return (
     <>
-      <span className="csx-logo">
-        {s.image && <Image src={s.image} alt={`${s.project} logo`} fill sizes="420px" />}
-      </span>
+      {/* the case study's photo + tags, as on Our Work (AM-5, founders 2026-12-08) */}
+      <CaseThumb study={s} sizes="420px" className="csx-logo" />
       <span className="csx-card-body">
         <span className="csx-card-name">{name(s)}</span>
-        <span className="csx-card-title">{s.title}</span>
+        <span className="csx-card-title">{s.homeTitle || s.title}</span>
         <span className="csx-card-stat">
           <span className="csx-card-stat-label">Key stat</span>
-          <KeyStat highlights={s.highlights} />
+          <KeyStat highlights={s.homeHighlights || s.highlights} />
         </span>
         <span className="csx-card-cta" aria-hidden="true">Read the case study →</span>
       </span>

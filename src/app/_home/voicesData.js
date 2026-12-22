@@ -10,7 +10,7 @@ export const TESTIMONIALS = [
     quote:
       'Aripratech has been our valued software development partner with us since 2014. They have complemented our team which already has senior software programmers. They have built for us an iOS photo/video app that is a best seller in the app store, a great Mac app that interfaces with different hardware, and a PHP business application. They are great at finding solutions to very complex problems and are always eager to help. The owners and the employees are very trustworthy and hardworking which is why our relationship has continued for so long. We have worked with many off-shore teams over the years and these guys have been the best. I highly recommend working with Mahesh, Saurabh, and the rest of the team. You will not regret it.',
     name: 'MS',
-    company: 'Lumasoft (US) · client since 2014',
+    company: 'a US photography app company · client since 2014', // client name removed (AW-1, founders 2026-12-15)
     icon: '/home/clients/lumasoft-icon.png',
   },
   {

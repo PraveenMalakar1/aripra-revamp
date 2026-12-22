@@ -46,7 +46,7 @@ export default function HeroBento() {
         <div className="hfb-split-text">
           <h1 id="hfb-title" className="hfb-title hm-rise" style={rise(150)}>
             <span className="hfb-title-line">
-              £19M to <span className="hfb-odo-amount">£<Odometer digits="200" />M.</span>
+              ~£19M to <span className="hfb-odo-amount">£<Odometer digits="200" />M+.</span>
             </span>{' '}
             <span className="hfb-title-line">In three years.</span>
           </h1>

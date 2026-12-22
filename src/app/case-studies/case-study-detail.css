@@ -102,6 +102,7 @@
 
 /* private client preview (app/preview): the study's Our Work card, centred */
 .cs-grid.cd-preview-grid { grid-template-columns: minmax(0, 380px); justify-content: center; margin-top: 32px; }
+.cd-preview .cd-h2, .cd-layout-sidebar .cd-preview .cd-h2 { text-align: center; } /* centred over the centred card */
 
 /* Sidebar layout (founders' pick "C", 2026-11-27 on LumaBooth; every case
    study since 2026-12-01; `layout: 'classic'` in a details file opts out). The story runs on the left with left-aligned
@@ -120,7 +121,22 @@
   .cd-layout-sidebar .cd-client-image, .cd-layout-sidebar .cd-facts { display: none; }
   .cd-layout-sidebar .cd-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--site-header-h, 82px) + 64px); /* adjusted for tall cards: AsideFit.jsx */ margin-top: 40px; }
 }
+/* the aside's "Build facts" heading: shown only where the aside is the box at
+   the end (phones and tablets); beside the story the card speaks for itself */
+.cd-aside-title { margin: 0; color: var(--brand-navy); font-size: 20px; font-weight: 600; }
+.cd-back-wrap { padding-bottom: 80px; }
+@media (min-width: 1101px) {
+  .cd-aside-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cd-layout-sidebar .cd-back-wrap { padding-top: 8px; }
+}
+@media (max-width: 1100px) {
+  /* one column: the aside becomes the Build facts box at the end (no logo:
+     it is already beside the client text) */
+  .cd-layout-sidebar .cd-aside { display: flex; flex-direction: column; gap: 14px; width: min(1204px, 100% - 2 * clamp(16px, 4vw, 40px)); margin: 0 auto 40px; } /* = .hm-wrap, lines up with the text */
+  .cd-layout-sidebar .cd-aside-logo { display: none; }
+}
 @media (max-width: 720px) {
+  .cd-back-wrap { padding-bottom: 56px; }
   .cd-layout-sidebar .cd-h2 { font-size: 30px; }
   .cd-layout-sidebar .cd-lead { font-size: 17px; }
 }
