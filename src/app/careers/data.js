@@ -4,7 +4,7 @@
 // "Why Aripra": 6 tiles (icon + short headline + one-line description).
 // `icon` keys map to the line icons in CareersPage.jsx.
 export const WHY = [
-  { icon: 'ai', title: 'Live AI in production.', text: 'Not prototypes. Systems processing 40,000 calls a month and managing 4,000 driver jobs a week.' },
+  { icon: 'ai', title: 'Live AI in production.', text: 'Not prototypes. Systems processing about 40,000 calls a month and managing around 4,000 driver jobs a week.' },
   { icon: 'people', title: 'Work directly with decision-makers.', text: 'You’ll talk to the people who own the problem, not pass briefs through layers of handoff.' },
   { icon: 'stakes', title: 'Real clients, real stakes.', text: 'Businesses depend on what we build. If it breaks, they feel it. If it works, they commission the next one.' },
   { icon: 'stack', title: 'Full-stack problems.', text: 'AI pipelines, operations platforms, consumer websites. The work doesn’t repeat.' },

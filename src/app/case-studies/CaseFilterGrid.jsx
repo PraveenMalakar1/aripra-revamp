@@ -125,7 +125,8 @@ export default function CaseFilterGrid({ studies, children }) {
   return (
     <>
       <div className="hm-wrap">
-        <div className="csf">
+        {/* #case-studies: outreach links open here, past the hero (founders, 2026-12-23) */}
+        <div className="csf" id="case-studies">
           <div className="csf-bar" role="group" aria-label="Filter case studies">
             <span className="csf-bar-label">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

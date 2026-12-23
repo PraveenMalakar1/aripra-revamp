@@ -123,7 +123,7 @@ const LEGAL_CONTENT = {
       "h2": "3. Who we share it with"
     },
     {
-      "p": "We share data only with providers who help us run the site and our business: Google (analytics), Calendly (scheduling), Cloudflare (website delivery, security and country detection), our email and hosting providers, and professional advisers. We don’t sell your personal data."
+      "p": "We share data only with providers who help us run the site and our business: Google (analytics), Calendly (scheduling), Cloudflare (website delivery, security, country detection and basic performance measurement), our email and hosting providers, and professional advisers. We don’t sell your personal data."
     },
     {
       "h2": "4. “Ask AI about Aripra” links"

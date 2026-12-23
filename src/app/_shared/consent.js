@@ -7,8 +7,11 @@
 // By country (founders, 2026-12-21): US visitors start "granted" with no
 // banner, unless they chose otherwise under "Cookie settings"; everyone else
 // is asked (consentRegion.js, src/proxy.js).
+// Outside the US the tags aren't even loaded until the visitor accepts
+// (founders, 2026-12-23; mayMeasure below, GoogleTags.jsx).
 
 import { REGION_COOKIE } from './consentRegion';
+import { GA4_ID } from './company';
 
 export const CONSENT_KEY = 'aripra-cookie-consent'; // 'granted' | 'denied'
 export const CONSENT_OPEN_EVENT = 'aripra:cookie-settings'; // reopens the banner
@@ -40,6 +43,9 @@ export function saveConsent(granted) {
   if (typeof window !== 'undefined') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); }; // eslint-disable-line prefer-rest-params
+    // Outside the US, a visitor who accepted and now rejects: the tag is already
+    // on the page, so Google's own off switch stops it sending anything more.
+    window[`ga-disable-${GA4_ID}`] = !mayMeasure();
     window.gtag('consent', 'update', all(granted ? 'granted' : 'denied'));
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   }
@@ -52,4 +58,10 @@ export function readConsent() {
 // true when this visitor's country isn't asked (no banner unless reopened)
 export function noBannerNeeded() {
   return typeof document !== 'undefined' && new RegExp(`(?:^|; )${REGION_COOKIE}=open(?:;|$)`).test(document.cookie);
+}
+
+// May this visitor be measured (tags loaded, clicks recorded)? In the US always,
+// as consent mode handles a rejection there; elsewhere only after accepting.
+export function mayMeasure() {
+  return noBannerNeeded() || readConsent() === 'granted';
 }

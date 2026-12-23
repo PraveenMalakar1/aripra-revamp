@@ -5,7 +5,7 @@ import BackToTop from "./_shared/BackToTop";
 import ConsentBanner from "./_shared/ConsentBanner";
 import ClickTracker from "./_shared/ClickTracker";
 import { CONSENT_DEFAULTS_SCRIPT } from "./_shared/consent";
-import { GoogleTagManager } from "@next/third-parties/google";
+import GoogleTags from "./_shared/GoogleTags";
 import { SITE_URL, SITE_NAME, GTM_ID, GOOGLE_SITE_VERIFICATION } from "./_shared/company";
 
 const inter = Inter({
@@ -31,12 +31,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      {/* Tag Manager only when its ID is set (the real domain; see company.js) */}
-      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
       <body className="min-h-full flex flex-col font-sans">
         {/* cookie consent defaults ("denied" until the visitor accepts):
             must run before Tag Manager loads (_shared/consent.js) */}
         <Script id="consent-defaults" strategy="beforeInteractive">{CONSENT_DEFAULTS_SCRIPT}</Script>
+        {/* Tag Manager only when its ID is set (the real domain; see company.js),
+            and only once this visitor may be measured (GoogleTags.jsx) */}
+        {GTM_ID && <GoogleTags gtmId={GTM_ID} />}
         {children}
         <BackToTop />
         <ConsentBanner />

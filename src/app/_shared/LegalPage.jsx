@@ -16,7 +16,7 @@ import './legal.css';
 export function legalMeta(slug) {
   const page = legalPage(slug);
   return {
-    ...pageMeta({ title: `${page.title} | Aripra Infotech`, path: `/${slug}` }),
+    ...pageMeta({ title: `${page.title} | Aripra Infotech`, description: page.description, path: `/${slug}` }),
     // not indexed until it's published
     ...(!isPublished(page) && { robots: { index: false } }),
   };
