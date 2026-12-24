@@ -33,6 +33,21 @@ function toAddress(active) {
   window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
 }
 
+// A shared link with a filter in it opens at the cards, with the hero and the
+// filter rows scrolled past (user, 2026-12-24). Only when the page is opened fresh from such a link: not
+// on reload or Back (the browser returns to where they were), not when moving
+// around the site, not if they've already started scrolling. A link with its
+// own #part is left to the browser.
+let arrived = false; // once per visit to the site
+function openedFromFilteredLink(active) {
+  if (arrived) return false;
+  arrived = true;
+  const nav = performance.getEntriesByType('navigation')[0];
+  const { pathname, hash } = window.location;
+  return ROWS.some((r) => active[r].length) && !hash && window.scrollY === 0
+    && nav?.type === 'navigate' && new URL(nav.name).pathname === pathname;
+}
+
 // a card matches if, in every row with a chip on, it has any of those chips
 const matches = (study, active) => ROWS.every((r) => !active[r].length || active[r].some((v) => study.filters?.[r]?.includes(v)));
 
@@ -86,8 +101,19 @@ function Dropdown({ row, options, on, toggle }) {
 
 export default function CaseFilterGrid({ studies, children }) {
   const [active, setActive] = useState(null); // null until the address is read
-  useEffect(() => { setActive(fromAddress()); }, []);
-  useEffect(() => { if (active) toAddress(active); }, [active]); // address follows the chips
+  const grid = useRef(null);
+  const goToCards = useRef(false);
+  useEffect(() => {
+    const fromLink = fromAddress();
+    setActive(fromLink);
+    if (openedFromFilteredLink(fromLink)) goToCards.current = true;
+  }, []);
+  useEffect(() => {
+    if (!active) return;
+    toAddress(active); // address follows the chips
+    // only now: the row of active filters above the cards is in place
+    if (goToCards.current) { goToCards.current = false; grid.current?.scrollIntoView({ behavior: 'instant' }); }
+  }, [active]);
 
   const toggle = (row, slug) => setActive((prev) => {
     const cur = prev || EMPTY;
@@ -139,7 +165,7 @@ export default function CaseFilterGrid({ studies, children }) {
         </div>
       </div>
 
-      <ul className={anyOn ? 'hm-wrap cs-grid is-filtered' : 'hm-wrap cs-grid'}>
+      <ul className={anyOn ? 'hm-wrap cs-grid is-filtered' : 'hm-wrap cs-grid'} ref={grid}>
         {studies.map((s) => <CaseCard key={s.slug} study={s} hidden={!matches(s, on)} />)}
         {shown === 0 && (
           <li className="cs-empty">
