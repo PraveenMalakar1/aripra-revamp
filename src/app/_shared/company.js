@@ -22,6 +22,7 @@ export const LINKEDIN_HREF = 'https://www.linkedin.com/company/aripra-infotech-p
 // the server, which is done on the day of the domain switch (GTM-KF2R8CT), so
 // the test server never sends data. Read at build time.
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || '';
+export const GA4_ID = 'G-ZKRN7PEJJY'; // the tag inside that container (consent.js switches it off on a rejection)
 
 // Google Search Console ownership check, carried over unchanged from the
 // current aripratech.com so its history and ownership continue.

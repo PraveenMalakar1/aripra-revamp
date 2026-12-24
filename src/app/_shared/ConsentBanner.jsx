@@ -7,8 +7,8 @@ import { legalHref } from './legal';
 // Cookie consent banner (founders, 2026-11-23). Shown until the visitor
 // chooses; reopened by the footer's "Cookie settings" link. Accept and Reject
 // are equal buttons (UK rules: rejecting as easy as accepting).
-// Only shown by itself to UK / EU / EEA / Swiss visitors (user, 2026-12-07);
-// others are tracked without it but can still open it from the footer.
+// Shown by itself everywhere except the US (founders, 2026-12-21); US visitors
+// are measured without it but can still open it from the footer.
 // Wording follows Google's EU User Consent Policy (2026-12-07): says what the
 // cookies are for, names Google as a party that collects and uses the data
 // (analytics and ads, which Accept also grants: consent.js), links to

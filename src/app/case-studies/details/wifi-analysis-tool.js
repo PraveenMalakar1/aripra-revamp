@@ -7,8 +7,8 @@ const wifiAnalysis = {
   "name": "Wi-Fi Analysis Tool",
   "badge": "Client Story - Wi-Fi Analysis Tool",
   "title": "From “the Wi-Fi is slow” to a precise diagnosis in minutes.",
-  "subtitle": "A specialist network tools company needed a professional Wi-Fi analysis tool that worked on hardware IT teams already owned. We built a cross-platform desktop application that makes wireless problems visible, provable and fixable, without expensive dedicated equipment.",
-  "description": "A specialist network tools company needed a professional Wi-Fi analysis tool that worked on hardware IT teams already owned. We built a cross-platform desktop application that makes wireless problems visible, provable and fixable, without expensive dedicated equipment.",
+  "subtitle": "A specialist cybersecurity company needed a professional Wi-Fi analysis tool that worked on hardware IT teams already owned. We built a cross-platform desktop application that makes wireless problems visible, provable and fixable, without expensive dedicated equipment.",
+  "description": "A specialist cybersecurity company needed a professional Wi-Fi analysis tool that worked on hardware IT teams already owned. We built a cross-platform desktop application that makes wireless problems visible, provable and fixable, without expensive dedicated equipment.",
   "stats": [
     {
       "text": "Windows + macOS",
