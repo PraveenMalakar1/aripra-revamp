@@ -11,6 +11,7 @@
    below the hero, the same as the gap between them and the cards. */
 .site-page main > .pg-hero.pg-hero--no-dim { min-height: 0; margin-bottom: 0; padding-block: 140px 64px; }
 #case-studies { scroll-margin-top: calc(var(--site-header-h, 82px) + 12px); } /* link target: clear of the fixed nav */
+.cs-grid-section .cs-grid { scroll-margin-top: calc(var(--site-header-h, 82px) + 24px); } /* where shared filtered links open (CaseFilterGrid.jsx) */
 .site-page main > section.cs-grid-section.cs-grid-section { padding-block: 40px 96px; } /* 40px above the filters = the 40px below them (.csf), user 2026-12-07 */
 @media (max-width: 720px) {
   .site-page main > .pg-hero.pg-hero--no-dim { padding-block: 120px 40px; }
